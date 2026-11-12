@@ -66,7 +66,8 @@
   },
   "footer": {
     "name": "Zekun Wang",
-    "org": "Vanderbilt University"
+    "org": "Vanderbilt University",
+    "label": "Piè di pagina"
   },
   "controls": {
     "pause": "Pausa",

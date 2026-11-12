@@ -9,7 +9,7 @@
     <meta name="description" content="Technical architecture, peer-reviewed paper, and citation info for WearMask: YOLO-Fastest, NCNN, C++, WebAssembly, and browser-based face mask detection." />
     <link rel="canonical" href="https://facemask-detection.com/technical-overview/" />
     <link rel="icon" type="image/svg+xml" href="../static/images/logo_mask_v2.svg">
-    <link rel="stylesheet" type="text/css" href="../static/css/style.css?version=3.5.1">
+    <link rel="stylesheet" type="text/css" href="../static/css/style.css?version=3.5.7">
     <script src="../static/js/boot.js?v=3.5.0"></script>
     <script type="application/ld+json">
     {
@@ -255,13 +255,26 @@
         </article>
     </main>
 
-    <footer class="site-footer mt-auto">
-        <div class="max-w-5xl mx-auto px-4 text-xs text-gray-400 text-center space-x-4">
-            <a href="../about/" class="text-cyan-400 hover:underline" data-i18n="nav.about">About</a>
-            <span>·</span>
-            <a href="../technical-overview/" class="text-cyan-400 hover:underline" data-i18n="nav.technicalOverview" aria-current="page">Technical & Research</a>
-            <span>·</span>
-            <a href="../privacy/" class="text-cyan-400 hover:underline" data-i18n="nav.privacy">Privacy & Limitations</a>
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <nav class="site-footer-nav" data-i18n-attr="aria-label:footer.label" aria-label="Footer">
+                <a href="../about/" data-i18n="nav.about">About</a>
+                <a href="../technical-overview/" data-i18n="nav.technicalOverview" aria-current="page">Technical & Research</a>
+                <a href="../privacy/" data-i18n="nav.privacy">Privacy & Limitations</a>
+            </nav>
+            <p class="site-footer-credit">
+                <a class="footer-name" href="https://www.linkedin.com/in/zekun-wang/" target="_blank" rel="noopener noreferrer" data-i18n="footer.name">Zekun Wang</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.vanderbilt.edu/datascience/" target="_blank" rel="noopener noreferrer" data-i18n="footer.org">Vanderbilt University</a>
+                <span class="site-footer-marks">
+                    <a href="https://www.nsf.gov/" target="_blank" rel="noopener noreferrer">
+                        <img class="footer-logo" src="../static/images/nsf-logo.png" alt="National Science Foundation" loading="lazy" width="28" height="28">
+                    </a>
+                    <a href="https://www.vanderbilt.edu/" target="_blank" rel="noopener noreferrer">
+                        <img class="footer-logo" src="../static/images/VU-logo.jpg" alt="Vanderbilt University" loading="lazy" width="28" height="28">
+                    </a>
+                </span>
+            </p>
         </div>
     </footer>
 

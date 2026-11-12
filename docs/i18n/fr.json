@@ -66,7 +66,8 @@
   },
   "footer": {
     "name": "Zekun Wang",
-    "org": "Université Vanderbilt"
+    "org": "Université Vanderbilt",
+    "label": "Pied de page"
   },
   "controls": {
     "pause": "Pause",

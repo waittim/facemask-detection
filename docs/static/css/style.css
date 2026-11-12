@@ -1142,40 +1142,99 @@ details.accordion-card > summary {
   transform: translateX(-50%) translateY(0) scale(1);
 }
 
-/* Footer Logos */
+/* Footer: one nav row, one quiet credit line */
 .footer-logo {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  background: transparent;
-  padding: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.35rem;
   object-fit: contain;
-  transition: transform var(--wm-duration-fast) var(--wm-ease), box-shadow var(--wm-duration-fast) var(--wm-ease);
+  display: block;
+  background: transparent;
 }
 
-.footer-logo:hover {
-  transform: scale(1.03);
-  box-shadow: none;
-}
-
-.footer-logo:active {
-  transform: scale(var(--wm-press-scale));
-}
-
-/* Translucent site footer — matches nav/control chrome */
 .site-footer {
   position: relative;
   z-index: 10;
   background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   border-top: 1px solid var(--wm-border);
-  padding-top: 2rem;
-  padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  padding-top: 1.75rem;
+  padding-bottom: calc(1.75rem + env(safe-area-inset-bottom, 0px));
 }
 
-.site-footer::before {
-  display: none;
+body:has(.floating-feedback) .site-footer {
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.site-footer-inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 1.75rem;
+  row-gap: 0.65rem;
+}
+
+.site-footer-nav,
+.site-footer-credit,
+.site-footer-marks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.site-footer-nav {
+  gap: 0.35rem 1rem;
+  font-size: 0.75rem;
+}
+
+.site-footer-nav a,
+.site-footer-credit a {
+  color: var(--wm-muted);
+  text-decoration: none;
+}
+
+.site-footer-nav a:hover,
+.site-footer-credit a:hover {
+  color: var(--wm-accent);
+}
+
+.site-footer-nav a[aria-current="page"] {
+  color: var(--wm-fg);
+  font-weight: 600;
+}
+
+.site-footer-credit {
+  gap: 0.4rem 0.65rem;
+  margin: 0;
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--wm-border);
+  color: var(--wm-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+  .site-footer-credit {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.site-footer-credit .footer-name {
+  color: var(--wm-fg);
+  font-weight: 600;
+}
+
+.site-footer-credit .footer-name:hover {
+  color: var(--wm-accent);
+}
+
+.site-footer-marks {
+  gap: 0.35rem;
 }
 
 /* ==========================================================================
@@ -1862,8 +1921,8 @@ html.light .lang-option-btn:hover {
 /* Footer & Background Glows in Light Mode */
 html.light .site-footer,
 html.light footer {
-  background-color: rgba(255, 255, 255, 0.9) !important;
-  border-top-color: #e2e8f0 !important;
+  background-color: transparent !important;
+  border-top-color: var(--wm-border) !important;
 }
 
 html.light .site-footer::before {

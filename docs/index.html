@@ -118,7 +118,7 @@
     }
     </script>
     
-    <link rel="stylesheet" type="text/css" href="static/css/style.css?version=3.5.1">
+    <link rel="stylesheet" type="text/css" href="static/css/style.css?version=3.5.7">
 
 </head>
 
@@ -423,29 +423,25 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-gray-400 mb-6">
-                <a href="about/" class="hover:text-cyan-400 transition" data-i18n="nav.about">About</a>
-                <a href="technical-overview/" class="hover:text-cyan-400 transition" data-i18n="nav.technicalOverview">Technical & Research</a>
-                <a href="privacy/" class="hover:text-cyan-400 transition" data-i18n="nav.privacy">Privacy & Limitations</a>
-                <a href="llms.txt" class="hover:text-cyan-400 transition">llms.txt</a>
-            </div>
-            
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/5">
-                <div class="flex items-center space-x-4">
+        <div class="site-footer-inner">
+            <nav class="site-footer-nav" data-i18n-attr="aria-label:footer.label" aria-label="Footer">
+                <a href="about/" data-i18n="nav.about">About</a>
+                <a href="technical-overview/" data-i18n="nav.technicalOverview">Technical & Research</a>
+                <a href="privacy/" data-i18n="nav.privacy">Privacy & Limitations</a>
+            </nav>
+            <p class="site-footer-credit">
+                <a class="footer-name" href="https://www.linkedin.com/in/zekun-wang/" target="_blank" rel="noopener noreferrer" data-i18n="footer.name">Zekun Wang</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.vanderbilt.edu/datascience/" target="_blank" rel="noopener noreferrer" data-i18n="footer.org">Vanderbilt University</a>
+                <span class="site-footer-marks">
                     <a href="https://www.nsf.gov/" target="_blank" rel="noopener noreferrer">
-                        <img class="footer-logo" src="static/images/nsf-logo.png" alt="National Science Foundation" loading="lazy" width="52" height="52">
+                        <img class="footer-logo" src="static/images/nsf-logo.png" alt="National Science Foundation" loading="lazy" width="28" height="28">
                     </a>
                     <a href="https://www.vanderbilt.edu/" target="_blank" rel="noopener noreferrer">
-                        <img class="footer-logo" src="static/images/VU-logo.jpg" alt="Vanderbilt University" loading="lazy" width="52" height="52">
+                        <img class="footer-logo" src="static/images/VU-logo.jpg" alt="Vanderbilt University" loading="lazy" width="28" height="28">
                     </a>
-                </div>
-                <p class="text-xs text-gray-400 text-center sm:text-right">
-                    <a href="https://www.linkedin.com/in/zekun-wang/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-semibold" data-i18n="footer.name">Zekun Wang</a>
-                    <span class="text-gray-600 mx-2">|</span>
-                    <a href="https://www.vanderbilt.edu/datascience/" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-cyan-400" data-i18n="footer.org">Vanderbilt University</a>
-                </p>
-            </div>
+                </span>
+            </p>
         </div>
     </footer>
 
