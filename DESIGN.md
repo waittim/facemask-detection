@@ -53,7 +53,7 @@ rounded:
   sm: "0.5rem"
   md: "0.75rem"
   lg: "1rem"
-  xl: "1.25rem"
+  xl: "1rem"
   pill: "9999px"
 spacing:
   xs: "0.25rem"
@@ -92,15 +92,16 @@ components:
 
 **Creative North Star: "Local Edge Instrument"**
 
-WearMask’s interface reads like a compact on-device lab instrument: dark by default, cyan telemetry accents, glass panels over a quiet mesh glow, and the live camera stage as the single dominant artifact. Typography stays on the system stack so privacy, performance, and legibility outrank decorative branding.
+WearMask’s interface reads like a compact on-device lab instrument: dark by default, one quiet cyan wash, and the live camera stage as the single dominant artifact. Chrome is matte. Cyan is the live signal, green means a mask is detected, and red means no mask. Typography stays on the system stack so privacy, performance, and legibility outrank decorative branding.
 
 The system is Operate-first on the demo surface (detect, pause, snapshot, inspect telemetry) and Read-first on documentation pages (about, technical overview, privacy). Light mode is a first-class theme with AA contrast for links and body text—not an afterthought invert.
 
 **Key Characteristics:**
 - Camera stage is the hero; chrome stays subordinate
 - Cyan = live/local compute; green = mask OK; red = no-mask / error
-- System UI type + monospace metrics
-- Glass elevation with graceful blur/transparency fallthrough
+- System UI type + monospace metrics with tabular figures
+- Blur only on the navigation bar and the detection toolbar
+- One corner scale: pill controls, 1rem surfaces, 0.5rem badges
 - Touch targets ≥ 44px; visible `focus-visible` rings
 
 ## Colors
@@ -112,7 +113,7 @@ Cyan accent signals “running locally.” Semantic green/red encode detection o
 - **Cyan Soft** (`#38bdf8`): status-neutral text, spinner accent.
 
 ### Secondary
-- **Primary Gradient Blue→Cyan** (`#2563eb` → `#0891b2`): primary CTAs (retry camera, feedback).
+- **Primary solid** (`--wm-fg` on `--wm-bg`): retry and feedback actions. No gradient, no colored halo.
 
 ### Neutral
 - **Void Navy** (`#0b0f19`): dark page background.
@@ -154,33 +155,33 @@ Cyan accent signals “running locally.” Semantic green/red encode detection o
 
 ## Elevation & Depth
 
-Hybrid: translucent panels + light blur, not heavy drop-shadow theater. Status can intensify border glow; prefer offset soft shadows over zero-offset neon halos when adding new elevation.
+Hybrid: the camera is the only luminous object. Navigation and the control bar may blur; panels, documents, and the footer stay flat with a 1px hairline. Status changes the stage border color. Shadows stay neutral.
 
 ### Shadow Vocabulary
-- **Panel** (`0 10px 30px -5px rgba(0,0,0,0.5)`): glass panels
-- **Control bar** (`0 10px 25px rgba(0,0,0,0.5)`): floating toolbar
-- **Toast** (`0 10px 25px rgba(0,0,0,0.6)`): ephemeral status
+- **Panel:** none. A hairline is the edge.
+- **Control bar** (`0 12px 32px -18px rgba(0,0,0,0.55)`): floating toolbar
+- **Stage** (`0 24px 48px -28px rgba(0,0,0,0.65)`): neutral lift under the camera, same shadow in every detection state
 
 ### Named Rules
 **The Blur Budget Rule.** `backdrop-filter` is allowed on nav/panel/control chrome; disable under `prefers-reduced-transparency` / `prefers-reduced-motion`, and avoid stacking multiple large blurs.
 
 ## Shapes
 
-- Controls: pill (`9999px`) for toolbar buttons; `0.75rem` for theme/lang chips
-- Panels / stage: `1rem`–`1.25rem` radii
-- Borders: 1px low-contrast hairlines; stage uses 2px semantic border
+- Controls: pill (`9999px`) for toolbar buttons, theme, language, and primary actions
+- Panels / stage / info sheet: `1rem`
+- Badges and inner metrics: `0.5rem`
 
 ## Components
 
 ### Buttons
-- **Primary:** blue→cyan gradient, white text, `0.75rem` radius, cyan-tinted border/shadow
+- **Primary:** solid foreground fill, background-colored text, pill radius, no glow
 - **Ctrl (toolbar):** ghost pill, cyan icons, `min-height: 2.75rem`
 - **Theme/Lang:** elevated chip, same touch minimum
 - **Focus:** 2px `var(--wm-focus)` ring, 2px offset
 
 ### Cards / Containers
-- **Glass panel / feature card:** translucent slate, 1px border, optional hover accent border
-- **Metric card:** denser padding, monospace value
+- **Info sheet:** one panel, hairline rows, muted labels. Not three equal cards.
+- **Metric card:** denser padding, monospace tabular value
 
 ### Status
 - **Status pill:** neutral / ok / warn variants tied to detection state; announced via `aria-live`
@@ -191,9 +192,10 @@ Hybrid: translucent panels + light blur, not heavy drop-shadow theater. Status c
 - Docs: breadcrumb + section switcher + footer links
 
 ### Signature: Video Stage
-- Dominant rounded stage with semantic border (cyan / green / red)
-- Loading and camera-error overlays in-place
-- Control bar immediately beneath
+- Dominant rounded stage with a 1px semantic border (neutral / green / red)
+- Neutral shadow does not change with detection state
+- Loading and camera-error overlays stay in place
+- Control bar sits immediately beneath
 
 ## Do's and Don'ts
 

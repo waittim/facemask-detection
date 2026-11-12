@@ -167,7 +167,7 @@
     gtag('config', 'G-ZJ6JEE5PWX');
     </script>
 
-    <link rel="stylesheet" type="text/css" href="static/css/style.css?version=3.3.2">
+    <link rel="stylesheet" type="text/css" href="static/css/style.css?version=3.4.2">
 
 </head>
 
@@ -187,14 +187,14 @@
                     <img class="h-10 sm:h-12 w-auto shrink-0" src="static/images/logo_mask_v2.svg" alt="WearMask Logo">
                     <div class="min-w-0">
                         <p class="text-xl sm:text-2xl font-bold tracking-tight text-white truncate" data-i18n="hero.title">WearMask</p>
-                        <p class="text-xs text-gray-400 hidden sm:block truncate max-w-md" data-i18n="hero.subtitle">Real-time face mask detection</p>
+                        <p class="sr-only" data-i18n="hero.subtitle">Real-time face mask detection</p>
                     </div>
                 </a>
             </div>
 
             <!-- Header Actions: Single Theme Cycling Button + Language Dropdown Menu -->
             <div class="flex items-center space-x-2 shrink-0">
-                <button id="btn-theme-cycle" type="button" class="theme-toggle-btn flex items-center justify-center rounded-xl" title="Theme (Auto / Light / Dark)" aria-label="Toggle theme mode">
+                <button id="btn-theme-cycle" type="button" class="theme-toggle-btn flex items-center justify-center" title="Theme (Auto / Light / Dark)" aria-label="Toggle theme mode">
                     <svg id="theme-icon-auto" class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                     </svg>
@@ -402,12 +402,11 @@
         </div>
 
         <!-- 3-Column Feature Cards (collapsible) -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-7xl mx-auto mt-14 sm:mt-16 mb-6 sm:mb-8 feature-cards">
-            <!-- Setup Guide Card -->
-            <details class="feature-card glass-panel rounded-2xl border border-white/10 hover:border-cyan-500/30 transition shadow-lg group">
+        <div class="feature-cards mt-14 sm:mt-16 mb-6 sm:mb-8">
+            <details class="feature-card glass-panel">
                 <summary class="feature-card-summary">
                     <div class="feature-card-header">
-                        <span class="feature-card-label bg-cyan-500/10 text-cyan-400 border-cyan-500/20" data-i18n="setup.label">Setup</span>
+                        <span class="feature-card-label" data-i18n="setup.label">Setup</span>
                         <h3 class="feature-card-title" data-i18n="setup.title">How to get the best experience?</h3>
                     </div>
                     <svg class="feature-card-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -427,10 +426,10 @@
             </details>
 
             <!-- Privacy Statement Card -->
-            <details class="feature-card glass-panel rounded-2xl border border-white/10 hover:border-emerald-500/30 transition shadow-lg group">
+            <details class="feature-card glass-panel">
                 <summary class="feature-card-summary">
                     <div class="feature-card-header">
-                        <span class="feature-card-label bg-emerald-500/10 text-emerald-400 border-emerald-500/20" data-i18n="privacy.label">Privacy</span>
+                        <span class="feature-card-label" data-i18n="privacy.label">Privacy</span>
                         <h3 class="feature-card-title" data-i18n="privacy.title">Privacy statement</h3>
                     </div>
                     <svg class="feature-card-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -454,10 +453,10 @@
             </details>
 
             <!-- Project Overview Card -->
-            <details class="feature-card glass-panel rounded-2xl border border-white/10 hover:border-indigo-500/30 transition shadow-lg group">
+            <details class="feature-card glass-panel">
                 <summary class="feature-card-summary">
                     <div class="feature-card-header">
-                        <span class="feature-card-label bg-indigo-500/10 text-indigo-400 border-indigo-500/20" data-i18n="project.label">Project</span>
+                        <span class="feature-card-label" data-i18n="project.label">Project</span>
                         <h3 class="feature-card-title" data-i18n="project.title">Project overview</h3>
                     </div>
                     <svg class="feature-card-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

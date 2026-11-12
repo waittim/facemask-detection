@@ -9,7 +9,7 @@
     <meta name="description" content="Privacy commitment and system limitations for WearMask: 100% in-browser WebAssembly processing with zero server data telemetry." />
     <link rel="canonical" href="https://facemask-detection.com/privacy/" />
     <link rel="icon" type="image/svg+xml" href="../static/images/logo_mask_v2.svg">
-    <link rel="stylesheet" type="text/css" href="../static/css/style.css?version=3.3.2">
+    <link rel="stylesheet" type="text/css" href="../static/css/style.css?version=3.4.2">
     <!-- Early Theme + Language Boot -->
     <script>
     (function() {
@@ -66,7 +66,7 @@
                     <span data-i18n="nav.liveDemo">Live demo</span>
                 </a>
 
-                <button id="btn-theme-cycle" type="button" class="theme-toggle-btn flex items-center justify-center rounded-xl" title="Theme (Auto / Light / Dark)" aria-label="Toggle theme mode">
+                <button id="btn-theme-cycle" type="button" class="theme-toggle-btn flex items-center justify-center" title="Theme (Auto / Light / Dark)" aria-label="Toggle theme mode">
                     <svg id="theme-icon-auto" class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                     </svg>
@@ -108,7 +108,7 @@
             <span class="doc-subnav-item active" aria-current="page" data-i18n="nav.privacy">Privacy & Limitations</span>
         </nav>
 
-        <article class="glass-panel rounded-2xl p-6 sm:p-10 space-y-10 text-sm text-gray-300 leading-relaxed border border-white/10">
+        <article class="doc-article space-y-10">
             <header class="space-y-3 border-b border-white/10 pb-6">
                 <h1 class="text-2xl sm:text-3xl font-bold text-white" data-i18n="privacyPage.title">Privacy & Limitations</h1>
                 <p class="text-gray-400" data-i18n="privacyPage.subtitle">How WearMask handles camera data, user privacy commitments, and known system boundaries.</p>
@@ -117,7 +117,7 @@
             <!-- Privacy Commitments Section -->
             <section class="space-y-4">
                 <h2 class="text-xl font-bold text-white flex items-center gap-2 border-b border-white/10 pb-2">
-                    <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <svg class="w-5 h-5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                     <span data-i18n="privacyPage.sec1_title">100% Client-Side Privacy Model</span>
                 </h2>
                 <p data-i18n="privacyPage.sec1_body">
