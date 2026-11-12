@@ -181,8 +181,7 @@ input[type="checkbox"],
 .ctrl-btn,
 .theme-toggle-btn,
 .lang-option-btn,
-.perf-toggle,
-.chrome-flags-code {
+.perf-toggle {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
@@ -195,9 +194,7 @@ button {
   color: inherit;
 }
 
-/* Gradient Buttons & Modal Refresh Button */
-.bg-gradient-to-r,
-#camera-error-modal button,
+/* Primary actions */
 .btn-primary {
   background: var(--wm-fg) !important;
   color: var(--wm-bg) !important;
@@ -212,16 +209,12 @@ button {
   text-align: center;
 }
 
-.bg-gradient-to-r:hover,
-#camera-error-modal button:hover,
 .btn-primary:hover {
   background: #ffffff !important;
   color: #0b0f19 !important;
   box-shadow: none !important;
 }
 
-.bg-gradient-to-r:active,
-#camera-error-modal button:active,
 .btn-primary:active,
 #btn-retry-camera:active {
   transform: scale(var(--wm-press-scale)) !important;
@@ -691,7 +684,6 @@ video {
   }
 
   .spinner,
-  .animate-ping,
   .live-dot-pulse,
   .fade-in,
   .ctrl-btn,
@@ -725,14 +717,12 @@ video {
   .theme-toggle-btn,
   .metric-card,
   .floating-feedback a,
-  .bg-gradient-to-r,
   .btn-primary {
     transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, opacity 150ms ease !important;
   }
 
   .ctrl-btn:active,
   .theme-toggle-btn:active,
-  .bg-gradient-to-r:active,
   .btn-primary:active,
   .floating-feedback a:active {
     transform: none !important;
@@ -985,16 +975,7 @@ details.accordion-card > summary {
   user-select: none;
 }
 
-details.accordion-card[open] .accordion-chevron {
-  transform: rotate(180deg);
-}
-
-.accordion-chevron {
-  transition: transform var(--wm-duration) var(--wm-ease), color var(--wm-duration-fast) var(--wm-ease);
-}
-
-/* Language Switcher & Theme Cycle Button */
-.language-switcher button,
+/* Theme cycle button */
 .theme-toggle-btn {
   border-radius: var(--wm-radius-pill);
   min-width: var(--wm-touch-min);
@@ -1014,23 +995,14 @@ details.accordion-card[open] .accordion-chevron {
   flex-shrink: 0;
 }
 
-.language-switcher button:hover,
 .theme-toggle-btn:hover {
   color: #f3f4f6;
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.15);
 }
 
-.language-switcher button:active,
 .theme-toggle-btn:active {
   transform: scale(var(--wm-press-scale));
-}
-
-.language-switcher button.lang-active {
-  background: var(--wm-accent-strong) !important;
-  color: #ffffff !important;
-  font-weight: 600;
-  box-shadow: none;
 }
 
 /* Toast Notifications */
@@ -1264,59 +1236,15 @@ html.light details.accordion-card:hover {
 }
 
 /* Language & Theme Toggle Buttons */
-html.light .language-switcher button,
 html.light .theme-toggle-btn {
   color: #475569;
   background: #f1f5f9;
   border-color: #cbd5e1;
 }
 
-html.light .language-switcher button:hover,
 html.light .theme-toggle-btn:hover {
   color: #0f172a;
   background: #e2e8f0;
-}
-
-html.light .language-switcher button.lang-active {
-  background: var(--wm-accent-strong);
-  color: #ffffff !important;
-  box-shadow: none;
-}
-
-/* Custom Language Select Dropdown */
-.lang-select-btn {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  border-radius: 0.75rem;
-  padding: 0.45rem 2.2rem 0.45rem 0.85rem;
-  color: #9ca3af;
-  background-color: rgba(15, 23, 42, 0.6);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2322d3ee'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.65rem center;
-  background-size: 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 0.8rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    color var(--wm-duration-fast) var(--wm-ease),
-    background-color var(--wm-duration-fast) var(--wm-ease),
-    border-color var(--wm-duration-fast) var(--wm-ease);
-  outline: none;
-}
-
-.lang-select-btn:hover {
-  color: #f3f4f6;
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-.lang-select-btn option {
-  background-color: #0f172a;
-  color: #f3f4f6;
-  padding: 0.5rem;
 }
 
 /* Unified Header Action Buttons & Language Dropdown Menu */
@@ -1701,69 +1629,6 @@ html.light details.feature-card > summary:hover .feature-card-chevron {
   margin-top: 0.4rem;
 }
 
-.chrome-flags-code {
-  position: relative;
-  display: inline-block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 0.7rem;
-  color: #67e8f9;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0.3rem;
-  padding: 0.05rem 0.35rem;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.chrome-flags-code:hover,
-.chrome-flags-code:focus-visible {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(103, 232, 249, 0.4);
-  outline: 2px solid var(--wm-focus);
-  outline-offset: 2px;
-}
-
-.chrome-flags-code::after {
-  content: attr(data-tip);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 6px);
-  transform: translateX(-50%) translateY(2px);
-  padding: 0.25rem 0.45rem;
-  border-radius: 0.35rem;
-  font-family: inherit;
-  font-size: 0.65rem;
-  font-weight: 600;
-  line-height: 1;
-  color: #ecfeff;
-  background: rgba(15, 23, 42, 0.95);
-  border: 1px solid rgba(103, 232, 249, 0.3);
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-  z-index: 5;
-}
-
-.chrome-flags-code:hover::after,
-.chrome-flags-code:focus-visible::after,
-.chrome-flags-code.is-copied::after {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.chrome-flags-code.is-copied {
-  color: #34d399;
-  border-color: rgba(52, 211, 153, 0.45);
-}
-
-.chrome-flags-code.is-copied::after {
-  content: attr(data-tip-copied);
-  color: #a7f3d0;
-  border-color: rgba(52, 211, 153, 0.4);
-}
-
 .feature-card-text,
 .feature-card-copy {
   margin: 0;
@@ -1797,13 +1662,6 @@ html.light details.feature-card > summary:hover .feature-card-chevron {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.feature-card-note {
-  margin: 0;
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  color: #9ca3af;
-}
-
 .feature-card-link {
   display: inline-flex;
   align-items: center;
@@ -1826,39 +1684,6 @@ html.light .feature-card-list,
 html.light .feature-card-text,
 html.light .feature-card-copy {
   color: #475569 !important;
-}
-
-html.light .chrome-flags-code {
-  color: #0369a1 !important;
-  background: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
-}
-
-html.light .chrome-flags-code:hover,
-html.light .chrome-flags-code:focus-visible {
-  background: #e2e8f0 !important;
-  border-color: #94a3b8 !important;
-}
-
-html.light .chrome-flags-code::after {
-  color: #0f172a !important;
-  background: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-}
-
-html.light .chrome-flags-code.is-copied {
-  color: #059669 !important;
-  border-color: #6ee7b7 !important;
-}
-
-html.light .chrome-flags-code.is-copied::after {
-  color: #047857 !important;
-  border-color: #6ee7b7 !important;
-}
-
-html.light .feature-card-note {
-  color: #64748b !important;
 }
 
 html.light .feature-card-footer {
@@ -1925,26 +1750,6 @@ html.light .lang-option-btn {
 html.light .lang-option-btn:hover {
   color: #0f172a !important;
   background: #f1f5f9 !important;
-}
-
-/* Language Dropdown Select in Light Mode */
-html.light .lang-select-btn {
-  color: #475569 !important;
-  background-color: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%230284c7'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-
-html.light .lang-select-btn:hover {
-  color: #0f172a !important;
-  background-color: #f8fafc !important;
-  border-color: #94a3b8 !important;
-}
-
-html.light .lang-select-btn option {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
 }
 
 /* Footer & Background Glows in Light Mode */
@@ -2451,11 +2256,7 @@ html.light .loading-overlay .spinner {
 }
 
 @media (min-width: 1024px) {
-  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
-  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  .lg\:col-span-12 { grid-column: span 12 / span 12 !important; }
-  .lg\:col-span-8 { grid-column: span 8 / span 8 !important; }
-  .lg\:col-span-4 { grid-column: span 4 / span 4 !important; }
+  .lg\:hidden { display: none !important; }
 }
 
 /* --------------------------------------------------------------------------
@@ -2486,6 +2287,7 @@ html.light .loading-overlay .spinner {
 .underline { text-decoration: underline; }
 .leading-snug { line-height: 1.375; }
 .list-disc { list-style-type: disc; }
+.list-decimal { list-style-type: decimal; }
 .list-inside { list-style-position: inside; }
 .transform { transform: translateZ(0); }
 .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter; transition-duration: 150ms; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
@@ -2551,10 +2353,6 @@ html.light .loading-overlay .spinner {
 @keyframes ping {
   75%, 100% { transform: scale(2); opacity: 0; }
 }
-.animate-ping {
-  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
 /* One-shot connection pulse — not a perpetual loop */
 .live-dot-pulse {
   animation: ping 0.9s cubic-bezier(0, 0, 0.2, 1) 2;
@@ -2810,8 +2608,8 @@ html.light .glass-panel.telemetry-panel {
   border-radius: var(--wm-radius-sm);
 }
 
-.bg-gradient-to-r,
-.bg-gradient-to-r *,
+.btn-primary,
+.btn-primary *,
 #btn-retry-camera,
 #btn-retry-camera *,
 .floating-feedback a,
@@ -2819,8 +2617,8 @@ html.light .glass-panel.telemetry-panel {
   color: var(--wm-bg);
 }
 
-html.light .bg-gradient-to-r,
-html.light .bg-gradient-to-r *,
+html.light .btn-primary,
+html.light .btn-primary *,
 html.light #btn-retry-camera,
 html.light #btn-retry-camera *,
 html.light .floating-feedback a,

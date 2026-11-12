@@ -98,6 +98,12 @@
                 applyThemeMode(nextMode);
             });
         }
+
+        window.WearMaskRefreshTheme = function() {
+            var mode = 'auto';
+            try { mode = localStorage.getItem('wearmask.theme') || 'auto'; } catch (e) {}
+            applyThemeMode(mode);
+        };
     }
 
     function resolveI18nBasePath() {
@@ -116,71 +122,33 @@
         return 'i18n/';
     }
 
-    function initChromeFlagsCopy() {
-        function copyTextToClipboard(text) {
-            if (navigator.clipboard && window.isSecureContext) {
-                return navigator.clipboard.writeText(text);
+    function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function(resolve, reject) {
+            var textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                var ok = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                if (ok) resolve();
+                else reject(new Error('Copy command failed'));
+            } catch (err) {
+                document.body.removeChild(textarea);
+                reject(err);
             }
-            return new Promise(function(resolve, reject) {
-                var textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.setAttribute('readonly', '');
-                textarea.style.position = 'fixed';
-                textarea.style.top = '-9999px';
-                document.body.appendChild(textarea);
-                textarea.select();
-                try {
-                    var ok = document.execCommand('copy');
-                    document.body.removeChild(textarea);
-                    if (ok) resolve();
-                    else reject(new Error('Copy command failed'));
-                } catch (err) {
-                    document.body.removeChild(textarea);
-                    reject(err);
-                }
-            });
-        }
-
-        function syncTips() {
-            var copyLabel = window.WearMaskI18n ? WearMaskI18n.t('setup.copyFlags', 'Copy') : 'Copy';
-            var copiedLabel = window.WearMaskI18n ? WearMaskI18n.t('setup.copiedFlags', 'Copied!') : 'Copied!';
-            document.querySelectorAll('.chrome-flags-code').forEach(function(el) {
-                el.setAttribute('data-tip', copyLabel);
-                el.setAttribute('data-tip-copied', copiedLabel);
-                el.setAttribute('aria-label', copyLabel + ' chrome://flags');
-            });
-        }
-
-        function copyChromeFlags(el) {
-            if (el.classList.contains('is-copied')) return;
-            copyTextToClipboard('chrome://flags').then(function() {
-                window.WearMaskHaptics.trigger('medium');
-                el.classList.add('is-copied');
-                setTimeout(function() {
-                    el.classList.remove('is-copied');
-                }, 2000);
-            }).catch(function(err) {
-                console.error('Failed to copy chrome://flags', err);
-            });
-        }
-
-        document.addEventListener('click', function(e) {
-            var target = e.target.closest && e.target.closest('.chrome-flags-code');
-            if (!target) return;
-            e.preventDefault();
-            copyChromeFlags(target);
         });
-
-        document.addEventListener('keydown', function(e) {
-            var target = e.target.closest && e.target.closest('.chrome-flags-code');
-            if (!target) return;
-            if (e.key !== 'Enter' && e.key !== ' ') return;
-            e.preventDefault();
-            copyChromeFlags(target);
-        });
-
-        return syncTips;
     }
+
+    window.WearMaskClipboard = {
+        copyText: copyTextToClipboard
+    };
 
     // Smooth Details Accordion Disclosure (Progressive Enhancement)
     function initSmoothDetails() {
@@ -271,19 +239,18 @@
 
     function init() {
         initTheme();
-        var syncChromeTips = initChromeFlagsCopy();
         initSmoothDetails();
         if (window.WearMaskI18n) {
             WearMaskI18n.init({
                 basePath: resolveI18nBasePath(),
                 onReady: function(dict, lang) {
-                    syncChromeTips();
+                    if (window.WearMaskRefreshTheme) window.WearMaskRefreshTheme();
                     if (typeof window.WearMaskOnI18nReady === 'function') {
                         window.WearMaskOnI18nReady(dict, lang);
                     }
                 },
                 onLangChange: function(dict, lang) {
-                    syncChromeTips();
+                    if (window.WearMaskRefreshTheme) window.WearMaskRefreshTheme();
                     if (typeof window.WearMaskOnI18nChange === 'function') {
                         window.WearMaskOnI18nChange(dict, lang);
                     }

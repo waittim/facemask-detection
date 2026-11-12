@@ -1,21 +1,10 @@
 {
   "page": {
-    "title": "WearMask: Face Mask Detection | Real-time, In-browser AI",
-    "description": "A free face mask detector. Just a tablet, you can get a mask detection AI! Designed for small businesses and public places, let us defeat COVID-19 together."
+    "title": "WearMask: In-browser Face Mask Detection | Privacy-First AI",
+    "description": "WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. No server upload. Powered by YOLO-Fastest and NCNN."
   },
   "language": {
-    "options": {
-      "en": "English",
-      "es": "Español",
-      "zh": "中文",
-      "fr": "Français",
-      "de": "Deutsch",
-      "ja": "日本語",
-      "pt": "Português",
-      "ko": "한국어",
-      "it": "Italiano",
-      "ru": "Русский"
-    }
+    "change": "Change language"
   },
   "hero": {
     "title": "WearMask",
@@ -25,24 +14,19 @@
     "loading": "Loading..."
   },
   "overlay": {
-    "initializing": "Initializing AI model..."
-  },
-  "tips": {
-    "highlight": "Tip:",
-    "message": "Fully cover your nose and mouth to block viral particles."
+    "initializing": "Initializing AI model...",
+    "runtime": "YOLO-Fastest + NCNN C++ runtime",
+    "failed": "Could not load the on-device model."
   },
   "setup": {
     "label": "Setup",
     "title": "How to get the best experience?",
     "steps": [
-      "Launch the latest Chrome browser.",
-      "Open <code class=\"chrome-flags-code\" role=\"button\" tabindex=\"0\">chrome://flags</code> and enable all WebAssembly features.",
-      "Restart Chrome, open this page, and allow camera access.",
-      "Frame rate depends on your device CPU. Safari on iOS is supported but may run at a lower frame rate."
-    ],
-    "copyFlags": "Copy",
-    "copiedFlags": "Copied!",
-    "note": ""
+      "Use the latest Chrome for the fastest detection.",
+      "Allow camera access when the browser asks. Detection then runs on this page.",
+      "SIMD and multi-thread WebAssembly are selected automatically when the browser supports them.",
+      "Frame rate depends on your device CPU. Safari on iOS is supported and uses the compatibility build."
+    ]
   },
   "privacy": {
     "label": "Privacy",
@@ -66,8 +50,8 @@
   },
   "modal": {
     "title": "Camera permission required",
-    "body": "To start mask detection, allow your browser to access the camera in its settings, then refresh this page.",
-    "button": "Refresh page"
+    "body": "To start mask detection, allow camera access in the browser prompt or site settings, then choose Retry camera.",
+    "button": "Retry camera"
   },
   "detection": {
     "labels": [
@@ -91,47 +75,38 @@
     "snapshot": "Snapshot",
     "toggleTelemetry": "Dashboard"
   },
-  "theme": {
-    "dark": "Dark",
-    "light": "Light",
-    "auto": "Auto",
-    "cycleTitle": "Cycle theme"
-  },
   "toast": {
     "snapshotSaved": "Snapshot saved",
     "themeAuto": "Theme: Auto (system)",
     "themeLight": "Theme: Light",
     "themeDark": "Theme: Dark",
     "retryCamera": "Retrying camera...",
-    "dashboardExpanded": "Dashboard expanded",
-    "dashboardCollapsed": "Dashboard collapsed",
-    "detectionPaused": "Detection paused",
-    "detectionResumed": "Detection resumed",
     "switchingCamera": "Switching camera..."
   },
   "telemetry": {
     "title": "Real-time Telemetry",
-    "fps": "FPS",
+    "fps": "Render FPS",
     "latency": "Inference Latency",
     "detectedFaces": "Detected Faces",
     "maskCount": "Masked",
     "noMaskCount": "No Mask",
     "acceleration": "Hardware Accel",
-    "simdActive": "SIMD Enabled",
-    "simdInactive": "SIMD Standard",
-    "threads": "Multi-Threads",
-    "engine": "Engine",
+    "simdActive": "SIMD on",
+    "simdInactive": "SIMD off",
     "perfMode": "Smooth Playback",
     "perfModeDesc": "Decouple video rendering from inference to reduce stutter.",
-    "perfModeOn": "Smooth mode enabled",
-    "perfModeOff": "Smooth mode disabled"
+    "live": "LIVE",
+    "threadsActive": "Multi-thread",
+    "threadsInactive": "Single thread",
+    "close": "Close dashboard"
   },
   "nav": {
     "home": "Home",
     "about": "About",
     "technicalOverview": "Technical & Research",
     "privacy": "Privacy & Limitations",
-    "liveDemo": "Live demo"
+    "liveDemo": "Live demo",
+    "skip": "Skip to content"
   },
   "aboutPage": {
     "title": "About WearMask | In-browser Face Mask Detection",
@@ -174,11 +149,12 @@
     "softwareDesc": "When reusing or discussing implementation code, also reference the relevant repository:",
     "repoDeploy": "Browser deployment:",
     "repoTrain": "Training and data:",
-    "metaTitle": "Machine-readable metadata"
+    "metaTitle": "Machine-readable metadata",
+    "copy": "Copy BibTeX",
+    "copied": "Copied"
   },
   "limitationsPage": {
     "title": "Known Limitations",
-    "subtitle": "Important boundaries and constraints of the WearMask system.",
     "disclaimer": "<strong class=\"text-amber-200\">Not a medical device.</strong> WearMask is a research prototype and public demonstration. It must not be used for medical diagnosis, clinical decision-making, or regulatory compliance without independent validation.",
     "sec1_title": "Detection accuracy",
     "sec1_item1": "Performance depends on camera quality, resolution, and frame rate.",
@@ -212,12 +188,9 @@
     "sec2_item2": "Detection results are never transmitted to backend databases.",
     "sec2_item3": "No registration, sign-in, or personal identification is needed.",
     "sec3_title": "Offline operation",
-    "sec3_body": "After the WebAssembly model files are loaded, detection can continue even if you disconnect from the internet. The initial page load requires network access to download the application and model assets.",
-    "sec4_title": "Full service statement",
-    "sec4_body": "For the complete legal service statement (available in multiple languages), see: <a href=\"#statement\" class=\"text-cyan-400 hover:underline\">Privacy service statement</a>"
+    "sec3_body": "After the WebAssembly model files are loaded, detection can continue even if you disconnect from the internet. The initial page load requires network access to download the application and model assets."
   },
   "researchPage": {
-    "title": "Research",
     "subtitle": "Peer-reviewed publication and associated open-source resources for the WearMask system.",
     "sec1_title": "Paper",
     "paperName": "WearMask: Fast in-browser face mask detection with serverless edge computing for COVID-19",

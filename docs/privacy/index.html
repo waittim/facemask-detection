@@ -9,45 +9,11 @@
     <meta name="description" content="Privacy commitment and system limitations for WearMask: 100% in-browser WebAssembly processing with zero server data telemetry." />
     <link rel="canonical" href="https://facemask-detection.com/privacy/" />
     <link rel="icon" type="image/svg+xml" href="../static/images/logo_mask_v2.svg">
-    <link rel="stylesheet" type="text/css" href="../static/css/style.css?version=3.4.2">
-    <!-- Early Theme + Language Boot -->
-    <script>
-    (function() {
-        var mode = localStorage.getItem('wearmask.theme') || 'auto';
-        var isDark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (isDark) {
-            document.documentElement.classList.remove('light');
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
-        }
-        var SUPPORTED = ['en','zh','es','fr','de','ja','pt','ko','it','ru'];
-        var BCP = { en:'en', zh:'zh-Hans', es:'es', fr:'fr', de:'de', ja:'ja', pt:'pt', ko:'ko', it:'it', ru:'ru' };
-        function norm(lang) {
-            if (!lang) return null;
-            lang = String(lang).toLowerCase().replace('_', '-');
-            if (SUPPORTED.indexOf(lang) !== -1) return lang;
-            var p = lang.split('-')[0];
-            if (p === 'zh') return 'zh';
-            return SUPPORTED.indexOf(p) !== -1 ? p : null;
-        }
-        var lang = null;
-        try {
-            var params = new URLSearchParams(window.location.search);
-            lang = norm(params.get('lang'));
-            if (lang) localStorage.setItem('wearmask.lang', lang);
-            if (!lang) lang = norm(localStorage.getItem('wearmask.lang'));
-        } catch (e) {}
-        if (!lang) lang = norm(navigator.language || navigator.userLanguage) || 'en';
-        document.documentElement.lang = BCP[lang] || 'en';
-        document.documentElement.setAttribute('data-lang', lang);
-        document.documentElement.classList.add('i18n-pending');
-    })();
-    </script>
+    <link rel="stylesheet" type="text/css" href="../static/css/style.css?version=3.5.0">
+    <script src="../static/js/boot.js?v=3.5.0"></script>
 </head>
 <body class="relative min-h-screen flex flex-col justify-between">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to content</a>
     <div class="bg-glow-container" aria-hidden="true">
         <div class="bg-glow-1"></div>
         <div class="bg-glow-2"></div>
@@ -162,7 +128,7 @@
                 </h2>
                 
                 <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 text-xs sm:text-sm text-amber-200" data-i18n-html="limitationsPage.disclaimer">
-                    <strong class="text-amber-200">Non-Medical Device Disclaimer:</strong> WearMask is a research prototype and public demonstration project. It is not a medical device or diagnostic tool and must not be used for medical diagnosis or safety enforcement.
+                    <strong class="text-amber-200">Not a medical device.</strong> WearMask is a research prototype and public demonstration. It must not be used for medical diagnosis, clinical decision-making, or regulatory compliance without independent validation.
                 </div>
 
                 <div class="space-y-3">
@@ -180,7 +146,26 @@
                     <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-gray-300">
                         <li data-i18n="limitationsPage.sec2_item1">Inference speed varies across devices depending on CPU capabilities.</li>
                         <li data-i18n="limitationsPage.sec2_item2">Modern Chrome with WebAssembly SIMD and multi-threading provides optimal performance.</li>
-                        <li data-i18n="limitationsPage.sec2_item3">iOS Safari is supported but may yield lower frame rates on older devices.</li>
+                        <li data-i18n="limitationsPage.sec2_item3">Safari on iOS is supported but typically runs at a lower frame rate.</li>
+                        <li data-i18n="limitationsPage.sec2_item4">Older browsers without WebAssembly support cannot run the demo.</li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="text-base font-semibold text-white" data-i18n="limitationsPage.sec3_title">Scope of use</h3>
+                    <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-gray-300">
+                        <li data-i18n="limitationsPage.sec3_item1">Designed for research, education, and demonstration purposes.</li>
+                        <li data-i18n="limitationsPage.sec3_item2">Not validated for high-stakes public health enforcement.</li>
+                        <li data-i18n="limitationsPage.sec3_item3">Does not verify mask type (N95, surgical, cloth) or proper coverage beyond visual detection.</li>
+                        <li data-i18n="limitationsPage.sec3_item4">May produce false positives or false negatives in real-world conditions.</li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="text-base font-semibold text-white" data-i18n="limitationsPage.sec4_title">Model and data</h3>
+                    <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-gray-300">
+                        <li data-i18n="limitationsPage.sec4_item1">Trained on a specific dataset; generalization to all populations and environments is not guaranteed.</li>
+                        <li data-i18n="limitationsPage.sec4_item2">Model weights and architecture reflect 2020–2023 research; no continuous retraining is provided.</li>
                     </ul>
                 </div>
             </section>
@@ -320,7 +305,7 @@
         </div>
     </footer>
     <div id="toast-msg" class="toast-msg" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="../static/js/i18n.js?v=3.3.2"></script>
-    <script src="../static/js/site-common.js?v=3.3.2"></script>
+    <script src="../static/js/i18n.js?v=3.5.0"></script>
+    <script src="../static/js/site-common.js?v=3.5.0"></script>
 </body>
 </html>

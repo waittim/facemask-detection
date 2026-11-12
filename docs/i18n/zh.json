@@ -1,21 +1,10 @@
 {
   "page": {
-    "title": "WearMask: 口罩检测AI | 实时快速，即开即用",
-    "description": "浏览器内置免费口罩检测器。只需一个平板，你就能获得一个口罩检测AI！为小商业和公共场所设计，让我们共同应对COVID-19。"
+    "title": "WearMask：浏览器端口罩检测 | 隐私优先",
+    "description": "WearMask 是完全在浏览器内通过 WebAssembly 运行的实时口罩检测系统。画面不会上传到服务器。基于 YOLO-Fastest 与 NCNN。"
   },
   "language": {
-    "options": {
-      "en": "English",
-      "es": "Español",
-      "zh": "中文",
-      "fr": "Français",
-      "de": "Deutsch",
-      "ja": "日本語",
-      "pt": "Português",
-      "ko": "한국어",
-      "it": "Italiano",
-      "ru": "Русский"
-    }
+    "change": "切换语言"
   },
   "hero": {
     "title": "WearMask",
@@ -25,24 +14,19 @@
     "loading": "加载中..."
   },
   "overlay": {
-    "initializing": "AI 模型初始化中..."
-  },
-  "tips": {
-    "highlight": "小提示：",
-    "message": "只有完全覆盖鼻孔和嘴巴才能预防病毒哦！"
+    "initializing": "AI 模型初始化中...",
+    "runtime": "YOLO-Fastest + NCNN C++ 运行时",
+    "failed": "无法加载本地模型。"
   },
   "setup": {
     "label": "设置",
     "title": "如何获得最佳体验？",
     "steps": [
-      "启动最新版 Chrome 浏览器。",
-      "打开 <code class=\"chrome-flags-code\" role=\"button\" tabindex=\"0\">chrome://flags</code>，启用所有 WebAssembly 相关功能。",
-      "重启 Chrome，打开本页面并允许开启摄像头。",
-      "检测帧率取决于您的设备 CPU。iOS 暂时只能使用 Safari，检测帧率可能较低。"
-    ],
-    "copyFlags": "复制",
-    "copiedFlags": "已复制",
-    "note": ""
+      "使用最新版 Chrome 可获得最快检测。",
+      "在浏览器询问时允许使用摄像头。检测会在本页本地运行。",
+      "浏览器支持时会自动启用 WebAssembly SIMD 与多线程。",
+      "帧率取决于设备 CPU。iOS 上的 Safari 可以使用兼容构建，帧率可能较低。"
+    ]
   },
   "privacy": {
     "label": "隐私",
@@ -66,8 +50,8 @@
   },
   "modal": {
     "title": "需要摄像头权限",
-    "body": "为了开始口罩检测，请在浏览器设置中允许访问摄像头，然后刷新页面。",
-    "button": "刷新页面"
+    "body": "要开始检测，请在浏览器提示或网站设置中允许使用摄像头，然后点击“重试摄像头”。",
+    "button": "重试摄像头"
   },
   "detection": {
     "labels": [
@@ -91,47 +75,38 @@
     "snapshot": "快照截图",
     "toggleTelemetry": "性能面板"
   },
-  "theme": {
-    "dark": "暗色模式",
-    "light": "亮色模式",
-    "auto": "跟随系统",
-    "cycleTitle": "切换主题"
-  },
   "toast": {
     "snapshotSaved": "快照已保存",
     "themeAuto": "主题：跟随系统",
     "themeLight": "主题：亮色",
     "themeDark": "主题：暗色",
     "retryCamera": "正在重试摄像头...",
-    "dashboardExpanded": "已展开仪表盘",
-    "dashboardCollapsed": "已收起仪表盘",
-    "detectionPaused": "检测已暂停",
-    "detectionResumed": "检测已恢复",
     "switchingCamera": "正在切换摄像头..."
   },
   "telemetry": {
     "title": "实时性能仪表盘",
-    "fps": "帧率 (FPS)",
+    "fps": "渲染帧率",
     "latency": "推理延迟",
     "detectedFaces": "人脸检测结果",
     "maskCount": "已戴口罩",
     "noMaskCount": "未戴口罩",
     "acceleration": "硬件加速",
-    "simdActive": "SIMD 已启用",
-    "simdInactive": "SIMD 标准模式",
-    "threads": "多线程",
-    "engine": "推理引擎",
+    "simdActive": "已启用 SIMD",
+    "simdInactive": "未启用 SIMD",
     "perfMode": "流畅播放",
     "perfModeDesc": "解耦视频渲染与推理，减轻卡顿。",
-    "perfModeOn": "已开启流畅模式",
-    "perfModeOff": "已关闭流畅模式"
+    "live": "实时",
+    "threadsActive": "多线程",
+    "threadsInactive": "单线程",
+    "close": "关闭仪表盘"
   },
   "nav": {
     "home": "首页",
     "about": "关于项目",
     "technicalOverview": "技术架构与论文",
     "privacy": "隐私与已知局限",
-    "liveDemo": "实时体验"
+    "liveDemo": "实时体验",
+    "skip": "跳到主要内容"
   },
   "aboutPage": {
     "title": "关于 WearMask | 浏览器端实时口罩检测",
@@ -174,11 +149,12 @@
     "softwareDesc": "在复用或讨论代码实现时，请同时引用相应的开源仓库：",
     "repoDeploy": "浏览器端部署库：",
     "repoTrain": "模型训练与数据库：",
-    "metaTitle": "机器可读元数据"
+    "metaTitle": "机器可读元数据",
+    "copy": "复制 BibTeX",
+    "copied": "已复制"
   },
   "limitationsPage": {
     "title": "已知局限性",
-    "subtitle": "WearMask 系统的适用边界、技术限制与重要注意事项。",
     "disclaimer": "<strong class=\"text-amber-200\">非医疗器械声明：</strong> WearMask 为学术研究原型与公共演示项目。未经独立验证，不得用于医疗诊断、临床决策或公共安全合规评估。",
     "sec1_title": "检测准确率限制",
     "sec1_item1": "检测性能取决于摄像头质量、分辨率和输出帧率。",
@@ -212,12 +188,9 @@
     "sec2_item2": "口罩佩戴检测结果不会发送到后端数据库。",
     "sec2_item3": "无需注册任何用户账号，不收集个人身份信息。",
     "sec3_title": "支持完全断网运行",
-    "sec3_body": "在 WebAssembly 模型文件初始加载完成后，即使断开网络连接，检测依然可以在本地顺畅运行。",
-    "sec4_title": "完整服务声明",
-    "sec4_body": "查看完整的法律服务声明（提供多种语言版本）：<a href=\"#statement\" class=\"text-cyan-400 hover:underline\">隐私与服务声明 →</a>"
+    "sec3_body": "在 WebAssembly 模型文件初始加载完成后，即使断开网络连接，检测依然可以在本地顺畅运行。"
   },
   "researchPage": {
-    "title": "科研论文与成果",
     "subtitle": "WearMask 系统的同行评审论文与相关开源科研资源。",
     "sec1_title": "学术论文",
     "paperName": "WearMask: Fast in-browser face mask detection with serverless edge computing for COVID-19",

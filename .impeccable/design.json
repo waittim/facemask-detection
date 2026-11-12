@@ -80,8 +80,8 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "Retry camera and feedback actions.",
-      "html": "<button type=\"button\" class=\"bg-gradient-to-r btn-primary\">Retry Camera</button>",
-      "css": ".bg-gradient-to-r,.btn-primary{background:linear-gradient(135deg,var(--wm-primary-from),var(--wm-primary-to));color:#fff;border-radius:var(--wm-radius-md);padding:0.65rem 1.25rem;}"
+      "html": "<button type=\"button\" class=\"btn-primary\">Retry camera</button>",
+      "css": ".btn-primary{background:var(--wm-fg);color:var(--wm-bg);border-radius:var(--wm-radius-pill);padding:0.65rem 1.25rem;}"
     },
     {
       "name": "Control Button",

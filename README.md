@@ -151,7 +151,7 @@ Visit https://facemask-detection.com — no installation required.
 python3 scripts/server.py
 ```
 
-Then open http://127.0.0.1:8888 (falls back to port 8889 if 8888 is in use).
+Then open http://127.0.0.1:8888 (falls back to 8889, then 8890, if the port is in use).
 
 This server sets the COOP/COEP headers required for WebAssembly threading.
 Use the latest Chrome for best performance.
@@ -178,15 +178,27 @@ do not need to rebuild.
 To rebuild from C++ source:
 
 1. Install the [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html)
-2. Build in `src/` (NCNN WebAssembly libraries are bundled under `src/ncnn/`):
+2. Both builds compile `src/yolo.cpp`. The threaded build is the default. The compatibility build defines `YOLO_SYNC` and does not use pthreads. NCNN WebAssembly libraries are bundled under `src/ncnn/`. Model bytes come from `src/assets/` and are packed into each `.data` file.
+
+Threaded build (Chrome with SIMD and threads, plus COOP/COEP):
 
 ```bash
 cd src
-emcmake cmake .
-emmake make
+emcmake cmake -B build
+cmake --build build
 ```
 
-3. Copy the generated `yolo.wasm`, `yolo.js`, and `yolo.data` to `docs/static/model/`
+Copy `build/yolo.wasm`, `build/yolo.js`, and `build/yolo.data` to `docs/static/model/`.
+
+Compatibility build (Safari / iOS):
+
+```bash
+cd src/ios
+emcmake cmake -B build
+cmake --build build
+```
+
+Copy `build/yolo-ios.wasm`, `build/yolo-ios.js`, and `build/yolo-ios.data` to `docs/static/model/ios/`. Replace all three together. The checked-in iOS glue still loads `yolo.data`; a fresh build loads `yolo-ios.data`.
 
 ## Research paper
 
@@ -198,22 +210,23 @@ emmake make
 
 **DOI:** https://doi.org/10.2352/EI.2023.35.11.HPCI-229
 
-More details: https://facemask-detection.com/research/
+More details: https://facemask-detection.com/technical-overview/#research
 
 ## Citation
 
 If you use WearMask in academic work, please cite the paper:
 
 ```bibtex
-@article{
-    wang_wang_louis_wheless_huo_2023,
-    title={WearMask: Fast in-browser face mask detection with serverless edge computing for covid-19},
-    volume={35},
-    DOI={10.2352/ei.2023.35.11.hpci-229},
-    number={11},
-    journal={Electronic Imaging},
-    author={Wang, Zekun and Wang, Pengwei and Louis, Peter C. and Wheless, Lee E. and Huo, Yuankai},
-    year={2023}
+@article{wang2023wearmask,
+  title={WearMask: Fast in-browser face mask detection with serverless edge computing for COVID-19},
+  author={Wang, Zekun and Wang, Pengwei and Louis, Peter C. and Wheless, Lee E. and Huo, Yuankai},
+  journal={Electronic Imaging},
+  volume={35},
+  number={11},
+  pages={229--1},
+  year={2023},
+  publisher={Society for Imaging Science and Technology},
+  doi={10.2352/EI.2023.35.11.HPCI-229}
 }
 ```
 
@@ -222,7 +235,7 @@ When reusing implementation code, also link to the relevant repository:
 - Deployment: https://github.com/waittim/facemask-detection
 - Training: https://github.com/waittim/mask-detector
 
-See also [`CITATION.cff`](CITATION.cff) and https://facemask-detection.com/citation/
+See also [`CITATION.cff`](CITATION.cff) and https://facemask-detection.com/technical-overview/#citation
 
 ## License
 

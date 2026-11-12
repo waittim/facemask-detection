@@ -4,7 +4,7 @@
 (function(global) {
     'use strict';
 
-    var VERSION = '3.3.0';
+    var VERSION = '3.5.0';
     var STORAGE_KEY = 'wearmask.lang';
     var DEFAULT_LANG = 'en';
     var SITE_ORIGIN = 'https://facemask-detection.com';
@@ -33,6 +33,9 @@
     };
 
     function normalizeLang(lang) {
+        if (global.WearMaskBoot && typeof global.WearMaskBoot.normalizeLang === 'function') {
+            return global.WearMaskBoot.normalizeLang(lang);
+        }
         if (!lang) return null;
         lang = String(lang).toLowerCase().replace('_', '-');
         if (SUPPORTED.indexOf(lang) !== -1) return lang;
@@ -43,6 +46,9 @@
     }
 
     function detectLanguage() {
+        if (global.WearMaskBoot && typeof global.WearMaskBoot.detectLanguage === 'function') {
+            return global.WearMaskBoot.detectLanguage();
+        }
         var params = new URLSearchParams(global.location.search);
         var urlLang = normalizeLang(params.get('lang'));
         if (urlLang) {
@@ -270,8 +276,9 @@
         }
         var btn = document.getElementById('lang-dropdown-btn');
         if (btn) {
-            btn.setAttribute('title', 'Change language');
-            btn.setAttribute('aria-label', 'Change language');
+            var changeLabel = t('language.change', 'Change language');
+            btn.setAttribute('title', changeLabel);
+            btn.setAttribute('aria-label', changeLabel);
         }
     }
 
@@ -461,14 +468,6 @@
         return state.ready;
     }
 
-    // Early boot helper (callable from inline <head> script)
-    function bootEarly() {
-        var lang = detectLanguage();
-        applyDocumentLang(lang);
-        document.documentElement.classList.add('i18n-pending');
-        return lang;
-    }
-
     global.WearMaskI18n = {
         VERSION: VERSION,
         STORAGE_KEY: STORAGE_KEY,
@@ -484,7 +483,6 @@
         loadTranslations: loadTranslations,
         switchLanguage: switchLanguage,
         init: init,
-        bootEarly: bootEarly,
         getLang: function() { return state.lang; },
         getDict: function() { return state.dict; }
     };

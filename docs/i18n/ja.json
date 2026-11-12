@@ -1,21 +1,10 @@
 {
   "page": {
-    "title": "WearMask: マスク検出 | ブラウザ内リアルタイム AI",
-    "description": "無料のブラウザ内マスク検出器。タブレット一台でマスク検出 AI を利用できます。小規模事業者や公共の場向けに設計され、COVID-19 と共に立ち向かいましょう。"
+    "title": "WearMask：ブラウザ内マスク検出 | プライバシー優先",
+    "description": "WearMask は WebAssembly によりブラウザ内だけで動作するリアルタイムのマスク検出です。映像はサーバーに送信されません。YOLO-Fastest と NCNN を使用します。"
   },
   "language": {
-    "options": {
-      "en": "English",
-      "es": "Español",
-      "zh": "中文",
-      "fr": "Français",
-      "de": "Deutsch",
-      "ja": "日本語",
-      "pt": "Português",
-      "ko": "한국어",
-      "it": "Italiano",
-      "ru": "Русский"
-    }
+    "change": "言語を変更"
   },
   "hero": {
     "title": "WearMask",
@@ -25,24 +14,19 @@
     "loading": "読み込み中..."
   },
   "overlay": {
-    "initializing": "AI モデルを初期化中..."
-  },
-  "tips": {
-    "highlight": "ヒント:",
-    "message": "ウイルス粒子を防ぐには、鼻と口を完全に覆ってください。"
+    "initializing": "AI モデルを初期化中...",
+    "runtime": "YOLO-Fastest + NCNN C++ ランタイム",
+    "failed": "端末上のモデルを読み込めませんでした。"
   },
   "setup": {
     "label": "セットアップ",
     "title": "最適な体験のために",
     "steps": [
-      "最新版の Chrome ブラウザを起動します。",
-      "<code class=\"chrome-flags-code\" role=\"button\" tabindex=\"0\">chrome://flags</code> を開き、WebAssembly 関連機能をすべて有効にします。",
-      "Chrome を再起動し、このページを開いてカメラへのアクセスを許可します。",
-      "フレームレートはデバイスの CPU に依存します。iOS の Safari もサポートされていますが、フレームレートが低くなる場合があります。"
-    ],
-    "copyFlags": "コピー",
-    "copiedFlags": "コピーしました",
-    "note": ""
+      "最も速い検出には最新の Chrome を使ってください。",
+      "ブラウザが求めたらカメラを許可してください。検出はこのページ上で行われます。",
+      "ブラウザが対応している場合、WebAssembly SIMD とマルチスレッドが自動で選ばれます。",
+      "フレームレートは端末の CPU に依存します。iOS の Safari は互換ビルドで動作し、フレームレートが低くなることがあります。"
+    ]
   },
   "privacy": {
     "label": "プライバシー",
@@ -66,8 +50,8 @@
   },
   "modal": {
     "title": "カメラの許可が必要です",
-    "body": "マスク検出を開始するには、ブラウザの設定でカメラへのアクセスを許可し、このページを更新してください。",
-    "button": "ページを更新"
+    "body": "検出を始めるには、ブラウザの確認またはサイト設定でカメラを許可し、「カメラを再試行」を押してください。",
+    "button": "カメラを再試行"
   },
   "detection": {
     "labels": [
@@ -91,47 +75,38 @@
     "snapshot": "スナップショット",
     "toggleTelemetry": "ダッシュボード"
   },
-  "theme": {
-    "dark": "ダーク",
-    "light": "ライト",
-    "auto": "自動",
-    "cycleTitle": "テーマを切り替え"
-  },
   "toast": {
     "snapshotSaved": "スナップショットを保存しました",
     "themeAuto": "テーマ: 自動（システム）",
     "themeLight": "テーマ: ライト",
     "themeDark": "テーマ: ダーク",
     "retryCamera": "カメラを再試行しています...",
-    "dashboardExpanded": "ダッシュボードを展開しました",
-    "dashboardCollapsed": "ダッシュボードを折りたたみました",
-    "detectionPaused": "検出を一時停止しました",
-    "detectionResumed": "検出を再開しました",
     "switchingCamera": "カメラを切り替えています..."
   },
   "telemetry": {
     "title": "リアルタイムテレメトリ",
-    "fps": "FPS",
+    "fps": "描画 FPS",
     "latency": "推論レイテンシ",
     "detectedFaces": "検出された顔",
     "maskCount": "マスクあり",
     "noMaskCount": "マスクなし",
     "acceleration": "ハードウェア加速",
-    "simdActive": "SIMD 有効",
-    "simdInactive": "SIMD 標準",
-    "threads": "マルチスレッド",
-    "engine": "エンジン",
+    "simdActive": "SIMD オン",
+    "simdInactive": "SIMD オフ",
     "perfMode": "スムーズ再生",
     "perfModeDesc": "描画と推論を分離し、カクつきを軽減。",
-    "perfModeOn": "スムーズモードを有効にしました",
-    "perfModeOff": "スムーズモードを無効にしました"
+    "live": "ライブ",
+    "threadsActive": "マルチスレッド",
+    "threadsInactive": "シングルスレッド",
+    "close": "ダッシュボードを閉じる"
   },
   "nav": {
     "home": "ホーム",
     "about": "概要",
     "technicalOverview": "技術と研究",
     "privacy": "プライバシーと制限事項",
-    "liveDemo": "ライブデモ"
+    "liveDemo": "ライブデモ",
+    "skip": "本文へスキップ"
   },
   "aboutPage": {
     "title": "WearMask について | ブラウザ内顔マスク検出",
@@ -174,11 +149,12 @@
     "softwareDesc": "実装コードを再利用または議論する際は、該当リポジトリも参照してください:",
     "repoDeploy": "ブラウザデプロイ:",
     "repoTrain": "学習とデータ:",
-    "metaTitle": "機械可読メタデータ"
+    "metaTitle": "機械可読メタデータ",
+    "copy": "BibTeX をコピー",
+    "copied": "コピーしました"
   },
   "limitationsPage": {
     "title": "既知の制限事項",
-    "subtitle": "WearMask システムの重要な境界と制約。",
     "disclaimer": "<strong class=\"text-amber-200\">医療機器ではありません。</strong> WearMask は研究プロトタイプおよび公開デモンストレーションです。独立した検証なしに、医療診断、臨床判断、規制遵守に使用してはなりません。",
     "sec1_title": "検出精度",
     "sec1_item1": "性能はカメラの品質、解像度、フレームレートに依存します。",
@@ -212,12 +188,9 @@
     "sec2_item2": "検出結果はバックエンドデータベースに送信されません。",
     "sec2_item3": "登録、サインイン、個人識別は不要です。",
     "sec3_title": "オフライン動作",
-    "sec3_body": "WebAssembly モデルファイルの読み込み後、インターネットを切断しても検出を継続できます。初回ページ読み込みには、アプリケーションとモデルアセットのダウンロードのためのネットワークアクセスが必要です。",
-    "sec4_title": "完全なサービス声明",
-    "sec4_body": "完全な法的サービス声明（複数言語で提供）については、こちらをご覧ください: <a href=\"#statement\" class=\"text-cyan-400 hover:underline\">プライバシーサービス声明</a>"
+    "sec3_body": "WebAssembly モデルファイルの読み込み後、インターネットを切断しても検出を継続できます。初回ページ読み込みには、アプリケーションとモデルアセットのダウンロードのためのネットワークアクセスが必要です。"
   },
   "researchPage": {
-    "title": "研究",
     "subtitle": "WearMask システムの査読付き出版物と関連オープンソースリソース。",
     "sec1_title": "論文",
     "paperName": "WearMask: Fast in-browser face mask detection with serverless edge computing for COVID-19",

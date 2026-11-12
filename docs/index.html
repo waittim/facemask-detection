@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-i18n-title-key="page.title" data-i18n-desc-key="page.description">
 
 <head>
     <meta charset="utf-8">
@@ -20,7 +20,7 @@
     
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content="WearMask: AI Face Mask Detection in Browser" />
-    <meta property="og:description" content="Run AI locally on your device. No installation needed. Protect yourself and others." />
+    <meta property="og:description" content="WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. No server upload. Powered by YOLO-Fastest and NCNN." />
     <meta property="og:image" content="https://facemask-detection.com/static/images/social-preview.jpeg" />
     <meta property="og:url" content="https://facemask-detection.com/" />
     <meta property="og:type" content="website" />
@@ -28,50 +28,10 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="WearMask: AI Face Mask Detection in Browser" />
-    <meta name="twitter:description" content="Run AI locally on your device. No installation needed. Protect yourself and others." />
+    <meta name="twitter:description" content="WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. No server upload. Powered by YOLO-Fastest and NCNN." />
     <meta name="twitter:image" content="https://facemask-detection.com/static/images/social-preview.jpeg" />
     
-    <!-- Early Theme + Language Boot -->
-    <script>
-    (function() {
-        var mode = localStorage.getItem('wearmask.theme') || 'auto';
-        var isDark = false;
-        if (mode === 'auto') {
-            isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        } else {
-            isDark = mode === 'dark';
-        }
-        if (isDark) {
-            document.documentElement.classList.remove('light');
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
-        }
-
-        var SUPPORTED = ['en','zh','es','fr','de','ja','pt','ko','it','ru'];
-        var BCP = { en:'en', zh:'zh-Hans', es:'es', fr:'fr', de:'de', ja:'ja', pt:'pt', ko:'ko', it:'it', ru:'ru' };
-        function norm(lang) {
-            if (!lang) return null;
-            lang = String(lang).toLowerCase().replace('_', '-');
-            if (SUPPORTED.indexOf(lang) !== -1) return lang;
-            var p = lang.split('-')[0];
-            if (p === 'zh') return 'zh';
-            return SUPPORTED.indexOf(p) !== -1 ? p : null;
-        }
-        var lang = null;
-        try {
-            var params = new URLSearchParams(window.location.search);
-            lang = norm(params.get('lang'));
-            if (lang) localStorage.setItem('wearmask.lang', lang);
-            if (!lang) lang = norm(localStorage.getItem('wearmask.lang'));
-        } catch (e) {}
-        if (!lang) lang = norm(navigator.language || navigator.userLanguage) || 'en';
-        document.documentElement.lang = BCP[lang] || 'en';
-        document.documentElement.setAttribute('data-lang', lang);
-        document.documentElement.classList.add('i18n-pending');
-    })();
-    </script>
+    <script src="static/js/boot.js?v=3.5.0"></script>
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -158,21 +118,12 @@
     }
     </script>
     
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZJ6JEE5PWX"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-ZJ6JEE5PWX');
-    </script>
-
-    <link rel="stylesheet" type="text/css" href="static/css/style.css?version=3.4.2">
+    <link rel="stylesheet" type="text/css" href="static/css/style.css?version=3.5.0">
 
 </head>
 
 <body class="relative min-h-screen flex flex-col justify-between">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to content</a>
     <!-- Ambient Background Glows -->
     <div class="bg-glow-container" aria-hidden="true">
         <div class="bg-glow-1"></div>
@@ -246,7 +197,7 @@
                         <div class="text-center">
                             <div class="spinner mx-auto mb-3" aria-hidden="true"></div>
                             <p class="text-sm font-semibold text-cyan-300" data-i18n="overlay.initializing">Initializing WebAssembly AI Model...</p>
-                            <p class="text-xs text-gray-400 mt-1">YOLO-Fastest + NCNN C++ Runtime</p>
+                            <p class="text-xs text-gray-400 mt-1" data-i18n="overlay.runtime">YOLO-Fastest + NCNN C++ runtime</p>
                         </div>
                     </div>
                     
@@ -257,15 +208,15 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
                             </svg>
                         </div>
-                        <h3 class="text-base font-bold text-white mb-1" data-i18n="modal.title">Camera access required</h3>
+                        <h3 class="text-base font-bold text-white mb-1" data-i18n="modal.title">Camera permission required</h3>
                         <p class="text-xs text-gray-300 max-w-[16rem] sm:max-w-xs mb-4 leading-relaxed break-words" data-i18n="modal.body">
-                            To start mask detection, allow your browser to access the camera in its settings, then refresh this page.
+                            To start mask detection, allow camera access in the browser prompt or site settings, then choose Retry camera.
                         </p>
-                        <button id="btn-retry-camera" type="button" class="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold py-2 px-4 rounded-xl text-xs transition shadow-lg flex items-center space-x-1.5 shrink-0">
+                        <button id="btn-retry-camera" type="button" class="btn-primary inline-flex items-center gap-1.5 shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                             </svg>
-                            <span data-i18n="modal.button">Retry Camera</span>
+                            <span data-i18n="modal.button">Retry camera</span>
                         </button>
                     </div>
 
@@ -333,8 +284,8 @@
                             <h2 class="font-bold text-base text-white truncate telemetry-title" data-i18n="telemetry.title">Real-time Telemetry</h2>
                         </div>
                         <div class="flex items-center space-x-2 shrink-0">
-                            <span class="text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">LIVE</span>
-                            <button id="btn-close-telemetry" type="button" class="text-gray-400 hover:text-white transition p-1" title="Close Dashboard" aria-label="Close dashboard">
+                            <span class="text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20" data-i18n="telemetry.live">LIVE</span>
+                            <button id="btn-close-telemetry" type="button" class="text-gray-400 hover:text-white transition p-1" data-i18n-attr="title:telemetry.close|aria-label:telemetry.close" title="Close dashboard" aria-label="Close dashboard">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                 </svg>
@@ -345,7 +296,7 @@
                     <!-- Metrics Grid -->
                     <div class="grid grid-cols-2 gap-2.5">
                         <div class="metric-card">
-                            <div class="text-xs text-gray-400 font-medium mb-1" data-i18n="telemetry.fps">FPS</div>
+                            <div class="text-xs text-gray-400 font-medium mb-1" data-i18n="telemetry.fps">Render FPS</div>
                             <div id="metric-fps" class="metric-value cyan">--</div>
                         </div>
                         <div class="metric-card">
@@ -377,7 +328,7 @@
                                 <p class="text-[11px] text-gray-500 leading-snug mt-0.5" data-i18n="telemetry.perfModeDesc">Decouple video rendering from inference to reduce stutter.</p>
                             </div>
                             <label class="perf-toggle shrink-0" id="perf-toggle-label">
-                                <input type="checkbox" id="toggle-perf-mode" class="perf-toggle-input" checked aria-label="Smooth playback mode">
+                                <input type="checkbox" id="toggle-perf-mode" class="perf-toggle-input" checked data-i18n-attr="aria-label:telemetry.perfMode" aria-label="Smooth Playback">
                                 <span class="perf-toggle-track" aria-hidden="true"></span>
                             </label>
                         </div>
@@ -389,11 +340,11 @@
                         <div class="flex flex-wrap gap-2">
                             <span id="accel-simd" class="accel-badge inactive">
                                 <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                                WebAssembly SIMD
+                                <span class="accel-badge-label">SIMD off</span>
                             </span>
                             <span id="accel-threads" class="accel-badge inactive">
                                 <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                                Multi-Threads
+                                <span class="accel-badge-label">Single thread</span>
                             </span>
                         </div>
                     </div>
@@ -415,12 +366,10 @@
                 </summary>
                 <div class="feature-card-body">
                     <ul class="feature-card-list">
-                        <li data-i18n="setup.steps.0">Launch the latest Chrome browser for best performance.</li>
-                        <li>
-                            <span data-i18n-html="setup.steps.1">Open <code class="chrome-flags-code" role="button" tabindex="0" data-tip="Copy" data-tip-copied="Copied!" aria-label="Copy chrome://flags">chrome://flags</code> and enable all WebAssembly features.</span>
-                        </li>
-                        <li data-i18n="setup.steps.2">Restart Chrome, open this page, and allow camera access.</li>
-                        <li data-i18n="setup.steps.3">Frame rate depends on your device CPU. Safari on iOS is supported but may run at a lower frame rate.</li>
+                        <li data-i18n="setup.steps.0">Use the latest Chrome for the fastest detection.</li>
+                        <li data-i18n="setup.steps.1">Allow camera access when the browser asks. Detection then runs on this page.</li>
+                        <li data-i18n="setup.steps.2">SIMD and multi-thread WebAssembly are selected automatically when the browser supports them.</li>
+                        <li data-i18n="setup.steps.3">Frame rate depends on your device CPU. Safari on iOS is supported and uses the compatibility build.</li>
                     </ul>
                 </div>
             </details>
@@ -513,9 +462,8 @@
 
     <!-- Floating Feedback Action Button -->
     <div class="floating-feedback">
-        <a class="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white px-4 py-3 rounded-full shadow-2xl flex items-center space-x-2 border border-cyan-400/30"
-           data-i18n-attr="href:feedback.mailto|title:feedback.buttonTitle"
-           aria-label="Send feedback">
+        <a data-i18n-attr="href:feedback.mailto|title:feedback.buttonTitle|aria-label:feedback.button"
+           aria-label="Feedback">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
             </svg>
@@ -528,797 +476,10 @@
 
 
     
-    <script>
-    window.WearMaskOnI18nReady = function(dict) {
-        initializeDetection(dict || {});
-    };
-    window.WearMaskOnI18nChange = function() {
-        if (typeof window.WearMaskUpdateDetectionI18n === 'function') {
-            window.WearMaskUpdateDetectionI18n();
-        }
-    };
-    </script>
-    <script src="static/js/i18n.js?v=3.3.2"></script>
-    <script src="static/js/site-common.js?v=3.3.2"></script>
+    <script src="static/js/i18n.js?v=3.5.0"></script>
     <script src="static/js/vendor/wasmFeatureDetect.js?version=2.0.3"></script>
-    
-    <!-- AI Detection & Telemetry Engine -->
-    <script type='text/javascript'>
-    function initializeDetection(translations) {
-        var Module = window.Module = window.Module || {};
-
-        var has_simd = false;
-        var has_threads = false;
-
-        var wasmModuleLoaded = false;
-        var wasmModuleLoadedCallbacks = [];
-
-        var class_names = resolveTranslation('detection.labels', ["background", "No Mask", "Mask"]);
-        var detectionStatus = {
-            welcome: resolveTranslation('detection.status.welcome', 'Welcome!'),
-            maskWarning: resolveTranslation('detection.status.maskWarning', 'Please wear a mask!')
-        };
-        var loadingLabel = resolveTranslation('status.loading', 'Loading...');
-
-        window.WearMaskUpdateDetectionI18n = function() {
-            class_names = resolveTranslation('detection.labels', ["background", "No Mask", "Mask"]);
-            detectionStatus = {
-                welcome: resolveTranslation('detection.status.welcome', 'Welcome!'),
-                maskWarning: resolveTranslation('detection.status.maskWarning', 'Please wear a mask!')
-            };
-            loadingLabel = resolveTranslation('status.loading', 'Loading...');
-            cachedRemindCtx = cachedNoMaskCount > 0
-                ? detectionStatus.maskWarning
-                : detectionStatus.welcome;
-            lastStatusKey = '';
-            updateTelemetryUI(true);
-            var btnPause = document.getElementById('btn-pause');
-            var labelPause = document.getElementById('label-pause');
-            var btnFlip = document.getElementById('btn-flip');
-            var btnSnapshot = document.getElementById('btn-snapshot');
-            var btnToggleTelemetry = document.getElementById('btn-toggle-telemetry');
-            if (btnPause) {
-                var pauseKey = isDetectionPaused ? 'controls.resume' : 'controls.pause';
-                var pauseFallback = isDetectionPaused ? 'Resume' : 'Pause';
-                btnPause.setAttribute('aria-label', resolveTranslation(pauseKey, pauseFallback));
-                if (labelPause) labelPause.textContent = resolveTranslation(pauseKey, pauseFallback);
-            }
-            if (btnFlip) btnFlip.setAttribute('aria-label', resolveTranslation('controls.switchCamera', 'Switch camera'));
-            if (btnSnapshot) btnSnapshot.setAttribute('aria-label', resolveTranslation('controls.snapshot', 'Take snapshot'));
-            if (btnToggleTelemetry) btnToggleTelemetry.setAttribute('aria-label', resolveTranslation('controls.toggleTelemetry', 'Toggle dashboard'));
-        };
-
-        // Telemetry Counters & Controls State
-        var isDetectionPaused = false;
-        var currentFacingMode = 'user';
-        var lastFrameTime = performance.now();
-        var frameCount = 0;
-        var currentFps = 0;
-        var currentStream = null;
-
-        // Performance mode: decouple rendering from inference
-        var INFER_W = 320;
-        var INFER_H = 240;
-        var INFER_INTERVAL_MS = 80;
-        var TELEMETRY_UPDATE_MS = 500;
-        var performanceModeEnabled = true;
-        var inferCanvas = null;
-        var inferCtx = null;
-        var cachedDetections = [];
-        var cachedMaskCount = 0;
-        var cachedNoMaskCount = 0;
-        var cachedRemindCtx = '';
-        var lastInferTime = 0;
-        var inferInFlight = false;
-        var lastTelemetryUpdate = 0;
-        var lastStatusKey = '';
-        var dstByteLength = 0;
-        var lastInferLatency = 0;
-
-        try {
-            performanceModeEnabled = localStorage.getItem('wearmask.performance_mode') !== 'false';
-        } catch (e) {}
-
-        Module.onRuntimeInitialized = function() {
-            wasmModuleLoaded = true;
-            var loadingOverlay = document.getElementById('loading-overlay');
-            var statusBanner = document.getElementById('status-banner');
-            var remindElement = document.getElementById('remind');
-            var cameraError = document.getElementById('camera-error-overlay');
-            if (loadingOverlay) {
-                setTimeout(function() {
-                    loadingOverlay.classList.add('hidden');
-                    var cameraBlocked = cameraError && !cameraError.classList.contains('hidden');
-                    if (statusBanner && !cameraBlocked) {
-                        if (remindElement) {
-                            remindElement.className = 'status-pill status-neutral inline-flex items-center space-x-3';
-                            remindElement.innerHTML = '<span>' + detectionStatus.welcome + '</span>';
-                        }
-                        statusBanner.classList.remove('hidden');
-                    }
-                }, 300);
-            }
-            for (var i = 0; i < wasmModuleLoadedCallbacks.length; i++) {
-                wasmModuleLoadedCallbacks[i]();
-            }
-        };
-
-        wasmFeatureDetect.simd().then(function(simdSupported) {
-            has_simd = simdSupported;
-            updateHardwareBadges('accel-simd', has_simd, resolveTranslation('telemetry.simdActive', 'SIMD Enabled'), resolveTranslation('telemetry.simdInactive', 'SIMD Standard'));
-
-            wasmFeatureDetect.threads().then(function(threadsSupported) {
-                has_threads = threadsSupported;
-                updateHardwareBadges('accel-threads', has_threads, resolveTranslation('telemetry.threads', 'Multi-Threads'), resolveTranslation('telemetry.threads', 'Multi-Threads'));
-
-                if (has_simd && has_threads) {
-                    yolo_module_name = 'static/model/yolo';
-                } else {
-                    yolo_module_name = 'static/model/ios/yolo-ios';
-                }
-
-                var yolowasm = yolo_module_name + '.wasm';
-                var yolojs = yolo_module_name + '.js';
-
-                Module.locateFile = Module.locateFile || function(path) {
-                    var modelDir = yolo_module_name.substring(0, yolo_module_name.lastIndexOf('/') + 1);
-                    return modelDir + path;
-                };
-
-                fetch(yolowasm)
-                    .then(function(response) { return response.arrayBuffer(); })
-                    .then(function(buffer) {
-                        Module.wasmBinary = buffer;
-                        var script = document.createElement('script');
-                        script.src = yolojs;
-                        script.onload = function() {
-                            console.log('NCNN WebAssembly loaded.');
-                        };
-                        document.body.appendChild(script);
-                    });
-            });
-        });
-
-        function updateHardwareBadges(id, isActive, activeText, inactiveText) {
-            var el = document.getElementById(id);
-            if (!el) return;
-            if (isActive) {
-                el.className = 'accel-badge active';
-            } else {
-                el.className = 'accel-badge inactive';
-            }
-        }
-
-        var dst = null;
-        var resultarray = null;
-        var resultbuffer = null;
-
-        ready(function() {
-            initializeStream();
-            setupInteractiveControls();
-            setupPerformanceToggle();
-        });
-
-        function setupPerformanceToggle() {
-            var toggle = document.getElementById('toggle-perf-mode');
-            if (!toggle) return;
-
-            toggle.checked = performanceModeEnabled;
-            toggle.addEventListener('change', function() {
-                if (window.WearMaskHaptics) window.WearMaskHaptics.trigger('selection');
-                performanceModeEnabled = toggle.checked;
-                try {
-                    localStorage.setItem('wearmask.performance_mode', performanceModeEnabled ? 'true' : 'false');
-                } catch (e) {}
-                dstByteLength = 0;
-                cachedDetections = [];
-                cachedMaskCount = 0;
-                cachedNoMaskCount = 0;
-                cachedRemindCtx = detectionStatus.welcome;
-                lastStatusKey = '';
-            });
-        }
-
-        function getInferCanvas() {
-            if (!inferCanvas) {
-                inferCanvas = document.createElement('canvas');
-                inferCanvas.width = INFER_W;
-                inferCanvas.height = INFER_H;
-                inferCtx = inferCanvas.getContext('2d', { willReadFrequently: true });
-            }
-            return inferCtx;
-        }
-
-        function ensureDstBuffer(byteLength) {
-            if (!dst || dstByteLength !== byteLength) {
-                if (dst) _free(dst);
-                dst = _malloc(byteLength);
-                dstByteLength = byteLength;
-            }
-        }
-
-        function getRequiredDstBytes(displayW, displayH) {
-            if (performanceModeEnabled) {
-                return INFER_W * INFER_H * 4;
-            }
-            return displayW * displayH * 4;
-        }
-
-        function drawVideoFrame(ctx, video, width, height) {
-            ctx.save();
-            ctx.scale(-1, 1);
-            ctx.drawImage(video, -width, 0, width, height);
-            ctx.restore();
-        }
-
-        function readResultArray() {
-            return HEAPF32.subarray(
-                resultbuffer / Float32Array.BYTES_PER_ELEMENT,
-                resultbuffer / Float32Array.BYTES_PER_ELEMENT + 6 * 20
-            );
-        }
-
-        function parseDetectionResults(qaqarray, scaleX, scaleY) {
-            var detections = [];
-            var remind_ctx = detectionStatus.welcome;
-            var maskCount = 0;
-            var noMaskCount = 0;
-            var sx = scaleX || 1;
-            var sy = scaleY || 1;
-
-            for (var i = 0; i < 20; i++) {
-                var label = qaqarray[i * 6 + 0];
-                var prob = qaqarray[i * 6 + 1];
-                var bbox_x = qaqarray[i * 6 + 2] * sx;
-                var bbox_y = qaqarray[i * 6 + 3] * sy;
-                var bbox_w = qaqarray[i * 6 + 4] * sx;
-                var bbox_h = qaqarray[i * 6 + 5] * sy;
-
-                if (label == -233) continue;
-
-                var colorBase, colorBg;
-                if (label == 1) {
-                    noMaskCount++;
-                    colorBase = 'rgba(239, 68, 68, 1)';
-                    colorBg = 'rgba(239, 68, 68, 0.25)';
-                    remind_ctx = detectionStatus.maskWarning;
-                } else {
-                    maskCount++;
-                    colorBase = 'rgba(16, 185, 129, 1)';
-                    colorBg = 'rgba(16, 185, 129, 0.25)';
-                    if (remind_ctx !== detectionStatus.maskWarning) {
-                        remind_ctx = detectionStatus.welcome;
-                    }
-                }
-
-                detections.push({
-                    label: label,
-                    prob: prob,
-                    x: bbox_x,
-                    y: bbox_y,
-                    w: bbox_w,
-                    h: bbox_h,
-                    colorBase: colorBase,
-                    colorBg: colorBg
-                });
-            }
-
-            return {
-                detections: detections,
-                maskCount: maskCount,
-                noMaskCount: noMaskCount,
-                remind_ctx: remind_ctx
-            };
-        }
-
-        function drawDetections(ctx, detections) {
-            for (var i = 0; i < detections.length; i++) {
-                var det = detections[i];
-                var labelText = class_names[det.label] + ' ' + Math.round(det.prob * 100) + '%';
-
-                ctx.fillStyle = det.colorBg;
-                ctx.fillRect(det.x, det.y, det.w, det.h);
-
-                ctx.lineWidth = 3;
-                ctx.strokeStyle = det.colorBase;
-                ctx.lineJoin = 'round';
-                ctx.strokeRect(det.x, det.y, det.w, det.h);
-
-                ctx.font = 'bold 14px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-                var textMetrics = ctx.measureText(labelText);
-                var textWidth = textMetrics.width;
-                var textHeight = 22;
-                var padding = 8;
-                var labelX = det.x;
-                var labelY = det.y - 28;
-                if (labelY < 0) labelY = det.y + 8;
-
-                ctx.fillStyle = det.colorBase;
-                ctx.beginPath();
-                if (ctx.roundRect) {
-                    ctx.roundRect(labelX, labelY, textWidth + padding * 2, textHeight + 4, 6);
-                } else {
-                    ctx.rect(labelX, labelY, textWidth + padding * 2, textHeight + 4);
-                }
-                ctx.fill();
-
-                ctx.fillStyle = '#ffffff';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(labelText, labelX + padding, labelY + (textHeight + 4) / 2);
-            }
-        }
-
-        function applyDetectionState(parsed) {
-            cachedDetections = parsed.detections;
-            cachedMaskCount = parsed.maskCount;
-            cachedNoMaskCount = parsed.noMaskCount;
-            cachedRemindCtx = parsed.remind_ctx;
-        }
-
-        function updateTelemetryUI(force) {
-            var now = performance.now();
-            if (!force && now - lastTelemetryUpdate < TELEMETRY_UPDATE_MS) return;
-            lastTelemetryUpdate = now;
-
-            var fpsEl = document.getElementById('metric-fps');
-            if (fpsEl) fpsEl.textContent = currentFps;
-
-            var latencyEl = document.getElementById('metric-latency');
-            if (latencyEl) latencyEl.textContent = lastInferLatency > 0 ? lastInferLatency.toFixed(1) + ' ms' : '--';
-
-            var maskCountEl = document.getElementById('metric-mask-count');
-            var noMaskCountEl = document.getElementById('metric-nomask-count');
-            if (maskCountEl) maskCountEl.textContent = cachedMaskCount;
-            if (noMaskCountEl) noMaskCountEl.textContent = cachedNoMaskCount;
-
-            updateStatus(cachedRemindCtx, cachedMaskCount, cachedNoMaskCount);
-        }
-
-        function runStandardInference(ctx, canvas, displayW, displayH) {
-            var t0 = performance.now();
-            var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            ensureDstBuffer(imageData.data.length);
-            HEAPU8.set(imageData.data, dst);
-            _yolo_ncnn(dst, canvas.width, canvas.height, resultbuffer);
-            lastInferLatency = performance.now() - t0;
-
-            var parsed = parseDetectionResults(readResultArray(), 1, 1);
-            applyDetectionState(parsed);
-            drawDetections(ctx, parsed.detections);
-            updateTelemetryUI(true);
-        }
-
-        function maybeRunOptimizedInference(video, displayW, displayH) {
-            var now = performance.now();
-            if (inferInFlight || now - lastInferTime < INFER_INTERVAL_MS) return;
-            lastInferTime = now;
-            inferInFlight = true;
-
-            var ictx = getInferCanvas();
-            ictx.save();
-            ictx.scale(-1, 1);
-            ictx.drawImage(video, -INFER_W, 0, INFER_W, INFER_H);
-            ictx.restore();
-
-            var t0 = performance.now();
-            var imageData = ictx.getImageData(0, 0, INFER_W, INFER_H);
-            ensureDstBuffer(imageData.data.length);
-            HEAPU8.set(imageData.data, dst);
-            _yolo_ncnn(dst, INFER_W, INFER_H, resultbuffer);
-            lastInferLatency = performance.now() - t0;
-
-            var scaleX = displayW / INFER_W;
-            var scaleY = displayH / INFER_H;
-            applyDetectionState(parseDetectionResults(readResultArray(), scaleX, scaleY));
-            inferInFlight = false;
-        }
-
-        function initializeStream() {
-            var isStreaming = false;
-            var video = document.getElementById('video');
-            var canvas = document.getElementById('canvas');
-            var ctx = canvas.getContext('2d');
-            var w = 640;
-            var h = 480;
-            var constraints = { audio: false, video: { width: w, height: h, facingMode: currentFacingMode } };
-
-            if (currentStream) {
-                currentStream.getTracks().forEach(function(track) { track.stop(); });
-            }
-
-            navigator.mediaDevices.getUserMedia(constraints)
-                .then(function(mediaStream) {
-                    currentStream = mediaStream;
-                    video.srcObject = mediaStream;
-                    video.onloadedmetadata = function() {
-                        video.play();
-                    };
-                    toggleCameraModal(true);
-                })
-                .catch(function(err) {
-                    console.log('Camera error:', err.message);
-                    toggleCameraModal(false);
-                });
-
-            video.addEventListener('canplay', function() {
-                if (!isStreaming) {
-                    if (video.videoWidth > 0) {
-                        var videoAspect = video.videoWidth / video.videoHeight;
-                        var containerWidth = 640;
-                        w = containerWidth;
-                        h = containerWidth / videoAspect;
-                    }
-                    canvas.setAttribute('width', w);
-                    canvas.setAttribute('height', h);
-                    isStreaming = true;
-                }
-            }, false);
-
-            video.addEventListener('play', function() {
-                if (wasmModuleLoaded) {
-                    mallocAndCallSFilter();
-                } else {
-                    wasmModuleLoadedCallbacks.push(mallocAndCallSFilter);
-                }
-
-                function mallocAndCallSFilter() {
-                    ensureDstBuffer(getRequiredDstBytes(canvas.width, canvas.height));
-                    if (!resultarray) resultarray = new Float32Array(6 * 20);
-                    if (!resultbuffer) {
-                        resultbuffer = _malloc(6 * 20 * Float32Array.BYTES_PER_ELEMENT);
-                        HEAPF32.set(resultarray, resultbuffer / Float32Array.BYTES_PER_ELEMENT);
-                    }
-
-                    cachedRemindCtx = detectionStatus.welcome;
-                    sFilter();
-                }
-            });
-
-            function sFilter() {
-                if (video.paused || video.ended) return;
-
-                if (!isDetectionPaused) {
-                    var now = performance.now();
-                    frameCount++;
-
-                    if (now - lastFrameTime >= 1000) {
-                        currentFps = Math.round((frameCount * 1000) / (now - lastFrameTime));
-                        frameCount = 0;
-                        lastFrameTime = now;
-                    }
-
-                    drawVideoFrame(ctx, video, w, h);
-
-                    if (performanceModeEnabled) {
-                        maybeRunOptimizedInference(video, w, h);
-                        drawDetections(ctx, cachedDetections);
-                        updateTelemetryUI(false);
-                    } else {
-                        runStandardInference(ctx, canvas, w, h);
-                    }
-                }
-
-                window.requestAnimationFrame(sFilter);
-            }
-        }
-
-        function updateStatus(remind_ctx, maskCount, noMaskCount) {
-            var remindElement = document.getElementById('remind');
-            var statusBanner = document.getElementById('status-banner');
-            var stageElement = document.getElementById('video-stage');
-            if (!remindElement) return;
-
-            var statusKey = (noMaskCount > 0 ? 'warn' : (maskCount > 0 ? 'ok' : 'neutral')) + '|' + (remind_ctx || loadingLabel);
-            if (statusKey === lastStatusKey) return;
-            lastStatusKey = statusKey;
-
-            if (statusBanner) statusBanner.classList.remove('hidden');
-            if (statusBanner) {
-                statusBanner.setAttribute('aria-live', noMaskCount > 0 ? 'assertive' : 'polite');
-            }
-
-            var statusText = remind_ctx || loadingLabel;
-
-            if (noMaskCount > 0) {
-                remindElement.className = 'status-pill status-warn inline-flex items-center space-x-3';
-                if (stageElement) stageElement.className = 'video-stage w-full mx-auto status-nomask';
-            } else if (maskCount > 0) {
-                remindElement.className = 'status-pill status-ok inline-flex items-center space-x-3';
-                if (stageElement) stageElement.className = 'video-stage w-full mx-auto status-mask';
-            } else {
-                remindElement.className = 'status-pill status-neutral inline-flex items-center space-x-3';
-                if (stageElement) stageElement.className = 'video-stage w-full mx-auto';
-            }
-
-            remindElement.innerHTML = '<span>' + statusText + '</span>';
-        }
-
-        function setupInteractiveControls() {
-            // Pause / Play Button
-            var btnPause = document.getElementById('btn-pause');
-            var iconPause = document.getElementById('icon-pause');
-            var iconPlay = document.getElementById('icon-play');
-            var labelPause = document.getElementById('label-pause');
-            var btnFlip = document.getElementById('btn-flip');
-            var btnSnapshot = document.getElementById('btn-snapshot');
-            var btnToggleTelemetry = document.getElementById('btn-toggle-telemetry');
-
-            if (btnPause) {
-                btnPause.setAttribute('aria-label', resolveTranslation('controls.pause', 'Pause'));
-            }
-            if (btnFlip) {
-                btnFlip.setAttribute('aria-label', resolveTranslation('controls.switchCamera', 'Switch camera'));
-            }
-            if (btnSnapshot) {
-                btnSnapshot.setAttribute('aria-label', resolveTranslation('controls.snapshot', 'Take snapshot'));
-            }
-            if (btnToggleTelemetry) {
-                btnToggleTelemetry.setAttribute('aria-label', resolveTranslation('controls.toggleTelemetry', 'Toggle dashboard'));
-            }
-
-            if (btnPause) {
-                btnPause.addEventListener('click', function() {
-                    if (window.WearMaskHaptics) window.WearMaskHaptics.trigger('light');
-                    isDetectionPaused = !isDetectionPaused;
-                    btnPause.classList.toggle('active', isDetectionPaused);
-                    btnPause.setAttribute('aria-pressed', isDetectionPaused ? 'true' : 'false');
-                    if (isDetectionPaused) {
-                        iconPause.classList.add('hidden');
-                        iconPlay.classList.remove('hidden');
-                        if (labelPause) labelPause.textContent = resolveTranslation('controls.resume', 'Resume');
-                        btnPause.setAttribute('aria-label', resolveTranslation('controls.resume', 'Resume'));
-                    } else {
-                        iconPlay.classList.add('hidden');
-                        iconPause.classList.remove('hidden');
-                        if (labelPause) labelPause.textContent = resolveTranslation('controls.pause', 'Pause');
-                        btnPause.setAttribute('aria-label', resolveTranslation('controls.pause', 'Pause'));
-                    }
-                });
-            }
-
-            // Flip Camera Button
-            if (btnFlip) {
-                btnFlip.addEventListener('click', function() {
-                    if (window.WearMaskHaptics) window.WearMaskHaptics.trigger('light');
-                    currentFacingMode = (currentFacingMode === 'user') ? 'environment' : 'user';
-                    initializeStream();
-                    showToast(resolveTranslation('toast.switchingCamera', 'Switching camera...'));
-                });
-            }
-
-            // Retry Camera Button Handler
-            var btnRetryCamera = document.getElementById('btn-retry-camera');
-            if (btnRetryCamera) {
-                btnRetryCamera.addEventListener('click', function() {
-                    if (window.WearMaskHaptics) window.WearMaskHaptics.trigger('medium');
-                    initializeStream();
-                    showToast(resolveTranslation('toast.retryCamera', 'Retrying camera...'));
-                });
-            }
-
-            // Snapshot Button
-            if (btnSnapshot) {
-                btnSnapshot.addEventListener('click', function() {
-                    var canvas = document.getElementById('canvas');
-                    if (!canvas) return;
-                    if (window.WearMaskHaptics) window.WearMaskHaptics.trigger('medium');
-                    var link = document.createElement('a');
-                    link.download = 'wearmask_snapshot_' + Date.now() + '.png';
-                    link.href = canvas.toDataURL('image/png');
-                    link.click();
-                    showToast(resolveTranslation('toast.snapshotSaved', 'Snapshot saved'));
-                });
-            }
-
-            // Dashboard Toggle & Collapsing Logic (proportional 2:1 grid animation)
-            var btnCloseTelemetry = document.getElementById('btn-close-telemetry');
-            var workspaceGrid = document.getElementById('workspace-grid');
-            var telemetryCol = document.getElementById('telemetry-col');
-
-            var isTelemetryVisible = localStorage.getItem('wearmask.telemetry_visible') === 'true';
-
-            function applyTelemetryVisibility(visible) {
-                isTelemetryVisible = visible;
-                localStorage.setItem('wearmask.telemetry_visible', visible ? 'true' : 'false');
-
-                if (btnToggleTelemetry) {
-                    btnToggleTelemetry.classList.toggle('active', visible);
-                    btnToggleTelemetry.setAttribute('aria-expanded', visible ? 'true' : 'false');
-                }
-
-                if (!telemetryCol || !workspaceGrid) return;
-
-                workspaceGrid.classList.toggle('is-telemetry-collapsed', !visible);
-                telemetryCol.setAttribute('aria-hidden', visible ? 'false' : 'true');
-            }
-
-            // Apply initial state without animating on first paint
-            if (workspaceGrid) workspaceGrid.classList.add('no-transition');
-            applyTelemetryVisibility(isTelemetryVisible);
-            requestAnimationFrame(function() {
-                requestAnimationFrame(function() {
-                    if (workspaceGrid) workspaceGrid.classList.remove('no-transition');
-                });
-            });
-
-            if (btnToggleTelemetry) {
-                btnToggleTelemetry.addEventListener('click', function() {
-                    if (window.WearMaskHaptics) window.WearMaskHaptics.trigger('selection');
-                    applyTelemetryVisibility(!isTelemetryVisible);
-                });
-            }
-
-            if (btnCloseTelemetry) {
-                btnCloseTelemetry.addEventListener('click', function() {
-                    if (window.WearMaskHaptics) window.WearMaskHaptics.trigger('selection');
-                    applyTelemetryVisibility(false);
-                    if (btnToggleTelemetry) btnToggleTelemetry.focus();
-                });
-            }
-
-            // Apple WWDC Fluid Sheet Direct Manipulation (Pointer Events + Velocity + Rubberband + Momentum Projection)
-            function setupTelemetryGesture() {
-                var panel = document.querySelector('.telemetry-panel');
-                var handleBar = document.querySelector('.telemetry-drag-handle-bar');
-                var header = document.querySelector('.telemetry-panel-header');
-                if (!panel || !telemetryCol) return;
-
-                var startY = 0;
-                var currentY = 0;
-                var isDragging = false;
-                var history = [];
-                var panelHeight = 0;
-
-                // Apple WWDC exact rubberband resistance function
-                function rubberband(overshoot, dimension, constant) {
-                    constant = constant || 0.55;
-                    return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
-                }
-
-                // Apple WWDC exact scroll/flick momentum projection
-                function project(initialVelocity, decelerationRate) {
-                    decelerationRate = decelerationRate || 0.998;
-                    return (initialVelocity / 1000) * decelerationRate / (1 - decelerationRate);
-                }
-
-                function onPointerDown(e) {
-                    if (window.innerWidth >= 1024 || !isTelemetryVisible) return;
-                    if (e.target && e.target.closest && e.target.closest('button, input, a, label')) return;
-
-                    startY = e.clientY;
-                    currentY = 0;
-                    isDragging = false;
-                    panelHeight = panel.offsetHeight || 320;
-                    history = [{ y: e.clientY, time: performance.now() }];
-
-                    var captureTarget = handleBar || header || panel;
-                    try {
-                        captureTarget.setPointerCapture(e.pointerId);
-                    } catch (err) {}
-                }
-
-                function onPointerMove(e) {
-                    if (!history.length || window.innerWidth >= 1024 || !isTelemetryVisible) return;
-                    var now = performance.now();
-                    var rawDelta = e.clientY - startY;
-
-                    // Small hysteresis before committing to vertical swipe
-                    if (!isDragging) {
-                        if (Math.abs(rawDelta) > 8) {
-                            isDragging = true;
-                            panel.style.transition = 'none';
-                        } else {
-                            return;
-                        }
-                    }
-
-                    history.push({ y: e.clientY, time: now });
-                    if (history.length > 5) history.shift();
-
-                    if (rawDelta < 0) {
-                        currentY = -rubberband(Math.abs(rawDelta), panelHeight, 0.55);
-                    } else {
-                        currentY = rawDelta;
-                    }
-
-                    panel.style.transform = 'translateY(' + currentY + 'px)';
-                }
-
-                function onPointerUp(e) {
-                    if (!isDragging) {
-                        history = [];
-                        return;
-                    }
-                    isDragging = false;
-                    panel.style.transition = 'transform var(--ws-duration) var(--ws-ease)';
-
-                    var v = 0;
-                    if (history.length >= 2) {
-                        var first = history[0];
-                        var last = history[history.length - 1];
-                        var dt = (last.time - first.time) / 1000;
-                        if (dt > 0.001) {
-                            v = (last.y - first.y) / dt;
-                        }
-                    }
-                    history = [];
-
-                    var projected = currentY + project(v);
-                    var shouldDismiss = (projected > panelHeight * 0.35 && currentY > 30) || (v > 380 && currentY > 20);
-
-                    if (shouldDismiss) {
-                        if (window.WearMaskHaptics) window.WearMaskHaptics.trigger('light');
-                        panel.style.transform = '';
-                        panel.style.transition = '';
-                        applyTelemetryVisibility(false);
-                    } else {
-                        panel.style.transform = '';
-                        setTimeout(function() {
-                            panel.style.transition = '';
-                        }, 350);
-                    }
-                }
-
-                var dragTarget = handleBar || header;
-                if (dragTarget) {
-                    dragTarget.addEventListener('pointerdown', onPointerDown);
-                    dragTarget.addEventListener('pointermove', onPointerMove);
-                    dragTarget.addEventListener('pointerup', onPointerUp);
-                    dragTarget.addEventListener('pointercancel', onPointerUp);
-                }
-            }
-
-            setupTelemetryGesture();
-        }
-
-        var toastHideTimer = null;
-        function showToast(msg) {
-            var toast = document.getElementById('toast-msg');
-            if (!toast) return;
-            toast.textContent = msg;
-            toast.classList.remove('show');
-            void toast.offsetWidth;
-            toast.classList.add('show');
-            if (toastHideTimer) clearTimeout(toastHideTimer);
-            toastHideTimer = setTimeout(function() {
-                toast.classList.remove('show');
-            }, 2200);
-        }
-
-        function toggleCameraModal(success) {
-            var overlay = document.getElementById('camera-error-overlay');
-            var statusBanner = document.getElementById('status-banner');
-            var loadingOverlay = document.getElementById('loading-overlay');
-            if (!overlay) return;
-            if (success) {
-                overlay.classList.add('hidden');
-            } else {
-                overlay.classList.remove('hidden');
-                if (loadingOverlay) loadingOverlay.classList.add('hidden');
-                if (statusBanner) statusBanner.classList.add('hidden');
-            }
-        }
-
-        function resolveTranslation(path, fallback) {
-            if (window.WearMaskI18n) {
-                return WearMaskI18n.t(path, fallback);
-            }
-            if (!translations || !path) return fallback;
-            var value = path.split('.').reduce(function(acc, key) {
-                return acc && acc[key] !== undefined ? acc[key] : undefined;
-            }, translations);
-            return value !== undefined ? value : fallback;
-        }
-
-        function ready(fn) {
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', fn);
-            } else {
-                fn();
-            }
-        }
-    }
-    </script>
+    <script src="static/js/detect.js?v=3.5.0"></script>
+    <script src="static/js/site-common.js?v=3.5.0"></script>
 
 </body>
 

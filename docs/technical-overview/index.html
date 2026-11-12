@@ -9,42 +9,8 @@
     <meta name="description" content="Technical architecture, peer-reviewed paper, and citation info for WearMask: YOLO-Fastest, NCNN, C++, WebAssembly, and browser-based face mask detection." />
     <link rel="canonical" href="https://facemask-detection.com/technical-overview/" />
     <link rel="icon" type="image/svg+xml" href="../static/images/logo_mask_v2.svg">
-    <link rel="stylesheet" type="text/css" href="../static/css/style.css?version=3.4.2">
-    <!-- Early Theme + Language Boot -->
-    <script>
-    (function() {
-        var mode = localStorage.getItem('wearmask.theme') || 'auto';
-        var isDark = mode === 'dark' || (mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (isDark) {
-            document.documentElement.classList.remove('light');
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
-        }
-        var SUPPORTED = ['en','zh','es','fr','de','ja','pt','ko','it','ru'];
-        var BCP = { en:'en', zh:'zh-Hans', es:'es', fr:'fr', de:'de', ja:'ja', pt:'pt', ko:'ko', it:'it', ru:'ru' };
-        function norm(lang) {
-            if (!lang) return null;
-            lang = String(lang).toLowerCase().replace('_', '-');
-            if (SUPPORTED.indexOf(lang) !== -1) return lang;
-            var p = lang.split('-')[0];
-            if (p === 'zh') return 'zh';
-            return SUPPORTED.indexOf(p) !== -1 ? p : null;
-        }
-        var lang = null;
-        try {
-            var params = new URLSearchParams(window.location.search);
-            lang = norm(params.get('lang'));
-            if (lang) localStorage.setItem('wearmask.lang', lang);
-            if (!lang) lang = norm(localStorage.getItem('wearmask.lang'));
-        } catch (e) {}
-        if (!lang) lang = norm(navigator.language || navigator.userLanguage) || 'en';
-        document.documentElement.lang = BCP[lang] || 'en';
-        document.documentElement.setAttribute('data-lang', lang);
-        document.documentElement.classList.add('i18n-pending');
-    })();
-    </script>
+    <link rel="stylesheet" type="text/css" href="../static/css/style.css?version=3.5.0">
+    <script src="../static/js/boot.js?v=3.5.0"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -69,7 +35,7 @@
     </script>
 </head>
 <body class="relative min-h-screen flex flex-col justify-between">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content" data-i18n="nav.skip">Skip to content</a>
     <div class="bg-glow-container" aria-hidden="true">
         <div class="bg-glow-1"></div>
         <div class="bg-glow-2"></div>
@@ -185,12 +151,31 @@
                 </dl>
             </section>
 
+            <section class="space-y-4">
+                <h2 class="text-xl font-bold text-white border-b border-white/10 pb-2" data-i18n="techPage.sec4_title">Detection classes</h2>
+                <ul class="list-disc list-inside space-y-2">
+                    <li data-i18n="techPage.cls1">Background</li>
+                    <li data-i18n="techPage.cls2">No Mask</li>
+                    <li data-i18n="techPage.cls3">Mask</li>
+                </ul>
+            </section>
+
+            <section class="space-y-4">
+                <h2 class="text-xl font-bold text-white border-b border-white/10 pb-2" data-i18n="techPage.sec5_title">Source code locations</h2>
+                <ul class="list-disc list-inside space-y-2">
+                    <li data-i18n-html="techPage.src1"><strong class="text-white">C++ inference:</strong> <a href="https://github.com/waittim/facemask-detection/blob/master/src/yolo.cpp" class="hover:underline">src/yolo.cpp</a></li>
+                    <li data-i18n-html="techPage.src2"><strong class="text-white">HTML / CSS UI:</strong> <a href="https://github.com/waittim/facemask-detection/blob/master/docs/index.html" class="hover:underline">docs/index.html</a></li>
+                    <li data-i18n-html="techPage.src3"><strong class="text-white">Training scripts:</strong> <a href="https://github.com/waittim/mask-detector" class="hover:underline">mask-detector</a></li>
+                </ul>
+            </section>
+
             <!-- Peer-Reviewed Research Section -->
             <section id="research" class="space-y-4 pt-4 border-t border-white/10">
                 <h2 class="text-xl font-bold text-white flex items-center gap-2 border-b border-white/10 pb-2">
                     <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                    <span data-i18n="researchPage.sec1_title">Peer-Reviewed Publication</span>
+                    <span data-i18n="researchPage.sec1_title">Paper</span>
                 </h2>
+                <p data-i18n="researchPage.subtitle">Peer-reviewed publication and associated open-source resources for the WearMask system.</p>
                 <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-5 space-y-3">
                     <p class="font-semibold text-cyan-300 text-base leading-snug" data-i18n="researchPage.paperName">
                         WearMask: Fast in-browser face mask detection with serverless edge computing for COVID-19
@@ -208,6 +193,24 @@
                         <a href="https://doi.org/10.2352/EI.2023.35.11.HPCI-229" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">10.2352/EI.2023.35.11.HPCI-229</a>
                     </p>
                 </div>
+                <h3 class="text-lg font-bold text-white" data-i18n="researchPage.sec2_title">Abstract summary</h3>
+                <p data-i18n="researchPage.abstractText">WearMask presents a lightweight face mask detection system that runs entirely in the web browser using YOLO-Fastest, NCNN, and WebAssembly. The design enables serverless edge computing: inference happens on the client device without uploading camera data to a remote server. This approach supports privacy-preserving, low-cost deployment for public-facing mask detection scenarios during the COVID-19 pandemic and beyond.</p>
+                <h3 class="text-lg font-bold text-white" data-i18n="researchPage.sec3_title">Open resources</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li data-i18n-html="researchPage.res1"><strong class="text-white">Live application:</strong> <a href="https://facemask-detection.com/" class="hover:underline">facemask-detection.com</a></li>
+                    <li data-i18n-html="researchPage.res2"><strong class="text-white">Deployment code:</strong> <a href="https://github.com/waittim/facemask-detection" class="hover:underline">github.com/waittim/facemask-detection</a></li>
+                    <li data-i18n-html="researchPage.res3"><strong class="text-white">Training code:</strong> <a href="https://github.com/waittim/mask-detector" class="hover:underline">github.com/waittim/mask-detector</a></li>
+                    <li data-i18n-html="researchPage.res4"><strong class="text-white">Dataset:</strong> <a href="https://github.com/waittim/mask-detector/tree/master/modeling/data" class="hover:underline">mask-detector/modeling/data</a></li>
+                    <li data-i18n-html="researchPage.res5"><strong class="text-white">Model architecture:</strong> YOLO-Fastest</li>
+                </ul>
+                <h3 class="text-lg font-bold text-white" data-i18n="researchPage.sec4_title">Reproducing experiments</h3>
+                <ol class="list-decimal list-inside space-y-2">
+                    <li data-i18n-html="researchPage.step1">Clone <a href="https://github.com/waittim/mask-detector" class="text-cyan-400 hover:underline">mask-detector</a> and install Python 3.8 dependencies.</li>
+                    <li data-i18n-html="researchPage.step2">Train or use pretrained weights (<code>best.pt</code> / <code>best.weights</code>).</li>
+                    <li data-i18n="researchPage.step3">Convert PyTorch → Darknet → NCNN → optimized NCNN following the repository README.</li>
+                    <li data-i18n-html="researchPage.step4">Build the C++ WebAssembly module from <a href="https://github.com/waittim/facemask-detection" class="text-cyan-400 hover:underline">facemask-detection</a>.</li>
+                    <li data-i18n-html="researchPage.step5">Deploy via GitHub Pages or run locally with <code>python3 scripts/server.py</code>.</li>
+                </ol>
             </section>
 
             <!-- Citation (BibTeX) Section -->
@@ -215,12 +218,16 @@
                 <div class="flex items-center justify-between">
                     <h2 class="text-xl font-bold text-white flex items-center gap-2">
                         <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                        <span data-i18n="citationPage.bibtexTitle">BibTeX Citation</span>
+                        <span data-i18n="citationPage.title">How to Cite WearMask</span>
                     </h2>
-                    <button id="btn-copy-bibtex" type="button" aria-label="Copy BibTeX Citation">
+                </div>
+                <p data-i18n="citationPage.subtitle">Preferred citation formats for the WearMask research paper and software.</p>
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-white" data-i18n="citationPage.bibtexTitle">BibTeX</h3>
+                    <button id="btn-copy-bibtex" type="button" data-i18n-attr="aria-label:citationPage.copy" aria-label="Copy BibTeX">
                         <svg class="bibtex-copy-icon w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                         <svg class="bibtex-check-icon w-3.5 h-3.5 shrink-0 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        <span class="bibtex-copy-text whitespace-nowrap">Copy BibTeX</span>
+                        <span class="bibtex-copy-text whitespace-nowrap" data-i18n="citationPage.copy">Copy BibTeX</span>
                     </button>
                 </div>
                 <pre id="bibtex-code" class="bg-slate-950/80 border border-white/10 rounded-xl p-4 text-xs sm:text-sm text-cyan-300 font-mono overflow-x-auto leading-relaxed">@article{wang2023wearmask,
@@ -234,6 +241,16 @@
   publisher={Society for Imaging Science and Technology},
   doi={10.2352/EI.2023.35.11.HPCI-229}
 }</pre>
+                <h3 class="text-lg font-bold text-white" data-i18n="citationPage.paperTitle">Research paper (preferred)</h3>
+                <p data-i18n="citationPage.paperDesc">When discussing the WearMask system, methods, or research contributions, cite the peer-reviewed paper:</p>
+                <p data-i18n-html="citationPage.paperCitation">Wang, Z., Wang, P., Louis, P. C., Wheless, L. E., &amp; Huo, Y. (2023). WearMask: Fast in-browser face mask detection with serverless edge computing for COVID-19. <em>Electronic Imaging</em>, 35(11). https://doi.org/10.2352/EI.2023.35.11.HPCI-229</p>
+                <h3 class="text-lg font-bold text-white" data-i18n="citationPage.softwareTitle">Software repositories</h3>
+                <p data-i18n="citationPage.softwareDesc">When reusing or discussing implementation code, also reference the relevant repository:</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><span data-i18n="citationPage.repoDeploy">Browser deployment:</span> <a href="https://github.com/waittim/facemask-detection" class="text-cyan-400 hover:underline">github.com/waittim/facemask-detection</a></li>
+                    <li><span data-i18n="citationPage.repoTrain">Training and data:</span> <a href="https://github.com/waittim/mask-detector" class="text-cyan-400 hover:underline">github.com/waittim/mask-detector</a></li>
+                </ul>
+                <p><a href="../project.json" class="text-cyan-400 hover:underline" data-i18n="citationPage.metaTitle">Machine-readable metadata</a></p>
             </section>
         </article>
     </main>
@@ -249,29 +266,38 @@
     </footer>
 
     <div id="toast-msg" class="toast-msg" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="../static/js/i18n.js?v=3.3.2"></script>
-    <script src="../static/js/site-common.js?v=3.3.2"></script>
+    <script src="../static/js/i18n.js?v=3.5.0"></script>
+    <script src="../static/js/site-common.js?v=3.5.0"></script>
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         var copyBtn = document.getElementById('btn-copy-bibtex');
         var bibtexCode = document.getElementById('bibtex-code');
-        if (copyBtn && bibtexCode) {
-            var textSpan = copyBtn.querySelector('.bibtex-copy-text');
-            var originalText = textSpan ? textSpan.textContent : 'Copy BibTeX';
-            var timer = null;
-            copyBtn.addEventListener('click', function() {
-                navigator.clipboard.writeText(bibtexCode.textContent.trim()).then(function() {
-                    if (window.WearMaskHaptics) window.WearMaskHaptics.trigger('medium');
-                    copyBtn.classList.add('is-copied');
-                    if (textSpan) textSpan.textContent = 'Copied';
-                    if (timer) clearTimeout(timer);
-                    timer = setTimeout(function() {
-                        copyBtn.classList.remove('is-copied');
-                        if (textSpan) textSpan.textContent = originalText;
-                    }, 2000);
-                });
-            });
+        if (!copyBtn || !bibtexCode) return;
+        var textSpan = copyBtn.querySelector('.bibtex-copy-text');
+        var timer = null;
+        function copyLabel() {
+            return window.WearMaskI18n ? WearMaskI18n.t('citationPage.copy', 'Copy BibTeX') : 'Copy BibTeX';
         }
+        function copiedLabel() {
+            return window.WearMaskI18n ? WearMaskI18n.t('citationPage.copied', 'Copied') : 'Copied';
+        }
+        copyBtn.addEventListener('click', function() {
+            var write = window.WearMaskClipboard
+                ? WearMaskClipboard.copyText(bibtexCode.textContent.trim())
+                : navigator.clipboard.writeText(bibtexCode.textContent.trim());
+            write.then(function() {
+                if (window.WearMaskHaptics) window.WearMaskHaptics.trigger('medium');
+                copyBtn.classList.add('is-copied');
+                if (textSpan) textSpan.textContent = copiedLabel();
+                if (timer) clearTimeout(timer);
+                timer = setTimeout(function() {
+                    copyBtn.classList.remove('is-copied');
+                    if (textSpan) textSpan.textContent = copyLabel();
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Failed to copy BibTeX', err);
+            });
+        });
     });
     </script>
 </body>

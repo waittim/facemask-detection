@@ -31,7 +31,7 @@ paper, and dataset are publicly available.
 - [Dataset](https://github.com/waittim/mask-detector/tree/master/modeling/data):
   Face-mask detection training data used by the research project.
 
-- [Citation instructions](https://facemask-detection.com/citation/):
+- [Citation instructions](https://facemask-detection.com/technical-overview/#citation):
   BibTeX, DOI, authors, and preferred citation format.
 
 - [Machine-readable project facts](https://facemask-detection.com/project.json):

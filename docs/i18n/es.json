@@ -1,21 +1,10 @@
 {
   "page": {
-    "title": "WearMask: Detección de mascarillas faciales | IA en tiempo real en el navegador",
-    "description": "Un detector de mascarillas gratuito en el navegador. ¡Con solo una tableta, obtienes una IA de detección! Diseñado para pequeñas empresas y lugares públicos, luchemos juntos contra el COVID-19."
+    "title": "WearMask: Detección de mascarillas en el navegador | Privacidad primero",
+    "description": "WearMask es un sistema de detección de mascarillas en tiempo real que se ejecuta por completo en el navegador mediante WebAssembly. No sube imágenes al servidor. Funciona con YOLO-Fastest y NCNN."
   },
   "language": {
-    "options": {
-      "en": "English",
-      "es": "Español",
-      "zh": "中文",
-      "fr": "Français",
-      "de": "Deutsch",
-      "ja": "日本語",
-      "pt": "Português",
-      "ko": "한국어",
-      "it": "Italiano",
-      "ru": "Русский"
-    }
+    "change": "Cambiar idioma"
   },
   "hero": {
     "title": "WearMask",
@@ -25,24 +14,19 @@
     "loading": "Cargando..."
   },
   "overlay": {
-    "initializing": "Inicializando modelo IA..."
-  },
-  "tips": {
-    "highlight": "Consejo:",
-    "message": "Cubre completamente tu nariz y boca para bloquear partículas virales."
+    "initializing": "Inicializando modelo IA...",
+    "runtime": "Entorno YOLO-Fastest + NCNN C++",
+    "failed": "No se pudo cargar el modelo local."
   },
   "setup": {
     "label": "Configuración",
     "title": "¿Cómo obtener la mejor experiencia?",
     "steps": [
-      "Abre el navegador Chrome más reciente.",
-      "Abre <code class=\"chrome-flags-code\" role=\"button\" tabindex=\"0\">chrome://flags</code> y habilita todas las funciones de WebAssembly.",
-      "Reinicia Chrome, abre esta página y permite el acceso a la cámara.",
-      "La velocidad de fotogramas depende de la CPU de tu dispositivo. Safari en iOS es compatible pero puede ejecutarse a menor velocidad de fotogramas."
-    ],
-    "copyFlags": "Copiar",
-    "copiedFlags": "¡Copiado!",
-    "note": ""
+      "Usa la última versión de Chrome para la detección más rápida.",
+      "Permite el acceso a la cámara cuando el navegador lo solicite. La detección se ejecuta en esta página.",
+      "SIMD y WebAssembly multiproceso se activan automáticamente si el navegador los admite.",
+      "La tasa de fotogramas depende de la CPU. Safari en iOS es compatible y usa la versión de compatibilidad."
+    ]
   },
   "privacy": {
     "label": "Privacidad",
@@ -66,8 +50,8 @@
   },
   "modal": {
     "title": "Permiso de cámara requerido",
-    "body": "Para iniciar la detección, permite el acceso a la cámara en los ajustes de tu navegador y actualiza esta página.",
-    "button": "Actualizar página"
+    "body": "Para iniciar la detección, permite el acceso a la cámara en el aviso del navegador o en los ajustes del sitio y pulsa Reintentar cámara.",
+    "button": "Reintentar cámara"
   },
   "detection": {
     "labels": [
@@ -91,47 +75,38 @@
     "snapshot": "Captura",
     "toggleTelemetry": "Panel de control"
   },
-  "theme": {
-    "dark": "Oscuro",
-    "light": "Claro",
-    "auto": "Automático",
-    "cycleTitle": "Cambiar tema"
-  },
   "toast": {
     "snapshotSaved": "Captura guardada",
     "themeAuto": "Tema: Automático (sistema)",
     "themeLight": "Tema: Claro",
     "themeDark": "Tema: Oscuro",
     "retryCamera": "Reintentando la cámara...",
-    "dashboardExpanded": "Panel expandido",
-    "dashboardCollapsed": "Panel contraído",
-    "detectionPaused": "Detección en pausa",
-    "detectionResumed": "Detección reanudada",
     "switchingCamera": "Cambiando de cámara..."
   },
   "telemetry": {
     "title": "Telemetría en tiempo real",
-    "fps": "FPS",
+    "fps": "FPS de dibujo",
     "latency": "Latencia de inferencia",
     "detectedFaces": "Rostros detectados",
     "maskCount": "Con mascarilla",
     "noMaskCount": "Sin mascarilla",
     "acceleration": "Aceleración HD",
-    "simdActive": "SIMD Activado",
-    "simdInactive": "SIMD Estándar",
-    "threads": "Multihilo",
-    "engine": "Motor AI",
+    "simdActive": "SIMD activo",
+    "simdInactive": "SIMD inactivo",
     "perfMode": "Reproducción fluida",
     "perfModeDesc": "Desacopla renderizado e inferencia para reducir tirones.",
-    "perfModeOn": "Modo fluido activado",
-    "perfModeOff": "Modo fluido desactivado"
+    "live": "EN VIVO",
+    "threadsActive": "Multiproceso",
+    "threadsInactive": "Un hilo",
+    "close": "Cerrar panel"
   },
   "nav": {
     "home": "Inicio",
     "about": "Acerca de",
     "technicalOverview": "Técnica e Investigación",
     "privacy": "Privacidad y Limitaciones",
-    "liveDemo": "Demostración en vivo"
+    "liveDemo": "Demostración en vivo",
+    "skip": "Saltar al contenido"
   },
   "aboutPage": {
     "title": "Acerca de WearMask | Detección de mascarillas en el navegador",
@@ -174,11 +149,12 @@
     "softwareDesc": "Al reutilizar o analizar el código de implementación, referencia el repositorio correspondiente:",
     "repoDeploy": "Despliegue en navegador:",
     "repoTrain": "Entrenamiento y datos:",
-    "metaTitle": "Metadatos legibles por máquina"
+    "metaTitle": "Metadatos legibles por máquina",
+    "copy": "Copiar BibTeX",
+    "copied": "Copiado"
   },
   "limitationsPage": {
     "title": "Limitaciones conocidas",
-    "subtitle": "Restricciones importantes sobre la precisión del modelo y el rendimiento del hardware.",
     "disclaimer": "<strong class=\"text-amber-200\">No es un dispositivo médico:</strong> WearMask es un prototipo de investigación y demostración pública. No debe utilizarse para diagnóstico médico o cumplimiento normativo sin validación independiente.",
     "sec1_title": "Precisión de detección",
     "sec1_item1": "El rendimiento depende de la calidad, resolución y velocidad de la cámara.",
@@ -212,12 +188,9 @@
     "sec2_item2": "Los resultados de detección no se envían a ningún servidor.",
     "sec2_item3": "No se requieren cuentas de usuario ni identificación personal.",
     "sec3_title": "Funcionamiento sin conexión",
-    "sec3_body": "Una vez cargados los archivos del modelo WebAssembly, la detección puede continuar incluso si te desconectas de Internet.",
-    "sec4_title": "Declaración de servicio completa",
-    "sec4_body": "Para la declaración legal completa (disponible en varios idiomas), consulta: <a href=\"#statement\" class=\"text-cyan-400 hover:underline\">Declaración de servicio de privacidad</a>"
+    "sec3_body": "Una vez cargados los archivos del modelo WebAssembly, la detección puede continuar incluso si te desconectas de Internet."
   },
   "researchPage": {
-    "title": "Investigación y publicaciones",
     "subtitle": "Publicaciones evaluadas por pares y recursos de código abierto de WearMask.",
     "sec1_title": "Artículo científico",
     "paperName": "WearMask: Fast in-browser face mask detection with serverless edge computing for COVID-19",
