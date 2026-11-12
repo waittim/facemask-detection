@@ -879,30 +879,110 @@ html.light .telemetry-drag-handle {
   background: rgba(15, 23, 42, 0.18);
 }
 
-/* Telemetry Dashboard Widgets */
+/* Telemetry: one panel, hairline groups */
 .telemetry-panel {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1rem 1.125rem;
+  gap: 0;
+  padding: 0.9rem 1.125rem 0.35rem;
 }
 
 .telemetry-panel-header {
-  padding-bottom: 0.625rem;
-  margin-bottom: 0.125rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--wm-border);
 }
 
-.metric-card {
-  background: rgba(17, 24, 39, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: var(--wm-radius-sm);
-  padding: 0.75rem 0.875rem;
-  transition: border-color var(--wm-duration-fast) var(--wm-ease);
+.telemetry-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
-.metric-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+.live-indicator {
+  position: relative;
+  width: 0.55rem;
+  height: 0.55rem;
+  flex-shrink: 0;
+}
+
+.live-indicator .live-dot,
+.live-indicator .live-dot-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--wm-accent);
+}
+
+.live-indicator .live-dot-pulse {
+  opacity: 0.75;
+}
+
+.telemetry-group {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--wm-border);
+}
+
+.telemetry-group:last-child {
+  border-bottom: none;
+}
+
+.telemetry-kicker,
+.telemetry-label {
+  color: var(--wm-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.telemetry-kicker {
+  margin-bottom: 0.65rem;
+}
+
+.telemetry-label {
+  margin-bottom: 0.28rem;
+}
+
+.telemetry-label.ok {
+  color: var(--wm-ok);
+}
+
+.telemetry-label.warn {
+  color: var(--wm-danger);
+}
+
+.telemetry-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem 1rem;
+  align-items: end;
+}
+
+.telemetry-stat {
+  min-width: 0;
+}
+
+.telemetry-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.telemetry-setting + .telemetry-setting {
+  display: block;
+  margin-top: 0.85rem;
+}
+
+.telemetry-note {
+  margin: 0.15rem 0 0;
+  color: var(--wm-subtle);
+  font-size: 0.6875rem;
+  line-height: 1.35;
 }
 
 .metric-value {
@@ -916,6 +996,10 @@ html.light .telemetry-drag-handle {
   font-variant-numeric: tabular-nums;
 }
 
+.metric-value.emphasis {
+  font-size: 1.75rem;
+}
+
 .metric-value.cyan {
   color: var(--wm-accent-soft);
 }
@@ -925,30 +1009,52 @@ html.light .telemetry-drag-handle {
 }
 
 .metric-value.red {
-  color: #f87171;
+  color: var(--wm-danger);
 }
 
-/* Hardware Accel Badges */
+.telemetry-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
 .accel-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--wm-radius-sm);
-  font-size: 0.725rem;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wm-muted);
+  font-size: 0.75rem;
   font-weight: 600;
+  line-height: 1.3;
+}
+
+.accel-badge::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.4;
+  flex-shrink: 0;
 }
 
 .accel-badge.active {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: var(--wm-ok);
+  background: none;
+  border: 0;
+}
+
+.accel-badge.active::before {
+  opacity: 1;
 }
 
 .accel-badge.inactive {
-  background: rgba(107, 114, 128, 0.15);
-  color: #9ca3af;
-  border: 1px solid rgba(156, 163, 175, 0.2);
+  color: var(--wm-muted);
+  background: none;
+  border: 0;
 }
 
 /* Accordion Glass Cards */
@@ -1202,8 +1308,9 @@ html.light .text-rose-400 {
 }
 
 /* Protective Advice & Disclaimer Banners */
-html.light .telemetry-panel-header {
-  border-bottom-color: #e2e8f0;
+html.light .telemetry-panel-header,
+html.light .telemetry-group {
+  border-bottom-color: var(--wm-border);
 }
 
 html.light .bg-blue-950\/30 {
@@ -2375,6 +2482,7 @@ html.light .loading-overlay .spinner {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  color: var(--wm-muted);
   border-radius: 0.5rem;
   transition: color var(--wm-duration-fast) var(--wm-ease), background-color var(--wm-duration-fast) var(--wm-ease), transform 100ms ease-out;
 }

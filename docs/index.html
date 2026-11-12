@@ -118,7 +118,7 @@
     }
     </script>
     
-    <link rel="stylesheet" type="text/css" href="static/css/style.css?version=3.5.0">
+    <link rel="stylesheet" type="text/css" href="static/css/style.css?version=3.5.1">
 
 </head>
 
@@ -275,77 +275,66 @@
                     <div class="telemetry-drag-handle-bar lg:hidden" aria-hidden="true">
                         <div class="telemetry-drag-handle"></div>
                     </div>
-                    <div class="telemetry-panel-header flex items-center justify-between">
-                        <div class="flex items-center space-x-2 min-w-0">
-                            <span class="relative flex h-3 w-3 shrink-0">
-                              <span class="live-dot-pulse absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                              <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
+                    <div class="telemetry-panel-header">
+                        <div class="telemetry-heading">
+                            <span class="live-indicator" aria-hidden="true">
+                              <span class="live-dot-pulse"></span>
+                              <span class="live-dot"></span>
                             </span>
-                            <h2 class="font-bold text-base text-white truncate telemetry-title" data-i18n="telemetry.title">Real-time Telemetry</h2>
+                            <h2 class="telemetry-title" data-i18n="telemetry.title">Real-time Telemetry</h2>
+                            <span class="sr-only" data-i18n="telemetry.live">LIVE</span>
                         </div>
-                        <div class="flex items-center space-x-2 shrink-0">
-                            <span class="text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20" data-i18n="telemetry.live">LIVE</span>
-                            <button id="btn-close-telemetry" type="button" class="text-gray-400 hover:text-white transition p-1" data-i18n-attr="title:telemetry.close|aria-label:telemetry.close" title="Close dashboard" aria-label="Close dashboard">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                </svg>
-                            </button>
-                        </div>
+                        <button id="btn-close-telemetry" type="button" data-i18n-attr="title:telemetry.close|aria-label:telemetry.close" title="Close dashboard" aria-label="Close dashboard">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
                     </div>
 
-                    <!-- Metrics Grid -->
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <div class="metric-card">
-                            <div class="text-xs text-gray-400 font-medium mb-1" data-i18n="telemetry.fps">Render FPS</div>
-                            <div id="metric-fps" class="metric-value cyan">--</div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="text-xs text-gray-400 font-medium mb-1" data-i18n="telemetry.latency">Inference Latency</div>
-                            <div id="metric-latency" class="metric-value cyan">--</div>
-                        </div>
-                    </div>
-
-                    <!-- Detection Counts -->
-                    <div class="metric-card">
-                        <div class="text-xs text-gray-400 font-medium mb-2" data-i18n="telemetry.detectedFaces">Detected Faces</div>
-                        <div class="grid grid-cols-2 gap-2 text-center">
-                            <div class="p-2 rounded-lg bg-emerald-950/40 border border-emerald-500/20">
-                                <div class="text-[11px] text-emerald-400 font-semibold mb-0.5" data-i18n="telemetry.maskCount">Masked</div>
-                                <div id="metric-mask-count" class="metric-value green">0</div>
+                    <div class="telemetry-group">
+                        <div class="telemetry-kicker" data-i18n="telemetry.detectedFaces">Detected Faces</div>
+                        <div class="telemetry-split">
+                            <div class="telemetry-stat">
+                                <div class="telemetry-label ok" data-i18n="telemetry.maskCount">Masked</div>
+                                <div id="metric-mask-count" class="metric-value green emphasis">0</div>
                             </div>
-                            <div class="p-2 rounded-lg bg-rose-950/40 border border-rose-500/20">
-                                <div class="text-[11px] text-rose-400 font-semibold mb-0.5" data-i18n="telemetry.noMaskCount">No Mask</div>
-                                <div id="metric-nomask-count" class="metric-value red">0</div>
+                            <div class="telemetry-stat">
+                                <div class="telemetry-label warn" data-i18n="telemetry.noMaskCount">No Mask</div>
+                                <div id="metric-nomask-count" class="metric-value red emphasis">0</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Performance Mode Toggle -->
-                    <div class="metric-card">
-                        <div class="flex items-center justify-between gap-3">
+                    <div class="telemetry-group">
+                        <div class="telemetry-split">
+                            <div class="telemetry-stat">
+                                <div class="telemetry-label" data-i18n="telemetry.fps">Render FPS</div>
+                                <div id="metric-fps" class="metric-value cyan">--</div>
+                            </div>
+                            <div class="telemetry-stat">
+                                <div class="telemetry-label" data-i18n="telemetry.latency">Inference Latency</div>
+                                <div id="metric-latency" class="metric-value cyan">--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="telemetry-group">
+                        <div class="telemetry-setting">
                             <div class="min-w-0">
-                                <div class="text-xs text-gray-400 font-medium" data-i18n="telemetry.perfMode">Smooth Playback</div>
-                                <p class="text-[11px] text-gray-500 leading-snug mt-0.5" data-i18n="telemetry.perfModeDesc">Decouple video rendering from inference to reduce stutter.</p>
+                                <div class="telemetry-label" data-i18n="telemetry.perfMode">Smooth Playback</div>
+                                <p class="telemetry-note" data-i18n="telemetry.perfModeDesc">Decouple video rendering from inference to reduce stutter.</p>
                             </div>
                             <label class="perf-toggle shrink-0" id="perf-toggle-label">
                                 <input type="checkbox" id="toggle-perf-mode" class="perf-toggle-input" checked data-i18n-attr="aria-label:telemetry.perfMode" aria-label="Smooth Playback">
                                 <span class="perf-toggle-track" aria-hidden="true"></span>
                             </label>
                         </div>
-                    </div>
-
-                    <!-- Hardware Accel Capabilities -->
-                    <div>
-                        <div class="text-xs text-gray-400 font-medium mb-2" data-i18n="telemetry.acceleration">Hardware Accel</div>
-                        <div class="flex flex-wrap gap-2">
-                            <span id="accel-simd" class="accel-badge inactive">
-                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                                <span class="accel-badge-label">SIMD off</span>
-                            </span>
-                            <span id="accel-threads" class="accel-badge inactive">
-                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                                <span class="accel-badge-label">Single thread</span>
-                            </span>
+                        <div class="telemetry-setting">
+                            <div class="telemetry-label" data-i18n="telemetry.acceleration">Hardware Accel</div>
+                            <div class="telemetry-status">
+                                <span id="accel-simd" class="accel-badge inactive"><span class="accel-badge-label">SIMD off</span></span>
+                                <span id="accel-threads" class="accel-badge inactive"><span class="accel-badge-label">Single thread</span></span>
+                            </div>
                         </div>
                     </div>
                 </div>
