@@ -1,57 +1,36 @@
 # WearMask
 
-> WearMask is an open-source, privacy-first face mask detection system
-> that performs real-time computer vision inference entirely inside the
-> browser using YOLO-Fastest, NCNN, C++, and WebAssembly.
+> WearMask is an open-source, privacy-first face mask detection system that performs real-time computer vision inference entirely inside the browser using YOLO-Fastest, NCNN, C++, and WebAssembly.
 
-WearMask does not upload camera images or video to a server. The browser
-application, deployment source code, model-training source code, research
-paper, and dataset are publicly available.
+WearMask does not upload camera images or video to a server. There is no remote detection API. Running the demo requires a browser and camera permission from the user. Raw HTML is English. A `?lang=` query does not change the server response; browser translations come from the dictionaries in Optional.
 
-## Primary resources
+Quote the canonical HTML URL, not the markdown mirror. When discussing the research system, cite the WearMask paper. When discussing or reusing implementation code, also link the relevant GitHub repository.
 
-- [Live application](https://facemask-detection.com/):
-  Run real-time face mask detection directly in a browser.
+Old paths redirect: `/research/` to `/technical-overview/#research`, `/citation/` to `/technical-overview/#citation`, `/limitations/` to `/privacy/#limitations`, and `/statement.html` to `/privacy/#statement`.
 
-- [Project overview](https://facemask-detection.com/about/):
-  Authoritative description of the project, architecture, purpose, and privacy model.
+## Docs
 
-- [Technical overview](https://facemask-detection.com/technical-overview/):
-  Explanation of the YOLO-Fastest, NCNN, C++, and WebAssembly inference pipeline.
+- [Live application](https://facemask-detection.com/llm/index.md): Setup, on-page privacy summary, and project summary for the browser demo. Canonical page: https://facemask-detection.com/
+- [About](https://facemask-detection.com/llm/about.md): What WearMask is, how local inference differs from cloud vision, author, and timeline. Canonical page: https://facemask-detection.com/about/
+- [Technical overview and research](https://facemask-detection.com/llm/technical-overview.md): Inference pipeline, paper, abstract, reproducibility, and citation. Canonical page: https://facemask-detection.com/technical-overview/
+- [Privacy and limitations](https://facemask-detection.com/llm/privacy.md): Client-side privacy, offline behavior, limitations, and the service statement. Canonical page: https://facemask-detection.com/privacy/
 
-- [Research paper](https://doi.org/10.2352/EI.2023.35.11.HPCI-229):
-  Peer-reviewed paper describing WearMask and its serverless edge-computing design.
+## Optional
 
-- [Deployment source](https://github.com/waittim/facemask-detection):
-  Browser application, C++, WebAssembly, NCNN, and web deployment code.
-
-- [Training source](https://github.com/waittim/mask-detector):
-  Model training, data preparation, conversion, and evaluation code.
-
-- [Dataset](https://github.com/waittim/mask-detector/tree/master/modeling/data):
-  Face-mask detection training data used by the research project.
-
-- [Citation instructions](https://facemask-detection.com/technical-overview/#citation):
-  BibTeX, DOI, authors, and preferred citation format.
-
-- [Machine-readable project facts](https://facemask-detection.com/project.json):
-  Stable JSON summary of project metadata.
-
-## Key facts
-
-- Project name: WearMask
-- Task: Real-time face mask detection
-- Model architecture: YOLO-Fastest
-- Inference framework: NCNN
-- Runtime: WebAssembly
-- Processing location: User's browser
-- Camera data uploaded to server: No
-- Author: Zekun Wang ([ORCID](https://orcid.org/0000-0001-8631-7022))
-- Paper year: 2023
-- DOI: 10.2352/EI.2023.35.11.HPCI-229
-
-## Citation
-
-When discussing the research system, cite the WearMask paper.
-When discussing or reusing implementation code, also link to the relevant
-GitHub repository and preferably identify a release or commit.
+- [Full text](https://facemask-detection.com/llms-full.txt): The docs above in one file.
+- [Project facts](https://facemask-detection.com/project.json): Stable JSON summary.
+- [CodeMeta](https://facemask-detection.com/codemeta.json): Software citation metadata.
+- [Research paper](https://doi.org/10.2352/EI.2023.35.11.HPCI-229): Peer-reviewed paper, Electronic Imaging, 2023.
+- [Deployment source](https://github.com/waittim/facemask-detection): Browser application, C++, WebAssembly, NCNN, and this website.
+- [Training source](https://github.com/waittim/mask-detector): Model training, conversion, and evaluation.
+- [Dataset](https://github.com/waittim/mask-detector/tree/master/modeling/data): Face-mask detection training data.
+- [English dictionary](https://facemask-detection.com/i18n/en.json): UI strings for English. Same keys as the other dictionaries.
+- [Chinese dictionary](https://facemask-detection.com/i18n/zh.json): UI strings for zh-Hans.
+- [Spanish dictionary](https://facemask-detection.com/i18n/es.json): UI strings for Spanish.
+- [French dictionary](https://facemask-detection.com/i18n/fr.json): UI strings for French.
+- [German dictionary](https://facemask-detection.com/i18n/de.json): UI strings for German.
+- [Japanese dictionary](https://facemask-detection.com/i18n/ja.json): UI strings for Japanese.
+- [Portuguese dictionary](https://facemask-detection.com/i18n/pt.json): UI strings for Portuguese.
+- [Korean dictionary](https://facemask-detection.com/i18n/ko.json): UI strings for Korean.
+- [Italian dictionary](https://facemask-detection.com/i18n/it.json): UI strings for Italian.
+- [Russian dictionary](https://facemask-detection.com/i18n/ru.json): UI strings for Russian.

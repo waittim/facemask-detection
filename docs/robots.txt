@@ -1,4 +1,51 @@
+# WearMask content-use preferences.
+# search: build an index and show links or short excerpts.
+# ai-input: use the page when answering, including user-triggered agents.
+# ai-train: train or fine-tune foundation models.
+# Content-Signal is a preference. Training crawlers are also disallowed by name.
+# Search crawlers and answer-time agents are allowed, including OAI-SearchBot,
+# ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, and Perplexity-User.
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+
+# Keep alternate text files out of web search results. Answer-time agents
+# matching User-agent: * can still fetch them.
+User-agent: Googlebot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /llm/
+Disallow: /llms-full.txt
+
+User-agent: bingbot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /llm/
+Disallow: /llms-full.txt
+
+User-agent: Applebot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /llm/
+Disallow: /llms-full.txt
+
+User-agent: DuckDuckBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /llm/
+Disallow: /llms-full.txt
+
+User-agent: GPTBot
+User-agent: Google-Extended
+User-agent: ClaudeBot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: cohere-ai
+User-agent: Diffbot
+Disallow: /
 
 Sitemap: https://facemask-detection.com/sitemap.xml

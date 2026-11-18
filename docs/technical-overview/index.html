@@ -8,29 +8,83 @@
     <title>Technical Overview & Research | WearMask</title>
     <meta name="description" content="Technical architecture, peer-reviewed paper, and citation info for WearMask: YOLO-Fastest, NCNN, C++, WebAssembly, and browser-based face mask detection." />
     <link rel="canonical" href="https://facemask-detection.com/technical-overview/" />
+    <link rel="alternate" type="text/plain" href="https://facemask-detection.com/llms.txt" title="WearMask LLM / agent index" />
+    <link rel="alternate" type="text/plain" href="https://facemask-detection.com/llms-full.txt" title="WearMask full text for language models" />
+    <link rel="alternate" type="application/json" href="https://facemask-detection.com/project.json" title="WearMask project metadata" />
+    <link rel="alternate" type="application/ld+json" href="https://facemask-detection.com/codemeta.json" title="WearMask CodeMeta" />
+    <link rel="alternate" type="text/markdown" href="https://facemask-detection.com/llm/technical-overview.md" title="Markdown version of this page" />
+    <meta property="og:title" content="Technical Overview & Research | WearMask" />
+    <meta property="og:description" content="Technical architecture, peer-reviewed paper, and citation info for WearMask: YOLO-Fastest, NCNN, C++, WebAssembly, and browser-based face mask detection." />
+    <meta property="og:url" content="https://facemask-detection.com/technical-overview/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://facemask-detection.com/static/images/social-preview.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Technical Overview & Research | WearMask" />
+    <meta name="twitter:description" content="Technical architecture, peer-reviewed paper, and citation info for WearMask: YOLO-Fastest, NCNN, C++, WebAssembly, and browser-based face mask detection." />
+    <meta name="twitter:image" content="https://facemask-detection.com/static/images/social-preview.jpeg" />
     <link rel="icon" type="image/svg+xml" href="../static/images/logo_mask_v2.svg">
     <link rel="stylesheet" type="text/css" href="../static/css/style.css?version=3.5.7">
     <script src="../static/js/boot.js?v=3.5.0"></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ScholarlyArticle",
-      "headline": "WearMask: Fast in-browser face mask detection with serverless edge computing for COVID-19",
-      "author": [
-        {"@type": "Person", "name": "Zekun Wang", "sameAs": "https://orcid.org/0000-0001-8631-7022"},
-        {"@type": "Person", "name": "Pengwei Wang"},
-        {"@type": "Person", "name": "Peter C. Louis"},
-        {"@type": "Person", "name": "Lee E. Wheless"},
-        {"@type": "Person", "name": "Yuankai Huo"}
-      ],
-      "datePublished": "2023",
-      "isPartOf": {
-        "@type": "PublicationVolume",
-        "volumeNumber": 35,
-        "issueNumber": 11
-      },
-      "identifier": "https://doi.org/10.2352/EI.2023.35.11.HPCI-229",
-      "sameAs": "https://doi.org/10.2352/EI.2023.35.11.HPCI-229"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://facemask-detection.com/#website",
+          "name": "WearMask",
+          "url": "https://facemask-detection.com/"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://facemask-detection.com/technical-overview/#breadcrumb",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://facemask-detection.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Technical & Research", "item": "https://facemask-detection.com/technical-overview/" }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://facemask-detection.com/technical-overview/",
+          "url": "https://facemask-detection.com/technical-overview/",
+          "name": "Technical Overview & Research",
+          "description": "Technical architecture, peer-reviewed paper, and citation info for WearMask: YOLO-Fastest, NCNN, C++, WebAssembly, and browser-based face mask detection.",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://facemask-detection.com/#website" },
+          "breadcrumb": { "@id": "https://facemask-detection.com/technical-overview/#breadcrumb" },
+          "mainEntity": { "@id": "https://doi.org/10.2352/EI.2023.35.11.HPCI-229" }
+        },
+        {
+          "@type": "ScholarlyArticle",
+          "@id": "https://doi.org/10.2352/EI.2023.35.11.HPCI-229",
+          "headline": "WearMask: Fast in-browser face mask detection with serverless edge computing for COVID-19",
+          "abstract": "WearMask presents a lightweight face mask detection system that runs entirely in the web browser using YOLO-Fastest, NCNN, and WebAssembly. The design enables serverless edge computing: inference happens on the client device without uploading camera data to a remote server. This approach supports privacy-preserving, low-cost deployment for public-facing mask detection scenarios during the COVID-19 pandemic and beyond.",
+          "pageStart": "229-1",
+          "author": [
+            { "@type": "Person", "name": "Zekun Wang", "sameAs": "https://orcid.org/0000-0001-8631-7022" },
+            { "@type": "Person", "name": "Pengwei Wang" },
+            { "@type": "Person", "name": "Peter C. Louis" },
+            { "@type": "Person", "name": "Lee E. Wheless" },
+            { "@type": "Person", "name": "Yuankai Huo" }
+          ],
+          "datePublished": "2023",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Society for Imaging Science and Technology"
+          },
+          "isPartOf": {
+            "@type": "PublicationVolume",
+            "volumeNumber": "35",
+            "issueNumber": "11",
+            "isPartOf": {
+              "@type": "Periodical",
+              "name": "Electronic Imaging"
+            }
+          },
+          "identifier": "https://doi.org/10.2352/EI.2023.35.11.HPCI-229",
+          "sameAs": "https://doi.org/10.2352/EI.2023.35.11.HPCI-229"
+        }
+      ]
     }
     </script>
 </head>

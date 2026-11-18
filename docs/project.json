@@ -31,5 +31,30 @@
     "orcid": "https://orcid.org/0000-0001-8631-7022"
   },
   "license": "MIT",
-  "last_updated": "2026-07-23"
+  "remote_inference_api": false,
+  "requires_browser_camera_permission": true,
+  "html_language": "en",
+  "preferred_citation": "Wang, Z., Wang, P., Louis, P. C., Wheless, L. E., & Huo, Y. (2023). WearMask: Fast in-browser face mask detection with serverless edge computing for COVID-19. Electronic Imaging, 35(11). https://doi.org/10.2352/EI.2023.35.11.HPCI-229",
+  "llms_txt": "https://facemask-detection.com/llms.txt",
+  "llms_full_txt": "https://facemask-detection.com/llms-full.txt",
+  "codemeta": "https://facemask-detection.com/codemeta.json",
+  "pages": {
+    "home": "https://facemask-detection.com/",
+    "about": "https://facemask-detection.com/about/",
+    "technical_overview": "https://facemask-detection.com/technical-overview/",
+    "privacy": "https://facemask-detection.com/privacy/"
+  },
+  "translation_dictionaries": {
+    "en": "https://facemask-detection.com/i18n/en.json",
+    "zh-Hans": "https://facemask-detection.com/i18n/zh.json",
+    "es": "https://facemask-detection.com/i18n/es.json",
+    "fr": "https://facemask-detection.com/i18n/fr.json",
+    "de": "https://facemask-detection.com/i18n/de.json",
+    "ja": "https://facemask-detection.com/i18n/ja.json",
+    "pt": "https://facemask-detection.com/i18n/pt.json",
+    "ko": "https://facemask-detection.com/i18n/ko.json",
+    "it": "https://facemask-detection.com/i18n/it.json",
+    "ru": "https://facemask-detection.com/i18n/ru.json"
+  },
+  "last_updated": "2026-11-18"
 }

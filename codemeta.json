@@ -41,7 +41,9 @@
   ],
   "relatedLink": [
     "https://github.com/waittim/mask-detector",
-    "https://facemask-detection.com/research/",
-    "https://facemask-detection.com/citation/"
+    "https://facemask-detection.com/about/",
+    "https://facemask-detection.com/technical-overview/",
+    "https://facemask-detection.com/privacy/",
+    "https://facemask-detection.com/llms.txt"
   ]
 }

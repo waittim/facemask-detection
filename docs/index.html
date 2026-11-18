@@ -13,6 +13,9 @@
     <link rel="canonical" href="https://facemask-detection.com/" />
     <link rel="alternate" type="application/json" href="project.json" title="WearMask project metadata" />
     <link rel="alternate" type="text/plain" href="llms.txt" title="WearMask LLM / agent index" />
+    <link rel="alternate" type="text/plain" href="https://facemask-detection.com/llms-full.txt" title="WearMask full text for language models" />
+    <link rel="alternate" type="application/ld+json" href="https://facemask-detection.com/codemeta.json" title="WearMask CodeMeta" />
+    <link rel="alternate" type="text/markdown" href="https://facemask-detection.com/llm/index.md" title="Markdown version of this page" />
     
     <meta name="description" content="WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. No server upload. Powered by YOLO-Fastest and NCNN." />
     <meta name="keywords" content="face mask detection, browser ai, webassembly, ncnn, yolo, privacy ai, real-time detection" />
@@ -38,6 +41,15 @@
     {
       "@context": "https://schema.org",
       "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://facemask-detection.com/#website",
+          "name": "WearMask",
+          "url": "https://facemask-detection.com/",
+          "description": "WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. No server upload. Powered by YOLO-Fastest and NCNN.",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://facemask-detection.com/#zekun-wang" }
+        },
         {
           "@type": "Person",
           "@id": "https://facemask-detection.com/#zekun-wang",
@@ -112,6 +124,39 @@
           "sameAs": [
             "https://github.com/waittim/facemask-detection",
             "https://facemask-detection.com/#source"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://facemask-detection.com/#faq",
+          "url": "https://facemask-detection.com/",
+          "inLanguage": "en",
+          "isPartOf": { "@id": "https://facemask-detection.com/#website" },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How to get the best experience?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use the latest Chrome for the fastest detection. Allow camera access when the browser asks. Detection then runs on this page. SIMD and multi-thread WebAssembly are selected automatically when the browser supports them. Frame rate depends on your device CPU. Safari on iOS is supported and uses the compatibility build."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Privacy statement",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Everything runs fully inside your browser via WebAssembly. No images or video leave your device. For research and demonstration only — not a medical device or diagnostic tool."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Project overview",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "WearMask is a real-time, in-browser face mask detector built on YOLO-Fastest, trained with PyTorch, and run locally via NCNN and WebAssembly. Both the deployment and training codebases are open source, with a peer-reviewed paper."
+              }
+            }
           ]
         }
       ]
