@@ -10,12 +10,15 @@ const key = 'wearmask.analytics.v1';
 const docs = join(__dirname, '..', 'docs');
 const read = file => readFileSync(join(docs, file), 'utf8');
 const source = read('static/js/analytics.js');
+const i18n = read('static/js/i18n.js');
+const locales = readdirSync(join(docs, 'i18n')).filter(file => file.endsWith('.json'));
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
 // Capture the browser's outbound commands without executing any third-party code.
 function visit({ origin = site, trace = 'loc=US', saved, blocked = false, offline = false } = {}) {
     const scripts = [], cookies = [], requests = [], events = {};
     const element = () => ({
+        getAttribute(name) { return this[name]; },
         setAttribute(name, value) { this[name] = value; },
         addEventListener(name, fn) { this[name] = fn; },
         appendChild(node) { node.parentNode = this; },
@@ -23,11 +26,17 @@ function visit({ origin = site, trace = 'loc=US', saved, blocked = false, offlin
         focus() {},
         scrollIntoView() {}
     });
-    const main = element(), footer = element(), panel = element();
+    const main = element(), footer = element(), panel = element(), message = element();
     const allow = element(), decline = element(), settings = element();
-    panel.querySelector = selector => selector.includes('allow') ? allow : decline;
+    panel.querySelector = selector => ({
+        '#analytics-message': message,
+        '[data-i18n="analytics.allow"]': allow,
+        '[data-i18n="analytics.decline"]': decline
+    })[selector];
     const document = {
         title: 'WearMask', referrer: 'https://www.google.com/search?q=private',
+        documentElement: element(),
+        querySelectorAll: selector => selector === '[data-i18n]' ? [message, settings] : [],
         head: { appendChild: script => scripts.push(script) },
         set cookie(value) { cookies.push(value); },
         getElementById: name => name === 'main-content' ? main : null,
@@ -48,8 +57,15 @@ function visit({ origin = site, trace = 'loc=US', saved, blocked = false, offlin
             return { ok: true, headers: new Map([['content-type', 'text/plain']]), text: async () => trace };
         }
     };
-    vm.runInNewContext(source, context);
-    return { window, scripts, cookies, requests, panel, settings, allow, decline, events,
+    vm.createContext(context);
+    vm.runInContext(source, context);
+    function translate(locale) {
+        if (!window.WearMaskI18n) vm.runInContext(i18n, context);
+        const { analytics } = JSON.parse(read('i18n/' + locale));
+        window.WearMaskI18n.applyTranslations({ analytics });
+        return analytics;
+    }
+    return { window, scripts, cookies, requests, panel, message, settings, allow, decline, events, translate,
         commands: name => (window.dataLayer || []).filter(args => args[0] === name),
         saved: () => saved, setStoredChoice: value => { saved = value; } };
 }
@@ -64,12 +80,66 @@ test('all canonical HTML pages include analytics once and provide localized cont
         assert.match(html, /id="main-content"/);
         assert.doesNotMatch(html, /googletagmanager\.com|gtag\(/);
     }
-    const locales = readdirSync(join(docs, 'i18n')).filter(file => file.endsWith('.json'));
+    assert.equal(locales.length, 10);
     for (const locale of locales) {
         const { analytics } = JSON.parse(read('i18n/' + locale));
-        for (const name of ['prompt','allow','decline','settings','details','use','control','regional','google']) {
+        for (const name of ['pending','prompt','regionalEnabled','enabled','disabled','onDevice',
+            'allow','decline','settings','details','use','control','regional','google']) {
             assert.ok(analytics[name].trim(), locale + '/' + name);
         }
+        if (locale === 'en.json') {
+            for (const name of ['pending','prompt','regionalEnabled','enabled','disabled','onDevice','allow','decline','details']) {
+                assert.ok(source.includes(analytics[name]), 'English fallback for ' + name);
+            }
+        }
+    }
+});
+
+test('footer follows permission changes and language switches in every locale', async () => {
+    const v = visit({ trace: 'loc=DE' });
+    await flush();
+    function check(state) {
+        assert.equal(v.panel.hidden, false);
+        assert.equal(v.settings['aria-expanded'], 'true');
+        assert.equal(v.message['data-i18n'], 'analytics.' + state);
+        assert.equal(v.allow['aria-pressed'], String(state === 'enabled'));
+        assert.equal(v.decline['aria-pressed'], String(state === 'disabled'));
+        for (const locale of locales) {
+            const copy = v.translate(locale);
+            assert.equal(v.message.textContent, copy[state], locale);
+        }
+    }
+    check('prompt');
+    v.settings.click();
+    check('prompt');
+    for (const [button, state] of [[v.allow, 'enabled'], [v.decline, 'disabled']]) {
+        const zh = v.translate('zh.json');
+        button.click();
+        assert.equal(v.panel.hidden, true);
+        v.settings.click();
+        assert.equal(v.message.textContent, zh[state]);
+        check(state);
+        const returning = visit({ saved: v.saved() });
+        returning.settings.click();
+        assert.equal(returning.message['data-i18n'], 'analytics.' + state);
+    }
+    assert.equal(v.commands('config').length, 1);
+});
+
+test('open footer distinguishes regional defaults from consent, even if a lookup or another tab updates it', async () => {
+    const v = visit();
+    v.settings.click();
+    const zh = v.translate('zh.json');
+    await flush();
+    assert.equal(v.panel.hidden, false);
+    assert.equal(v.message.textContent, zh.regionalEnabled);
+    assert.equal(v.allow['aria-pressed'], 'true');
+    for (const allowed of [true, false]) {
+        v.setStoredChoice(JSON.stringify({ allowed, expires: Date.now() + 60000 }));
+        v.events.storage({ key });
+        assert.equal(v.panel.hidden, false);
+        assert.equal(v.message.textContent, allowed ? zh.enabled : zh.disabled);
+        assert.equal(v.decline['aria-pressed'], String(!allowed));
     }
 });
 
@@ -83,6 +153,7 @@ test('only three countries start with cookies and no trace or query data enters 
         assert.equal(v.scripts.length, 1);
         assert.equal(v.scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=' + id);
         assert.equal(v.panel.hidden, grant);
+        assert.equal(v.message['data-i18n'], grant ? 'analytics.regionalEnabled' : 'analytics.prompt');
         const [command, action, consent] = v.window.dataLayer[0];
         assert.equal(command, 'consent');
         assert.equal(action, 'default');

@@ -4,7 +4,7 @@
 (function(global) {
     'use strict';
 
-    var VERSION = '3.6.0';
+    var VERSION = '3.6.1';
     var STORAGE_KEY = 'wearmask.lang';
     var DEFAULT_LANG = 'en';
     var SITE_ORIGIN = 'https://facemask-detection.com';

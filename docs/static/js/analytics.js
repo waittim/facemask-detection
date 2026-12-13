@@ -101,15 +101,24 @@
     panel.hidden = true;
     panel.setAttribute('aria-labelledby', 'analytics-message');
     panel.innerHTML =
-        '<p><span id="analytics-message" data-i18n="analytics.prompt">Google Analytics can measure visits without cookies. Allow cookies to count returning visits or decline to stop analytics.</span> ' +
-        '<a href="/privacy/#analytics" data-i18n="analytics.details">Details</a></p>' +
-        '<div><button type="button" data-i18n="analytics.decline">Decline</button>' +
-        '<button type="button" data-i18n="analytics.allow">Allow</button></div>';
+        '<p><span id="analytics-message" aria-live="polite" data-i18n="analytics.pending">Checking analytics settings…</span> ' +
+        '<span data-i18n="analytics.onDevice">Camera images and detection results always stay on your device.</span> ' +
+        '<a href="/privacy/#analytics" data-i18n="analytics.details">Learn more</a></p>' +
+        '<div><button type="button" data-i18n="analytics.decline">Decline analytics</button>' +
+        '<button type="button" data-i18n="analytics.allow">Allow cookies</button></div>';
+    var message = panel.querySelector('#analytics-message');
+    var messages = {
+        prompt: 'We use Google Analytics to measure site usage without cookies by default. Allow cookies to help us measure returning visits.',
+        regionalEnabled: 'Analytics cookies are on by default in your region. Google Analytics uses them to measure returning visits.',
+        enabled: 'You’ve allowed analytics cookies. Google Analytics uses them to measure returning visits.',
+        disabled: 'Google Analytics is off. We’re no longer measuring your visits.'
+    };
     var decline = panel.querySelector('[data-i18n="analytics.decline"]');
     var allow = panel.querySelector('[data-i18n="analytics.allow"]');
     var settings = document.createElement('button');
     settings.type = 'button';
     settings.setAttribute('aria-controls', panel.id);
+    settings.setAttribute('aria-expanded', 'false');
     settings.setAttribute('data-i18n', 'analytics.settings');
     settings.textContent = 'Analytics settings';
     footer.appendChild(settings);
@@ -125,20 +134,33 @@
         return null;
     }
 
-    function render(choice) {
-        panel.hidden = choice !== null;
-        settings.setAttribute('aria-expanded', String(!panel.hidden));
+    function showPanel(visible) {
+        panel.hidden = !visible;
+        settings.setAttribute('aria-expanded', String(visible));
+    }
+
+    function render(choice, regional) {
+        var state = 'prompt';
+        if (choice === true) state = regional ? 'regionalEnabled' : 'enabled';
+        if (choice === false) state = 'disabled';
+        var path = 'analytics.' + state;
+        // Keep the active translation key for language switches after a choice.
+        message.setAttribute('data-i18n', path);
+        message.textContent = window.WearMaskI18n ? window.WearMaskI18n.t(path, messages[state]) : messages[state];
         allow.setAttribute('aria-pressed', String(choice === true));
         decline.setAttribute('aria-pressed', String(choice === false));
+        // Keep an open footer panel in place when a lookup or another tab updates it.
+        if (panel.parentNode === main) showPanel(choice === null);
         measure(choice);
     }
 
     async function restore() {
         var pending = ++revision;
         var choice = readChoice();
-        if (choice === null) choice = await regionalDefault();
+        var regional = choice === null;
+        if (regional) choice = await regionalDefault();
         // A click or another tab may have changed the choice during the lookup.
-        if (pending === revision) render(choice);
+        if (pending === revision) render(choice, regional);
     }
 
     function choose(allowed) {
@@ -146,7 +168,8 @@
         try {
             localStorage.setItem(key, JSON.stringify({ allowed: allowed, expires: Date.now() + lifetime * 1000 }));
         } catch (e) { /* Keep the choice for this page if it cannot be saved. */ }
-        render(allowed);
+        showPanel(false);
+        render(allowed, false);
         if (panel.parentNode === main) main.focus({ preventScroll: true });
         else settings.focus({ preventScroll: true });
     }
@@ -154,8 +177,7 @@
     settings.addEventListener('click', function () {
         var close = !panel.hidden && panel.parentNode !== main;
         document.querySelector('.site-footer').prepend(panel);
-        panel.hidden = close;
-        settings.setAttribute('aria-expanded', String(!close));
+        showPanel(!close);
         if (!close) {
             panel.scrollIntoView({ block: 'nearest' });
             decline.focus({ preventScroll: true });
