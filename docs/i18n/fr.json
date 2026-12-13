@@ -31,7 +31,7 @@
   "privacy": {
     "label": "Confidentialité",
     "title": "Confidentialité et limites",
-    "body": "Tout s'exécute entièrement dans votre navigateur via WebAssembly. Aucune image ni vidéo ne quitte votre appareil, et aucune donnée n'est stockée sur un serveur. Vous pouvez même vous déconnecter d'Internet une fois la détection démarrée.",
+    "body": "La détection se fait dans le navigateur, même hors ligne une fois le modèle chargé. Les images et les résultats restent sur votre appareil. Vous pouvez régler la mesure des visites en bas de page.",
     "disclaimer": "Uniquement à des fins de recherche et de démonstration — pas un dispositif médical ni un outil de diagnostic.",
     "linkText": "Lire la déclaration de confidentialité et de service →",
     "linkHref": "privacy/"
@@ -183,7 +183,7 @@
     "sec1_body": "WearMask effectue toute la détection de masques faciaux entièrement dans votre navigateur web à l'aide de WebAssembly. Les images de la caméra sont traitées localement sur votre appareil. Aucune image, vidéo ou résultat de détection n'est téléchargé vers un serveur applicatif WearMask.",
     "sec2_title": "Ce qui n'est pas collecté",
     "sec2_card1_title": "Aucun stockage d'images",
-    "sec2_card2_title": "Aucun suivi backend",
+    "sec2_card2_title": "Résultats conservés sur l’appareil",
     "sec2_card3_title": "Aucun compte requis",
     "sec2_item1": "Les images ou vidéos de caméra ne sont jamais stockées ni téléchargées à distance.",
     "sec2_item2": "Les résultats de détection ne sont jamais transmis à des bases de données backend.",
@@ -258,7 +258,7 @@
     "sec2_3_title": "2.3 Révocation des autorisations",
     "sec2_3_body": "Vous pouvez révoquer l'autorisation de la caméra à tout moment dans les paramètres de votre navigateur. Dès la révocation, la détection s'arrête immédiatement.",
     "sec2_4_title": "2.4 Journaux techniques d'accès",
-    "sec2_4_body": "WearMask n'utilise aucun cookie de pistage. L'infrastructure d'hébergement peut enregistrer des requêtes techniques courantes (adresse IP, type de navigateur, horodatage) uniquement à des fins de transmission réseau et de sécurité.",
+    "sec2_4_body": "Pour assurer le fonctionnement et la sécurité du site, l’hébergeur peut enregistrer les adresses IP, le navigateur et les horaires d’accès. La section Paramètres de mesure décrit les cookies utilisés par Google Analytics.",
     "sec3_title": "3. Limites techniques et exclusion de responsabilité",
     "sec3_1_title": "3.1 Usage informatif (non médical)",
     "sec3_1_body": "La précision dépend de l'éclairage, des occultations, de l'angle et du matériel ; des faux positifs ou détections manquées peuvent survenir. Les résultats sont fournis à titre indicatif et ne constituent pas un avis médical ni une validation réglementaire officielle.",
@@ -273,6 +273,17 @@
     "sec5_body": "Nous pouvons actualiser cette déclaration en fonction des évolutions légales ou techniques. Les conditions révisées prennent effet dès leur publication sur ce site. Veuillez consulter régulièrement cette page.",
     "sec6_title": "6. Contact",
     "sec6_body": "Pour toute question ou remarque concernant cette déclaration, contactez-nous via <a href=\"https://github.com/waittim/facemask-detection/issues\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-cyan-300 hover:underline\">GitHub Issues</a> ou par e-mail à <a href=\"mailto:feedback@facemask-detection.com\" class=\"text-cyan-300 hover:underline\">feedback@facemask-detection.com</a>.",
-    "metaUpdated": "Dernière mise à jour : 4 octobre 2026"
+    "metaUpdated": "Mise à jour le 13 décembre 2026"
+  },
+  "analytics": {
+    "settings": "Paramètres de mesure",
+    "prompt": "Google Analytics peut mesurer les visites sans cookies. Autorisez les cookies pour compter les visites récurrentes ou refusez toute mesure.",
+    "details": "Détails",
+    "decline": "Refuser",
+    "allow": "Autoriser",
+    "use": "WearMask utilise Google Analytics 4 pour mesurer les visites et les interactions. Google reçoit des informations sur la page, le site référent, le navigateur et l’appareil. Les images de la caméra, les captures et les résultats restent sur votre appareil. Les fonctions publicitaires sont désactivées.",
+    "regional": "Lors de la première visite, WearMask consulte le pays du réseau indiqué par Cloudflare. Les cookies de mesure sont activés par défaut aux États-Unis, en Australie et en Nouvelle-Zélande. Ailleurs, ou si le pays est inconnu, Google reçoit uniquement des signaux sans cookies jusqu’à votre accord.",
+    "control": "Vous pouvez modifier votre choix dans les paramètres de mesure en bas de page. Le navigateur garde votre accord pendant 180 jours. Un refus arrête la mesure et supprime les cookies GA du site. Il reste valable jusqu’à ce que vous changiez d’avis ou effaciez les données du site.",
+    "google": "Comment Google utilise les données de ce site"
   }
 }

@@ -1,7 +1,7 @@
 {
   "page": {
     "title": "WearMask: In-browser Face Mask Detection | Privacy-First AI",
-    "description": "WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. No server upload. Powered by YOLO-Fastest and NCNN."
+    "description": "WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. Camera images stay on your device. Powered by YOLO-Fastest and NCNN."
   },
   "language": {
     "change": "Change language"
@@ -31,7 +31,7 @@
   "privacy": {
     "label": "Privacy",
     "title": "Privacy & Limitations",
-    "body": "Everything runs fully inside your browser via WebAssembly. No images or videos leave your device, and no data is stored on any server. You can even disconnect the internet once detection starts.",
+    "body": "Detection runs in your browser, even offline once the model loads. Camera images and detection results stay on this device. You can change site analytics in the footer.",
     "disclaimer": "For research and demonstration only — not a medical device or diagnostic tool.",
     "linkText": "Read privacy & service statement →",
     "linkHref": "privacy/"
@@ -183,7 +183,7 @@
     "sec1_body": "WearMask performs all face mask detection entirely inside your web browser using WebAssembly. Camera frames are processed locally on your device. No images, video, or detection results are uploaded to a WearMask application server.",
     "sec2_title": "What is not collected",
     "sec2_card1_title": "Zero image storage",
-    "sec2_card2_title": "No backend tracking",
+    "sec2_card2_title": "Local detection results",
     "sec2_card3_title": "No account required",
     "sec2_item1": "Camera images or video are never stored or uploaded remotely.",
     "sec2_item2": "Detection results are never transmitted to backend databases.",
@@ -258,7 +258,7 @@
     "sec2_3_title": "2.3 Permission Revocation",
     "sec2_3_body": "You may revoke or reset camera access permissions at any time through your browser's site settings. Once permissions are revoked, mask detection operations cease immediately.",
     "sec2_4_title": "2.4 Technical Access Logs",
-    "sec2_4_body": "WearMask does not use tracking cookies. Standard hosting infrastructure may log standard network requests (such as IP addresses, browser user-agents, and timestamps) solely for network communication, telemetry, and security defense.",
+    "sec2_4_body": "Hosting providers may log IP addresses, browser details and request times to deliver and secure the site. The Analytics settings section above explains how Google Analytics uses cookies.",
     "sec3_title": "3. Technical Limitations & Disclaimer",
     "sec3_1_title": "3.1 Advisory Only (Non-Medical)",
     "sec3_1_body": "Computer vision accuracy is subject to lighting conditions, occlusions, camera angle, and hardware performance, which may result in false positives or missed detections. Detection outputs serve strictly as informational guidance and do not constitute medical diagnosis or official public health regulatory compliance verification.",
@@ -273,6 +273,17 @@
     "sec5_body": "We may update this statement to reflect changes in regulatory policy or technology. Revised statements become effective upon publication on this site. Please review this page periodically.",
     "sec6_title": "6. Contact Information",
     "sec6_body": "If you have questions, feedback, or inquiries regarding this statement, please reach out via <a href=\"https://github.com/waittim/facemask-detection/issues\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-cyan-300 hover:underline\">GitHub Issues</a> or email <a href=\"mailto:feedback@facemask-detection.com\" class=\"text-cyan-300 hover:underline\">feedback@facemask-detection.com</a>.",
-    "metaUpdated": "Last updated: October 4, 2026"
+    "metaUpdated": "Updated December 13, 2026"
+  },
+  "analytics": {
+    "settings": "Analytics settings",
+    "prompt": "Google Analytics can measure visits without cookies. Allow cookies to count returning visits or decline to stop analytics.",
+    "details": "Details",
+    "decline": "Decline",
+    "allow": "Allow",
+    "use": "WearMask uses Google Analytics 4 to measure visits and engagement. Google receives information about the page, referring site, browser and device. Camera images, snapshots and detection results stay on your device. Advertising features are disabled.",
+    "regional": "For a first visit, WearMask checks the network country reported by Cloudflare. Analytics cookies are on by default in the US, Australia and New Zealand. Elsewhere, or if the country is unknown, Google receives cookieless signals until you allow cookies.",
+    "control": "Use Analytics settings in the footer to change your choice. This browser remembers permission for 180 days. Declining stops analytics, removes the site’s GA cookies and stays in effect until you change the setting or clear site data.",
+    "google": "How Google uses data from this site"
   }
 }

@@ -6,19 +6,29 @@ Cite the canonical page. This file repeats its English text without navigation.
 
 How WearMask handles camera data, user privacy commitments, and known system boundaries.
 
-## 100% Client-Side Privacy Model
+## Client-side processing
 
 WearMask performs all face mask detection entirely inside your web browser using WebAssembly. Camera frames are processed locally on your device. No images, video, or detection results are uploaded to a WearMask application server.
 
 ### What is not collected
 
 - Zero image storage: Camera images or video are never stored or uploaded remotely.
-- No backend tracking: Detection results are never transmitted to backend databases.
+- Local detection results: Detection results are never transmitted to backend databases.
 - No account required: No registration, sign-in, or personal identification is needed.
 
 ## Offline Operation
 
 After the WebAssembly model files are loaded, detection can continue even if you disconnect from the internet. The initial page load requires network access to download the application and model assets.
+
+## Analytics settings
+
+WearMask uses Google Analytics 4 to measure visits and engagement. Google receives information about the page, referring site, browser and device. Camera images, snapshots and detection results stay on your device. Advertising features are disabled.
+
+For a first visit, WearMask checks the network country reported by Cloudflare. Analytics cookies are on by default in the US, Australia and New Zealand. Elsewhere, or if the country is unknown, Google receives cookieless signals until you allow cookies.
+
+Use Analytics settings in the footer to change your choice. This browser remembers permission for 180 days. Declining stops analytics, removes the site’s GA cookies and stays in effect until you change the setting or clear site data.
+
+[How Google uses data from this site](https://policies.google.com/technologies/partner-sites)
 
 ## System Limitations & Scope
 
@@ -78,7 +88,7 @@ You may revoke or reset camera access permissions at any time through your brows
 
 #### 2.4 Technical Access Logs
 
-WearMask does not use tracking cookies. Standard hosting infrastructure may log standard network requests (such as IP addresses, browser user-agents, and timestamps) solely for network communication, telemetry, and security defense.
+Hosting providers may log IP addresses, browser details and request times to deliver and secure the site. The Analytics settings section above explains how Google Analytics uses cookies.
 
 ### 3. Technical Limitations & Disclaimer
 
@@ -108,4 +118,4 @@ We may update this statement to reflect changes in regulatory policy or technolo
 
 If you have questions, feedback, or inquiries regarding this statement, please reach out via [GitHub Issues](https://github.com/waittim/facemask-detection/issues) or email [feedback@facemask-detection.com](mailto:feedback@facemask-detection.com).
 
-Last updated: October 4, 2026
+Updated December 13, 2026

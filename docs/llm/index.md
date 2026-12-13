@@ -4,7 +4,7 @@ Canonical: https://facemask-detection.com/
 
 Cite the canonical page. This file repeats its English text without navigation or controls.
 
-WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. No server upload. Powered by YOLO-Fastest and NCNN.
+WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. Camera images stay on your device. Powered by YOLO-Fastest and NCNN.
 
 ## How to get the best experience?
 
@@ -15,7 +15,7 @@ WearMask is a real-time face mask detection system that runs entirely in your br
 
 ## Privacy statement
 
-Everything runs fully inside your browser via WebAssembly. No images or video leave your device.
+Detection runs in your browser, even offline once the model loads. Camera images and detection results stay on this device. You can change site analytics in the footer.
 
 For research and demonstration only — not a medical device or diagnostic tool.
 

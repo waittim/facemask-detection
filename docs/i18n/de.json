@@ -31,7 +31,7 @@
   "privacy": {
     "label": "Datenschutz",
     "title": "Datenschutz und Einschränkungen",
-    "body": "Alles läuft vollständig in deinem Browser über WebAssembly. Keine Bilder oder Videos verlassen dein Gerät, und es werden keine Daten auf einem Server gespeichert. Du kannst die Internetverbindung trennen, sobald die Erkennung startet.",
+    "body": "Die Erkennung läuft im Browser und nach dem Laden des Modells auch offline. Kamerabilder und Ergebnisse bleiben auf deinem Gerät. Die Analyseeinstellungen findest du in der Fußzeile.",
     "disclaimer": "Nur für Forschung und Demonstration — kein Medizinprodukt oder Diagnosewerkzeug.",
     "linkText": "Datenschutz- und Serviceerklärung lesen →",
     "linkHref": "privacy/"
@@ -183,7 +183,7 @@
     "sec1_body": "WearMask führt die gesamte Gesichtsmaskenerkennung vollständig in deinem Webbrowser mit WebAssembly durch. Kamerabilder werden lokal auf deinem Gerät verarbeitet. Keine Bilder, Videos oder Erkennungsergebnisse werden auf einen WearMask-Anwendungsserver hochgeladen.",
     "sec2_title": "Was nicht erfasst wird",
     "sec2_card1_title": "Keine Bildspeicherung",
-    "sec2_card2_title": "Kein Backend-Tracking",
+    "sec2_card2_title": "Ergebnisse bleiben lokal",
     "sec2_card3_title": "Kein Konto erforderlich",
     "sec2_item1": "Kamerabilder oder -videos werden niemals gespeichert oder remote hochgeladen.",
     "sec2_item2": "Erkennungsergebnisse werden niemals an Backend-Datenbanken übertragen.",
@@ -258,7 +258,7 @@
     "sec2_3_title": "2.3 Berechtigungswiderruf",
     "sec2_3_body": "Du kannst den Kamerazugriff jederzeit in den Browsereinstellungen widerrufen. Nach dem Widerruf wird die Erkennung sofort eingestellt.",
     "sec2_4_title": "2.4 Technische Zugriffsprotokolle",
-    "sec2_4_body": "WearMask verwendet keine Tracking-Cookies. Die Webhosting-Infrastruktur kann technische Standard-Logs (IP-Adresse, Browser-Typ, Zugriffszeit) zur Verbindungs- und Sicherheitsgewährleistung erfassen.",
+    "sec2_4_body": "Hosting-Anbieter können IP-Adressen, Browserdaten und Zugriffszeiten für den Betrieb und die Sicherheit der Website protokollieren. Die Verwendung von Cookies durch Google Analytics ist oben unter Analyseeinstellungen beschrieben.",
     "sec3_title": "3. Technische Grenzen & Haftungsausschluss",
     "sec3_1_title": "3.1 Nur zur Information (Nicht-medizinisch)",
     "sec3_1_body": "Die Genauigkeit hängt von Lichtverhältnissen, Verdeckungen und Hardware ab; Fehl- oder Nichterkennungen sind möglich. Die Ergebnisse dienen rein informativen Zwecken und ersetzen keine medizinische Diagnose oder behördliche Nachweise.",
@@ -273,6 +273,17 @@
     "sec5_body": "Wir können diese Erklärung aktualisieren. Geänderte Bedingungen treten mit Veröffentlichung auf dieser Seite in Kraft. Bitte prüfe diese Seite regelmäßig.",
     "sec6_title": "6. Kontakt",
     "sec6_body": "Bei Fragen oder Rückmeldungen kontaktiere uns gerne über <a href=\"https://github.com/waittim/facemask-detection/issues\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-cyan-300 hover:underline\">GitHub Issues</a> oder per E-Mail an <a href=\"mailto:feedback@facemask-detection.com\" class=\"text-cyan-300 hover:underline\">feedback@facemask-detection.com</a>.",
-    "metaUpdated": "Zuletzt aktualisiert: 4. Oktober 2026"
+    "metaUpdated": "Aktualisiert am 13. Dezember 2026"
+  },
+  "analytics": {
+    "settings": "Analyseeinstellungen",
+    "prompt": "Google Analytics kann Besuche ohne Cookies messen. Erlaube Cookies, um wiederkehrende Besuche zu zählen, oder lehne die Analyse ganz ab.",
+    "details": "Details",
+    "decline": "Ablehnen",
+    "allow": "Erlauben",
+    "use": "WearMask misst Besuche und Interaktionen mit Google Analytics 4. Google erhält Angaben zur Seite, zur verweisenden Website, zum Browser und zum Gerät. Kamerabilder, Schnappschüsse und Ergebnisse bleiben auf deinem Gerät. Werbefunktionen sind deaktiviert.",
+    "regional": "Beim ersten Besuch prüft WearMask, welches Land Cloudflare für dein Netzwerk meldet. In den USA, Australien und Neuseeland sind Analyse-Cookies standardmäßig aktiv. In anderen Ländern oder bei unbekanntem Standort erhält Google bis zu deiner Zustimmung nur Signale ohne Cookies.",
+    "control": "In den Analyseeinstellungen in der Fußzeile kannst du deine Wahl ändern. Der Browser speichert deine Zustimmung 180 Tage lang. Bei Ablehnung endet die Analyse und die GA-Cookies der Website werden gelöscht. Das gilt, bis du die Einstellung änderst oder die Websitedaten löschst.",
+    "google": "Wie Google Daten dieser Website verwendet"
   }
 }

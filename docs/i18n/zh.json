@@ -31,7 +31,7 @@
   "privacy": {
     "label": "隐私",
     "title": "隐私与已知局限",
-    "body": "该口罩检测程序完全在您浏览器内运行，不会保存任何数据或上传任何内容到服务器。您甚至可以在开始运行后切断网络连接。",
+    "body": "口罩检测在浏览器中完成，模型加载后可离线运行。摄像头画面和检测结果只保留在本机。您可以在页脚调整访问统计设置。",
     "disclaimer": "仅供研究与演示，并非医疗器械或诊断工具。",
     "linkText": "查看隐私与服务声明 →",
     "linkHref": "privacy/"
@@ -183,7 +183,7 @@
     "sec1_body": "WearMask 使用 WebAssembly 完全在您的 Web 浏览器内部执行所有口罩检测。摄像头帧在您的设备本地处理，绝不会将任何图像、视频或检测结果上传到 WearMask 服务器。",
     "sec2_title": "不收集任何敏感数据",
     "sec2_card1_title": "零图像存储",
-    "sec2_card2_title": "无后端追踪",
+    "sec2_card2_title": "检测结果仅保留在本机",
     "sec2_card3_title": "无需注册账号",
     "sec2_item1": "摄像头图像与视频流绝不进行本地存储或远程上传。",
     "sec2_item2": "口罩佩戴检测结果不会发送到后端数据库。",
@@ -258,7 +258,7 @@
     "sec2_3_title": "2.3 权限撤回机制",
     "sec2_3_body": "您可随时通过浏览器的站点权限设置关闭或重置摄像头授权。撤回授权后，相关检测功能即行终止。",
     "sec2_4_title": "2.4 基础网络访问日志",
-    "sec2_4_body": "本服务本身不利用 Cookie 追踪用户。但在访问网页过程中，提供托管服务的网络基础设施可能会按常规记录基础技术日志（如 IP 地址、浏览器类型、访问时间），仅用于保障网络通信、防范恶意攻击与安全防护。",
+    "sec2_4_body": "托管服务商可能记录 IP 地址、浏览器信息及请求时间，用于提供服务和保障网站安全。Google Analytics 如何使用 Cookie，见上方的“访问统计设置”。",
     "sec3_title": "3. 技术局限性与免责声明",
     "sec3_1_title": "3.1 仅供参考（非医疗/法定认证）",
     "sec3_1_body": "AI 视觉算法受光照条件、遮挡、角度及设备算力等客观因素影响，可能存在识别偏差、误检或漏检。检测结果仅作为辅助提示与参考，不构成任何医疗诊断意见，亦不具备任何法定公共卫生或防疫合规证明效力。",
@@ -273,6 +273,17 @@
     "sec5_body": "为适应法律政策调整或技术升级，我们可能适时更新本声明。修改后的内容将在网页发布并自更新起生效。请您定期查阅以了解最新条款。",
     "sec6_title": "6. 联系方式与反馈渠道",
     "sec6_body": "如对本声明或个人信息保护有任何疑问、意见或反馈，欢迎通过 <a href=\"https://github.com/waittim/facemask-detection/issues\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-cyan-300 hover:underline\">GitHub Issues</a> 或发送邮件至 <a href=\"mailto:feedback@facemask-detection.com\" class=\"text-cyan-300 hover:underline\">feedback@facemask-detection.com</a> 与我们联系。",
-    "metaUpdated": "更新日期：2026年10月4日"
+    "metaUpdated": "更新于 2026 年 12 月 13 日"
+  },
+  "analytics": {
+    "settings": "访问统计设置",
+    "prompt": "Google Analytics 可以不使用 Cookie 统计访问。允许 Cookie 可识别回访，拒绝则停止统计。",
+    "details": "了解详情",
+    "decline": "拒绝",
+    "allow": "允许",
+    "use": "WearMask 使用 Google Analytics 4 统计网站访问和互动。Google 会接收所访问的页面、来源网站、浏览器和设备信息。摄像头画面、快照和检测结果都留在本机。广告功能已关闭。",
+    "regional": "首次访问时，WearMask 会根据 Cloudflare 返回的网络所在国家或地区确定默认设置。美国、澳大利亚和新西兰默认启用统计 Cookie。其他地区或无法判断地区时，在您允许使用 Cookie 前，Google 只会收到不含 Cookie 的访问统计信号。",
+    "control": "可随时在页脚的“访问统计设置”中更改选择。浏览器会将您的同意保存 180 天。拒绝后会停止统计并删除本站的 GA Cookie，直到您更改选择或清除网站数据。",
+    "google": "了解 Google 如何使用本网站的数据"
   }
 }

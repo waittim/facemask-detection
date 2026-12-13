@@ -99,6 +99,7 @@ The website and both repositories describe the same WearMask research system.
 - All detection runs locally via WebAssembly.
 - No camera images or video are uploaded to a server.
 - No mask-wearing results are stored server-side.
+- The production site uses GA4 for visit statistics. In the US, Australia and New Zealand, analytics cookies are on by default. Other or unknown locations start with cookieless signals. Choose **Analytics settings** in the footer to stop measurement or allow cookies.
 - See [Privacy statement](https://facemask-detection.com/privacy/) for details.
 
 ## Known limitations
@@ -159,6 +160,8 @@ Use the latest Chrome for best performance.
 ### GitHub Pages (fork / maintainer setup)
 
 To deploy your own fork, configure GitHub Pages to serve from the `docs/` directory.
+
+The analytics script runs only on `https://facemask-detection.com`. Local previews and forks do not send analytics. Run `node --test tests/analytics.test.cjs` with Node.js 20+ to check the page tags, consent defaults and opt-out behavior without contacting Google.
 
 ### Manual static server (limited)
 

@@ -1191,6 +1191,81 @@ body:has(.floating-feedback) .site-footer {
   font-size: 0.75rem;
 }
 
+.site-footer-nav button {
+  min-height: var(--wm-touch-min);
+  color: var(--wm-muted);
+  font-size: inherit;
+}
+
+.site-footer-nav button:hover,
+#analytics-choice a {
+  color: var(--wm-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+#analytics-choice a {
+  white-space: nowrap;
+}
+
+#analytics {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Keep the camera controls visible and usable before a choice is made. */
+#analytics-choice:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  max-width: 56rem;
+  margin: 0 auto 1.25rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--wm-border-strong);
+  background: var(--wm-surface-solid);
+  border-radius: var(--wm-radius-lg);
+  font-size: 0.875rem;
+}
+
+.site-footer #analytics-choice {
+  width: calc(100% - 2rem);
+}
+
+#analytics-choice p {
+  flex: 1 1 22rem;
+}
+
+#analytics-choice div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#analytics-choice button {
+  flex: 1 0 auto;
+  min-height: var(--wm-touch-min);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--wm-muted);
+  border-radius: var(--wm-radius-pill);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+#analytics-choice button:hover,
+#analytics-choice button[aria-pressed="true"] {
+  border-color: var(--wm-accent);
+  color: var(--wm-accent);
+}
+
+#analytics-choice button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+
+@media (max-width: 40rem) {
+  #analytics-choice div { width: 100%; }
+}
+
 .site-footer-nav a,
 .site-footer-credit a {
   color: var(--wm-muted);

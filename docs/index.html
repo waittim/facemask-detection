@@ -17,13 +17,13 @@
     <link rel="alternate" type="application/ld+json" href="https://facemask-detection.com/codemeta.json" title="WearMask CodeMeta" />
     <link rel="alternate" type="text/markdown" href="https://facemask-detection.com/llm/index.md" title="Markdown version of this page" />
     
-    <meta name="description" content="WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. No server upload. Powered by YOLO-Fastest and NCNN." />
+    <meta name="description" content="WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. Camera images stay on your device. Powered by YOLO-Fastest and NCNN." />
     <meta name="keywords" content="face mask detection, browser ai, webassembly, ncnn, yolo, privacy ai, real-time detection" />
     <meta name="author" content="Zekun Wang">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content="WearMask: AI Face Mask Detection in Browser" />
-    <meta property="og:description" content="WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. No server upload. Powered by YOLO-Fastest and NCNN." />
+    <meta property="og:description" content="WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. Camera images stay on your device. Powered by YOLO-Fastest and NCNN." />
     <meta property="og:image" content="https://facemask-detection.com/static/images/social-preview.jpeg" />
     <meta property="og:url" content="https://facemask-detection.com/" />
     <meta property="og:type" content="website" />
@@ -31,7 +31,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="WearMask: AI Face Mask Detection in Browser" />
-    <meta name="twitter:description" content="WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. No server upload. Powered by YOLO-Fastest and NCNN." />
+    <meta name="twitter:description" content="WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. Camera images stay on your device. Powered by YOLO-Fastest and NCNN." />
     <meta name="twitter:image" content="https://facemask-detection.com/static/images/social-preview.jpeg" />
     
     <script src="static/js/boot.js?v=3.5.0"></script>
@@ -46,7 +46,7 @@
           "@id": "https://facemask-detection.com/#website",
           "name": "WearMask",
           "url": "https://facemask-detection.com/",
-          "description": "WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. No server upload. Powered by YOLO-Fastest and NCNN.",
+          "description": "WearMask is a real-time face mask detection system that runs entirely in your browser via WebAssembly. Camera images stay on your device. Powered by YOLO-Fastest and NCNN.",
           "inLanguage": "en",
           "publisher": { "@id": "https://facemask-detection.com/#zekun-wang" }
         },
@@ -146,7 +146,7 @@
               "name": "Privacy statement",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Everything runs fully inside your browser via WebAssembly. No images or video leave your device. For research and demonstration only — not a medical device or diagnostic tool."
+                "text": "Detection runs in your browser, even offline once the model loads. Camera images and detection results stay on this device. You can change site analytics in the footer. For research and demonstration only — not a medical device or diagnostic tool."
               }
             },
             {
@@ -163,7 +163,7 @@
     }
     </script>
     
-    <link rel="stylesheet" type="text/css" href="static/css/style.css?version=3.5.7">
+    <link rel="stylesheet" type="text/css" href="static/css/style.css?version=3.6.0">
 
 </head>
 
@@ -421,7 +421,7 @@
                 </summary>
                 <div class="feature-card-body">
                     <p class="feature-card-text" data-i18n="privacy.body">
-                        Everything runs fully inside your browser via WebAssembly. No images or video leave your device.
+                        Detection runs in your browser, even offline once the model loads. Camera images and detection results stay on this device. You can change site analytics in the footer.
                     </p>
                     <p class="feature-card-disclaimer" data-i18n="privacy.disclaimer">
                         For research and demonstration only — not a medical device or diagnostic tool.
@@ -506,7 +506,8 @@
 
 
     
-    <script src="static/js/i18n.js?v=3.5.0"></script>
+    <script src="static/js/i18n.js?v=3.6.0"></script>
+    <script src="static/js/analytics.js?v=3.6.0"></script>
     <script src="static/js/vendor/wasmFeatureDetect.js?version=2.0.3"></script>
     <script src="static/js/detect.js?v=3.5.0"></script>
     <script src="static/js/site-common.js?v=3.5.0"></script>

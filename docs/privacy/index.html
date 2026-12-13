@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
     <title>Privacy & Limitations | WearMask</title>
-    <meta name="description" content="Privacy commitment and system limitations for WearMask: 100% in-browser WebAssembly processing with zero server data telemetry." />
+    <meta name="description" content="Learn how WearMask processes camera frames locally, how to manage Google Analytics cookies and what limits detection accuracy." />
     <link rel="canonical" href="https://facemask-detection.com/privacy/" />
     <link rel="alternate" type="text/plain" href="https://facemask-detection.com/llms.txt" title="WearMask LLM / agent index" />
     <link rel="alternate" type="text/plain" href="https://facemask-detection.com/llms-full.txt" title="WearMask full text for language models" />
@@ -14,13 +14,13 @@
     <link rel="alternate" type="application/ld+json" href="https://facemask-detection.com/codemeta.json" title="WearMask CodeMeta" />
     <link rel="alternate" type="text/markdown" href="https://facemask-detection.com/llm/privacy.md" title="Markdown version of this page" />
     <meta property="og:title" content="Privacy & Limitations | WearMask" />
-    <meta property="og:description" content="Privacy commitment and system limitations for WearMask: 100% in-browser WebAssembly processing with zero server data telemetry." />
+    <meta property="og:description" content="Learn how WearMask processes camera frames locally, how to manage Google Analytics cookies and what limits detection accuracy." />
     <meta property="og:url" content="https://facemask-detection.com/privacy/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://facemask-detection.com/static/images/social-preview.jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Privacy & Limitations | WearMask" />
-    <meta name="twitter:description" content="Privacy commitment and system limitations for WearMask: 100% in-browser WebAssembly processing with zero server data telemetry." />
+    <meta name="twitter:description" content="Learn how WearMask processes camera frames locally, how to manage Google Analytics cookies and what limits detection accuracy." />
     <meta name="twitter:image" content="https://facemask-detection.com/static/images/social-preview.jpeg" />
     <script type="application/ld+json">
     {
@@ -67,7 +67,7 @@
     }
     </script>
     <link rel="icon" type="image/svg+xml" href="../static/images/logo_mask_v2.svg">
-    <link rel="stylesheet" type="text/css" href="../static/css/style.css?version=3.5.7">
+    <link rel="stylesheet" type="text/css" href="../static/css/style.css?version=3.6.0">
     <script src="../static/js/boot.js?v=3.5.0"></script>
 </head>
 <body class="relative min-h-screen flex flex-col justify-between">
@@ -142,7 +142,7 @@
             <section class="space-y-4">
                 <h2 class="text-xl font-bold text-white flex items-center gap-2 border-b border-white/10 pb-2">
                     <svg class="w-5 h-5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                    <span data-i18n="privacyPage.sec1_title">100% Client-Side Privacy Model</span>
+                    <span data-i18n="privacyPage.sec1_title">Client-side processing</span>
                 </h2>
                 <p data-i18n="privacyPage.sec1_body">
                     WearMask performs all face mask detection entirely inside your web browser using WebAssembly.
@@ -156,7 +156,7 @@
                         <p class="text-xs text-gray-400 leading-normal" data-i18n="privacyPage.sec2_item1">Camera images or video are never stored or uploaded remotely.</p>
                     </div>
                     <div class="bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col justify-start">
-                        <strong class="text-white text-xs block mb-2 font-semibold" data-i18n="privacyPage.sec2_card2_title">No backend tracking</strong>
+                        <strong class="text-white text-xs block mb-2 font-semibold" data-i18n="privacyPage.sec2_card2_title">Local detection results</strong>
                         <p class="text-xs text-gray-400 leading-normal" data-i18n="privacyPage.sec2_item2">Detection results are never transmitted to backend databases.</p>
                     </div>
                     <div class="bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col justify-start">
@@ -176,6 +176,14 @@
                     from the internet. The initial page load requires network access to download the application
                     and model assets.
                 </p>
+            </section>
+
+            <section id="analytics" class="space-y-3">
+                <h2 class="text-lg font-bold text-white border-b border-white/10 pb-2" data-i18n="analytics.settings">Analytics settings</h2>
+                <p data-i18n="analytics.use">WearMask uses Google Analytics 4 to measure visits and engagement. Google receives information about the page, referring site, browser and device. Camera images, snapshots and detection results stay on your device. Advertising features are disabled.</p>
+                <p data-i18n="analytics.regional">For a first visit, WearMask checks the network country reported by Cloudflare. Analytics cookies are on by default in the US, Australia and New Zealand. Elsewhere, or if the country is unknown, Google receives cookieless signals until you allow cookies.</p>
+                <p data-i18n="analytics.control">Use Analytics settings in the footer to change your choice. This browser remembers permission for 180 days. Declining stops analytics, removes the site’s GA cookies and stays in effect until you change the setting or clear site data.</p>
+                <a class="text-cyan-400 hover:underline" href="https://policies.google.com/technologies/partner-sites" rel="noreferrer" data-i18n="analytics.google">How Google uses data from this site</a>
             </section>
 
             <!-- Limitations Section -->
@@ -284,7 +292,7 @@
                                 <div class="bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col justify-start">
                                     <h4 class="font-semibold text-cyan-300 text-xs mb-2" data-i18n="statement.sec2_4_title">2.4 Technical Access Logs</h4>
                                     <p class="leading-normal" data-i18n="statement.sec2_4_body">
-                                        WearMask does not use tracking cookies. Standard hosting infrastructure may log standard network requests (such as IP addresses, browser user-agents, and timestamps) solely for network communication, telemetry, and security defense.
+                                        Hosting providers may log IP addresses, browser details and request times to deliver and secure the site. The Analytics settings section above explains how Google Analytics uses cookies.
                                     </p>
                                 </div>
                             </div>
@@ -345,7 +353,7 @@
                         </div>
 
                         <div class="pt-2 text-right">
-                            <span class="text-xs text-gray-500 italic" data-i18n="statement.metaUpdated">Last updated: October 4, 2026</span>
+                            <span class="text-xs text-gray-500 italic" data-i18n="statement.metaUpdated">Updated December 13, 2026</span>
                         </div>
                     </div>
                 </details>
@@ -376,7 +384,8 @@
         </div>
     </footer>
     <div id="toast-msg" class="toast-msg" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="../static/js/i18n.js?v=3.5.0"></script>
+    <script src="../static/js/i18n.js?v=3.6.0"></script>
+    <script src="../static/js/analytics.js?v=3.6.0"></script>
     <script src="../static/js/site-common.js?v=3.5.0"></script>
 </body>
 </html>
