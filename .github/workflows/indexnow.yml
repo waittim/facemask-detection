@@ -1,0 +1,52 @@
+name: IndexNow
+
+# Tell Bing and other IndexNow engines to recrawl the sitemap after each deploy.
+on:
+  page_build:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.build.status == 'built'
+    env:
+      SITE: https://facemask-detection.com
+      INDEXNOW_KEY: 2e08e5dddec135f1b618dc24f4c9b232
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The key file is public by design: IndexNow checks it to confirm the host owns the key.
+      - name: Wait for the key file to go live
+        run: |
+          for attempt in $(seq 1 20); do
+            if [ "$(curl -fsSL "$SITE/$INDEXNOW_KEY.txt" | tr -d '[:space:]')" = "$INDEXNOW_KEY" ]; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::$SITE/$INDEXNOW_KEY.txt is not serving the IndexNow key"
+          exit 1
+
+      - name: Submit sitemap URLs
+        run: |
+          curl -fsSL "$SITE/sitemap.xml" \
+            | grep -o '<loc>[^<]*</loc>' \
+            | sed -e 's#<loc>##' -e 's#</loc>##' > urls.txt
+          test -s urls.txt
+          jq -Rn --arg host "${SITE#https://}" --arg key "$INDEXNOW_KEY" --arg location "$SITE/$INDEXNOW_KEY.txt" \
+            '{host: $host, key: $key, keyLocation: $location, urlList: [inputs | select(length > 0)]}' \
+            < urls.txt > payload.json
+          status=$(curl -sS -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @payload.json)
+          echo "Submitted $(wc -l < urls.txt | tr -d ' ') URLs, IndexNow answered HTTP $status"
+          cat response.txt
+          case "$status" in
+            200|202) ;;
+            *) echo "::error::IndexNow rejected the submission (HTTP $status)"; exit 1 ;;
+          esac
