@@ -31,7 +31,7 @@
   "privacy": {
     "label": "Privacidad",
     "title": "Privacidad y Limitaciones",
-    "body": "La detección se ejecuta en el navegador y funciona sin conexión tras cargar el modelo. Las imágenes y los resultados se quedan en tu dispositivo. Puedes ajustar el análisis en el pie de página.",
+    "body": "La detección se ejecuta en tu navegador y funciona sin conexión tras cargar el modelo. Las imágenes y los resultados se quedan en tu dispositivo. Puedes gestionar Google Analytics y Cloudflare Web Analytics al pie de página.",
     "disclaimer": "Solo para investigación y demostración: no es un dispositivo médico ni una herramienta de diagnóstico.",
     "linkText": "Leer privacidad y servicio →",
     "linkHref": "privacy/"
@@ -258,7 +258,7 @@
     "sec2_3_title": "2.3 Revocación de permisos",
     "sec2_3_body": "Puede revocar o restablecer el permiso de cámara en cualquier momento en la configuración de su navegador. Al revocar el permiso, la detección cesa de inmediato.",
     "sec2_4_title": "2.4 Registros técnicos de acceso",
-    "sec2_4_body": "Para prestar el servicio y proteger el sitio, el proveedor de alojamiento puede registrar direcciones IP, datos del navegador y horas de acceso. La sección Ajustes de análisis explica cómo usa las cookies Google Analytics.",
+    "sec2_4_body": "Los proveedores de alojamiento pueden registrar direcciones IP, datos del navegador y horas de las solicitudes para ofrecer y proteger el sitio. Estos registros del servidor son independientes del análisis opcional en el navegador.",
     "sec3_title": "3. Limitaciones técnicas y exención de responsabilidad",
     "sec3_1_title": "3.1 Carácter orientativo (no médico)",
     "sec3_1_body": "La precisión depende de la iluminación, oclusiones, ángulos y hardware, pudiendo ocurrir falsos positivos o fallos de detección. Los resultados son puramente informativos y no constituyen diagnóstico médico ni certificación oficial de cumplimiento sanitario.",
@@ -273,22 +273,25 @@
     "sec5_body": "Podemos actualizar esta declaración para adaptarla a cambios regulatorios o técnicos. Las modificaciones entrarán en vigor tras su publicación en esta web. Revise periódicamente esta página.",
     "sec6_title": "6. Contacto",
     "sec6_body": "Si tiene preguntas o comentarios sobre esta declaración, puede contactarnos mediante <a href=\"https://github.com/waittim/facemask-detection/issues\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-cyan-300 hover:underline\">GitHub Issues</a> o por correo electrónico en <a href=\"mailto:feedback@facemask-detection.com\" class=\"text-cyan-300 hover:underline\">feedback@facemask-detection.com</a>.",
-    "metaUpdated": "Actualizado el 13 de diciembre de 2026"
+    "metaUpdated": "Actualizado el 16 de diciembre de 2026"
   },
   "analytics": {
     "settings": "Ajustes de análisis",
     "pending": "Comprobando los ajustes de análisis…",
-    "prompt": "Usamos Google Analytics para medir el uso del sitio sin cookies de forma predeterminada. Si permites las cookies, también podremos contar las visitas recurrentes.",
+    "prompt": "Medimos las visitas con Google Analytics sin cookies. Si permites las cookies, también podremos contar las visitas recurrentes.",
     "regionalEnabled": "Las cookies de análisis están activadas de forma predeterminada en tu región. Google Analytics las usa para contar las visitas recurrentes.",
-    "enabled": "Has permitido las cookies de análisis. Google Analytics las usa para contar las visitas recurrentes.",
-    "disabled": "Google Analytics está desactivado. Ya no contamos tus visitas.",
+    "enabled": "Has permitido que Google Analytics use cookies para contar las visitas recurrentes.",
+    "disabled": "Google Analytics y Cloudflare Web Analytics están desactivados.",
     "onDevice": "Las imágenes de la cámara y los resultados de la detección siempre se quedan en tu dispositivo.",
     "details": "Más información",
     "decline": "Rechazar el análisis",
     "allow": "Permitir cookies",
-    "use": "WearMask usa Google Analytics 4 para medir visitas e interacciones. Google recibe información sobre la página, el sitio de origen, el navegador y el dispositivo. Las imágenes de la cámara, las capturas y los resultados se quedan en tu dispositivo. Las funciones publicitarias están desactivadas.",
-    "regional": "En la primera visita, WearMask consulta el país de la red que indica Cloudflare. Las cookies de análisis están activadas de forma predeterminada en Estados Unidos, Australia y Nueva Zelanda. En otros países, o si se desconoce el país, Google solo recibe señales sin cookies hasta que las permitas.",
-    "control": "Puedes cambiar tu elección en Ajustes de análisis al pie de página. El navegador guarda tu permiso durante 180 días. Si lo rechazas, se detiene el análisis y se eliminan las cookies de GA del sitio hasta que cambies de opción o borres los datos del sitio.",
-    "google": "Cómo usa Google los datos de este sitio"
+    "use": "Google Analytics 4 mide las visitas y las interacciones. Google recibe la ruta de la página, el sitio de origen, datos del navegador y del dispositivo y los parámetros UTM de campaña validados del enlace. Las funciones publicitarias están desactivadas. Las imágenes de la cámara, las capturas y los resultados de la detección se quedan en tu dispositivo.",
+    "regional": "Cloudflare estima tu región a partir de tu red. Las cookies de Google Analytics están activadas de forma predeterminada en Estados Unidos, Australia, Nueva Zelanda, Japón y Hong Kong. En otras regiones o si se desconoce la región, Google recibe señales sin cookies hasta que las permitas.",
+    "control": "Puedes cambiar tu elección en Ajustes de análisis al pie de página. El navegador recuerda tu permiso durante 180 días. Si rechazas el análisis, se detienen ambos servicios y se eliminan las cookies de Google Analytics de este sitio. El rechazo se mantiene hasta que cambies tu elección o borres los datos del sitio.",
+    "google": "Cómo usa Google los datos de este sitio",
+    "cfNotice": "Cloudflare mide el tráfico sin cookies.",
+    "cloudflare": "Cloudflare Web Analytics mide las páginas vistas, las visitas y los tiempos de carga sin cookies. Esta medición se desactiva en el Espacio Económico Europeo, el Reino Unido y Suiza, y cuando se desconoce la región.",
+    "cfLink": "Cómo mide Cloudflare el tráfico"
   }
 }

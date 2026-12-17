@@ -15,7 +15,7 @@ WearMask is a real-time face mask detection system that runs entirely in your br
 
 ## Privacy statement
 
-Detection runs in your browser, even offline once the model loads. Camera images and detection results stay on this device. You can change site analytics in the footer.
+Detection runs in your browser, even offline once the model loads. Camera images and results stay on this device. Manage Google Analytics and Cloudflare Web Analytics in the footer.
 
 For research and demonstration only — not a medical device or diagnostic tool.
 

@@ -2,6 +2,7 @@
 <html lang="en" class="dark" data-i18n-title-key="privacyPage.title" data-i18n-desc-key="privacyPage.subtitle">
 <head>
     <meta charset="utf-8">
+    <meta name="referrer" content="strict-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
@@ -180,10 +181,14 @@
 
             <section id="analytics" class="space-y-3">
                 <h2 class="text-lg font-bold text-white border-b border-white/10 pb-2" data-i18n="analytics.settings">Analytics settings</h2>
-                <p data-i18n="analytics.use">WearMask uses Google Analytics 4 to measure visits and engagement. Google receives information about the page, referring site, browser and device. Camera images, snapshots and detection results stay on your device. Advertising features are disabled.</p>
-                <p data-i18n="analytics.regional">For a first visit, WearMask checks the network country reported by Cloudflare. Analytics cookies are on by default in the US, Australia and New Zealand. Elsewhere, or if the country is unknown, Google receives cookieless signals until you allow cookies.</p>
-                <p data-i18n="analytics.control">Use Analytics settings in the footer to change your choice. This browser remembers permission for 180 days. Declining stops analytics, removes the site’s GA cookies and stays in effect until you change the setting or clear site data.</p>
-                <a class="text-cyan-400 hover:underline" href="https://policies.google.com/technologies/partner-sites" rel="noreferrer" data-i18n="analytics.google">How Google uses data from this site</a>
+                <p data-i18n="analytics.use">Google Analytics 4 measures visits and engagement. Google receives the page path, referring site, browser and device details, and validated UTM campaign tags from the link. Advertising features are off. Camera images, snapshots and detection results stay on your device.</p>
+                <p data-i18n="analytics.regional">Cloudflare estimates your region from your network. Google Analytics cookies are on by default in the US, Australia, New Zealand, Japan and Hong Kong. Elsewhere, or if the region is unknown, Google receives cookieless signals until you allow cookies.</p>
+                <p data-i18n="analytics.cloudflare">Cloudflare Web Analytics measures page views, visits and load times without cookies. We skip this measurement in the European Economic Area, the UK and Switzerland, and when the region is unknown.</p>
+                <p data-i18n="analytics.control">Use Analytics settings in the footer to change your choice. This browser remembers permission for 180 days. Declining stops both analytics tools and clears this site’s Google Analytics cookies. Your refusal lasts until you change your choice or clear site data.</p>
+                <div class="flex flex-wrap gap-3">
+                    <a class="text-cyan-400 hover:underline" href="https://policies.google.com/technologies/partner-sites" rel="noreferrer" data-i18n="analytics.google">How Google uses data from this site</a>
+                    <a class="text-cyan-400 hover:underline" href="https://developers.cloudflare.com/speed/observatory/rum-beacon/#privacy-information" rel="noreferrer" data-i18n="analytics.cfLink">How Cloudflare measures traffic</a>
+                </div>
             </section>
 
             <!-- Limitations Section -->
@@ -292,7 +297,7 @@
                                 <div class="bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col justify-start">
                                     <h4 class="font-semibold text-cyan-300 text-xs mb-2" data-i18n="statement.sec2_4_title">2.4 Technical Access Logs</h4>
                                     <p class="leading-normal" data-i18n="statement.sec2_4_body">
-                                        Hosting providers may log IP addresses, browser details and request times to deliver and secure the site. The Analytics settings section above explains how Google Analytics uses cookies.
+                                        Hosting providers may log IP addresses, browser details and request times to deliver and secure the site. These server logs are separate from optional browser analytics.
                                     </p>
                                 </div>
                             </div>
@@ -353,7 +358,7 @@
                         </div>
 
                         <div class="pt-2 text-right">
-                            <span class="text-xs text-gray-500 italic" data-i18n="statement.metaUpdated">Updated December 13, 2026</span>
+                            <span class="text-xs text-gray-500 italic" data-i18n="statement.metaUpdated">Updated December 16, 2026</span>
                         </div>
                     </div>
                 </details>
@@ -384,8 +389,8 @@
         </div>
     </footer>
     <div id="toast-msg" class="toast-msg" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="../static/js/i18n.js?v=3.6.1"></script>
-    <script src="../static/js/analytics.js?v=3.6.1"></script>
+    <script src="../static/js/i18n.js?v=3.7.0"></script>
+    <script src="../static/js/analytics.js?v=3.7.0"></script>
     <script src="../static/js/site-common.js?v=3.5.0"></script>
 </body>
 </html>

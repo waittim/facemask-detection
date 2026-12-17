@@ -31,7 +31,7 @@
   "privacy": {
     "label": "プライバシー",
     "title": "プライバシーと制限事項",
-    "body": "検出はブラウザ内で行われ、モデルの読み込み後はオフラインでも動作します。カメラ映像や検出結果は端末の外に送信されません。アクセス解析はページ下部で設定できます。",
+    "body": "検出はブラウザ内で行われ、モデルの読み込み後はオフラインでも動作します。カメラ映像や結果は端末内にとどまります。ページ下部で Google Analytics と Cloudflare Web Analytics の設定を変更できます。",
     "disclaimer": "研究・デモンストレーション目的のみ — 医療機器または診断ツールではありません。",
     "linkText": "プライバシーとサービス声明を読む →",
     "linkHref": "privacy/"
@@ -258,7 +258,7 @@
     "sec2_3_title": "2.3 権限の取り消し",
     "sec2_3_body": "ブラウザのサイト設定から、いつでもカメラの許可を取り消しまたはリセットできます。権限を取り消すと、検出処理は直ちに停止します。",
     "sec2_4_title": "2.4 技術的なアクセスログ",
-    "sec2_4_body": "サイトの運営と安全確保のため、ホスティング事業者は IP アドレス、ブラウザ情報、アクセス時刻を記録する場合があります。Google Analytics の Cookie については上記の「アクセス解析の設定」をご覧ください。",
+    "sec2_4_body": "サイトの配信と保護のため、ホスティング事業者が IP アドレス、ブラウザ情報、リクエスト時刻を記録することがあります。サーバーのログは、任意で利用できるブラウザのアクセス解析とは別に管理されます。",
     "sec3_title": "3. 技術的制限および免責事項",
     "sec3_1_title": "3.1 参考用・非医療機器声明",
     "sec3_1_body": "AI の認識精度は照明、遮蔽物、撮影角度、端末性能などの影響を受けるため、誤検知や検知漏れが生じる可能性があります。検出結果は参考情報であり、医療診断や公的な感染症対策適合証明を構成するものではありません。",
@@ -273,22 +273,25 @@
     "sec5_body": "法改正や技術更新に伴い、本声明を変更することがあります。改定内容は本ページへの掲載をもって効力を生じます。定期的にご確認ください。",
     "sec6_title": "6. お問い合わせ",
     "sec6_body": "本声明またはプライバシー保護に関するご質問やご意見は、<a href=\"https://github.com/waittim/facemask-detection/issues\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-cyan-300 hover:underline\">GitHub Issues</a> またはメール <a href=\"mailto:feedback@facemask-detection.com\" class=\"text-cyan-300 hover:underline\">feedback@facemask-detection.com</a> よりお問い合わせください。",
-    "metaUpdated": "2026年12月13日更新"
+    "metaUpdated": "2026年12月16日更新"
   },
   "analytics": {
     "settings": "アクセス解析の設定",
     "pending": "アクセス解析の設定を確認しています…",
-    "prompt": "当サイトでは Google Analytics でサイトの利用状況を把握しています。現在、解析用 Cookie は使用していません。Cookie を許可すると、再訪問も計測できます。",
-    "regionalEnabled": "お住まいの地域では、解析用 Cookie が初期設定で有効です。Google Analytics はこの Cookie を使って再訪問を計測します。",
-    "enabled": "解析用 Cookie の使用を許可しています。Google Analytics はこの Cookie を使って再訪問を計測します。",
-    "disabled": "Google Analytics は無効です。現在、アクセスの計測は停止しています。",
+    "prompt": "Google Analytics で Cookie を使わずにサイトの利用状況を把握しています。Cookie を許可すると、再訪問も計測できます。",
+    "regionalEnabled": "この地域では解析用 Cookie が初期設定で有効です。Google Analytics はこの Cookie で再訪問を計測します。",
+    "enabled": "Google Analytics が Cookie を使って再訪問を計測することを許可しています。",
+    "disabled": "Google Analytics と Cloudflare Web Analytics はどちらも無効です。",
     "onDevice": "カメラ映像と検出結果は常にお使いの端末内にとどまります。",
     "details": "詳しく見る",
     "decline": "アクセス解析を拒否",
     "allow": "Cookie を許可",
-    "use": "WearMask は Google Analytics 4 で訪問やサイトの利用状況を計測します。Google には閲覧ページ、参照元のサイト、ブラウザ、端末に関する情報が送信されます。カメラ映像、スナップショット、検出結果は端末内にとどまります。広告機能は無効です。",
-    "regional": "初回のアクセス時に、Cloudflare が判定した接続元の国を確認します。米国、オーストラリア、ニュージーランドでは解析用 Cookie が初期設定で有効です。その他の地域や国を特定できない場合、許可するまでは Cookie を使わない計測信号だけを Google に送信します。",
-    "control": "ページ下部の「アクセス解析の設定」からいつでも変更できます。ブラウザは許可を 180 日間記憶します。拒否すると解析が停止し、当サイトの GA Cookie が削除されます。設定を変更するかサイトデータを消去するまで、拒否の選択が保持されます。",
-    "google": "Google によるこのサイトのデータの利用方法"
+    "use": "Google Analytics 4 で訪問やサイト内の操作を計測します。ページのパス、参照元サイト、ブラウザや端末の情報、リンク内の検証済みのキャンペーン用 UTM パラメータを Google に送信します。広告機能は無効です。カメラ映像、スナップショット、検出結果はお使いの端末内にとどまります。",
+    "regional": "Cloudflare が接続元のネットワークから地域を推定します。米国、オーストラリア、ニュージーランド、日本、香港では Google Analytics の Cookie が初期設定で有効です。その他の地域や地域を特定できない場合、許可するまでは Cookie を使わない計測信号だけを Google に送信します。",
+    "control": "ページ下部の「アクセス解析の設定」から選択を変更できます。このブラウザは許可を 180 日間記憶します。拒否すると両方の解析を停止し、当サイトの Google Analytics の Cookie を削除します。設定を変更するかサイトデータを消去するまで、拒否の選択は有効です。",
+    "google": "Google によるこのサイトのデータの利用方法",
+    "cfNotice": "Cloudflare は Cookie を使わずにアクセス数を計測します。",
+    "cloudflare": "Cloudflare Web Analytics では Cookie を使わずにページの表示回数、訪問回数、読み込み時間を計測します。欧州経済領域、英国、スイスおよび地域を特定できない場合はこの計測を行いません。",
+    "cfLink": "Cloudflare のアクセス解析について"
   }
 }

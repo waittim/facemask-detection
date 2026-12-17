@@ -24,7 +24,7 @@ WearMask is a real-time face mask detection system that runs entirely in your br
 
 ## Privacy statement
 
-Detection runs in your browser, even offline once the model loads. Camera images and detection results stay on this device. You can change site analytics in the footer.
+Detection runs in your browser, even offline once the model loads. Camera images and results stay on this device. Manage Google Analytics and Cloudflare Web Analytics in the footer.
 
 For research and demonstration only — not a medical device or diagnostic tool.
 
@@ -245,13 +245,17 @@ After the WebAssembly model files are loaded, detection can continue even if you
 
 ## Analytics settings
 
-WearMask uses Google Analytics 4 to measure visits and engagement. Google receives information about the page, referring site, browser and device. Camera images, snapshots and detection results stay on your device. Advertising features are disabled.
+Google Analytics 4 measures visits and engagement. Google receives the page path, referring site, browser and device details, and validated UTM campaign tags from the link. Advertising features are off. Camera images, snapshots and detection results stay on your device.
 
-For a first visit, WearMask checks the network country reported by Cloudflare. Analytics cookies are on by default in the US, Australia and New Zealand. Elsewhere, or if the country is unknown, Google receives cookieless signals until you allow cookies.
+Cloudflare estimates your region from your network. Google Analytics cookies are on by default in the US, Australia, New Zealand, Japan and Hong Kong. Elsewhere, or if the region is unknown, Google receives cookieless signals until you allow cookies.
 
-Use Analytics settings in the footer to change your choice. This browser remembers permission for 180 days. Declining stops analytics, removes the site’s GA cookies and stays in effect until you change the setting or clear site data.
+Cloudflare Web Analytics measures page views, visits and load times without cookies. We skip this measurement in the European Economic Area, the UK and Switzerland, and when the region is unknown.
+
+Use Analytics settings in the footer to change your choice. This browser remembers permission for 180 days. Declining stops both analytics tools and clears this site’s Google Analytics cookies. Your refusal lasts until you change your choice or clear site data.
 
 [How Google uses data from this site](https://policies.google.com/technologies/partner-sites)
+
+[How Cloudflare measures traffic](https://developers.cloudflare.com/speed/observatory/rum-beacon/#privacy-information)
 
 ## System Limitations & Scope
 
@@ -311,7 +315,7 @@ You may revoke or reset camera access permissions at any time through your brows
 
 #### 2.4 Technical Access Logs
 
-Hosting providers may log IP addresses, browser details and request times to deliver and secure the site. The Analytics settings section above explains how Google Analytics uses cookies.
+Hosting providers may log IP addresses, browser details and request times to deliver and secure the site. These server logs are separate from optional browser analytics.
 
 ### 3. Technical Limitations & Disclaimer
 
@@ -341,4 +345,4 @@ We may update this statement to reflect changes in regulatory policy or technolo
 
 If you have questions, feedback, or inquiries regarding this statement, please reach out via [GitHub Issues](https://github.com/waittim/facemask-detection/issues) or email [feedback@facemask-detection.com](mailto:feedback@facemask-detection.com).
 
-Updated December 13, 2026
+Updated December 16, 2026

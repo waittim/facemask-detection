@@ -99,7 +99,8 @@ The website and both repositories describe the same WearMask research system.
 - All detection runs locally via WebAssembly.
 - No camera images or video are uploaded to a server.
 - No mask-wearing results are stored server-side.
-- The production site uses GA4 for visit statistics. In the US, Australia and New Zealand, analytics cookies are on by default. Other or unknown locations start with cookieless signals. Choose **Analytics settings** in the footer to stop measurement or allow cookies.
+- GA4 measures acquisition and engagement. Analytics cookies are on by default in the US, Australia, New Zealand, Japan and Hong Kong. Other or unknown regions start with cookieless signals. Advertising and Google signals are disabled.
+- Cloudflare Web Analytics provides a separate view of traffic and page load times without cookies. The browser skips this beacon in the EEA, the UK, Switzerland and unknown regions. **Analytics settings** in the footer lets visitors turn off both tools. Hosting logs are separate.
 - See [Privacy statement](https://facemask-detection.com/privacy/) for details.
 
 ## Known limitations
@@ -162,6 +163,12 @@ Use the latest Chrome for best performance.
 To deploy your own fork, configure GitHub Pages to serve from the `docs/` directory.
 
 The analytics script runs only on `https://facemask-detection.com`. Local previews and forks do not send analytics. Run `node --test tests/analytics.test.cjs` with Node.js 20+ to check the page tags, consent defaults and opt-out behavior without contacting Google.
+
+### Reading the two reports
+
+- Use GA4 **Traffic acquisition** for campaigns and returning visits. The landing URL includes only validated `utm_source`, `utm_medium`, `utm_campaign`, `utm_id`, `utm_term`, `utm_content`, `utm_source_platform`, `utm_creative_format` and `utm_marketing_tactic`. Use short public campaign labels. Never include personal details, credentials or individual identifiers. The code drops duplicate keys and malformed or oversized labels.
+- Use Cloudflare **Web Analytics** for page views, visits and performance trends. Keep the existing site in **Enable with JS Snippet installation** mode. The site loads the public beacon once, with SPA measurement off, so language changes do not create extra visits. The region check and refusal happen in `docs/static/js/analytics.js`. Automatic injection would bypass the refusal. If a visitor opts out after the beacon loads, the page blocks further performance reports. After re-enabling, Cloudflare measurement resumes on the next page load.
+- Compare trends over the same dates. The two reports overlap and use different definitions, so never add their totals. Raw CDN request counts also include static files and automated traffic.
 
 ### Manual static server (limited)
 

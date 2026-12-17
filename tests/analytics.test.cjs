@@ -15,8 +15,9 @@ const locales = readdirSync(join(docs, 'i18n')).filter(file => file.endsWith('.j
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
 // Capture the browser's outbound commands without executing any third-party code.
-function visit({ origin = site, trace = 'loc=US', saved, blocked = false, offline = false } = {}) {
-    const scripts = [], cookies = [], requests = [], events = {};
+function visit({ origin = site, trace = 'loc=US', saved, blocked = false, offline = false,
+    url = '/about/?lang=en&token=private#fragment', injected = false, parsing = false } = {}) {
+    const scripts = [], cookies = [], requests = [], events = {}, policies = [];
     const element = () => ({
         getAttribute(name) { return this[name]; },
         setAttribute(name, value) { this[name] = value; },
@@ -27,26 +28,34 @@ function visit({ origin = site, trace = 'loc=US', saved, blocked = false, offlin
         scrollIntoView() {}
     });
     const main = element(), footer = element(), panel = element(), message = element();
-    const allow = element(), decline = element(), settings = element();
+    const allow = element(), decline = element(), settings = element(), notice = element();
+    notice.hidden = true;
     panel.querySelector = selector => ({
         '#analytics-message': message,
+        '[data-i18n="analytics.cfNotice"]': notice,
         '[data-i18n="analytics.allow"]': allow,
         '[data-i18n="analytics.decline"]': decline
     })[selector];
     const document = {
         title: 'WearMask', referrer: 'https://www.google.com/search?q=private',
+        readyState: parsing ? 'loading' : 'complete',
+        addEventListener(name, fn) { events[name] = fn; },
         documentElement: element(),
         querySelectorAll: selector => selector === '[data-i18n]' ? [message, settings] : [],
-        head: { appendChild: script => scripts.push(script) },
+        head: { appendChild: node => (node.httpEquiv ? policies : scripts).push(node) },
         set cookie(value) { cookies.push(value); },
         getElementById: name => name === 'main-content' ? main : null,
-        querySelector: selector => selector.includes('canonical') ? { href: site + '/about/' } : footer,
+        querySelector(selector) {
+            if (selector.includes('canonical')) return { href: site + '/about/' };
+            if (selector.includes('data-cf-beacon')) return injected ? element() : null;
+            return footer;
+        },
         createElement: tag => ({ section: panel, button: settings })[tag] || element()
     };
     const window = { addEventListener(name, fn) { events[name] = fn; } };
     const context = {
         window, document, URL, AbortController, setTimeout, clearTimeout,
-        location: new URL(origin + '/about/?lang=en&token=private#fragment'),
+        location: new URL(origin + url),
         localStorage: {
             getItem() { if (blocked) throw Error(); return saved; },
             setItem(name, value) { if (blocked) throw Error(); assert.equal(name, key); saved = value; }
@@ -65,7 +74,8 @@ function visit({ origin = site, trace = 'loc=US', saved, blocked = false, offlin
         window.WearMaskI18n.applyTranslations({ analytics });
         return analytics;
     }
-    return { window, scripts, cookies, requests, panel, message, settings, allow, decline, events, translate,
+    return { window, scripts, cookies, requests, panel, message, notice, settings, allow, decline, events, translate, policies,
+        beacons: () => scripts.filter(script => script['data-cf-beacon']),
         commands: name => (window.dataLayer || []).filter(args => args[0] === name),
         saved: () => saved, setStoredChoice: value => { saved = value; } };
 }
@@ -76,20 +86,33 @@ test('all canonical HTML pages include analytics once and provide localized cont
     for (const [, url] of pages) {
         const html = read(new URL(url).pathname + 'index.html');
         assert.equal(html.match(/static\/js\/analytics\.js/g)?.length, 1, url);
+        for (const file of ['analytics','i18n']) {
+            assert.ok(html.includes(file + '.js?v=' + i18n.match(/var VERSION = '([^']+)'/)[1]));
+        }
         assert.match(html, /class="site-footer-nav"/);
         assert.match(html, /id="main-content"/);
-        assert.doesNotMatch(html, /googletagmanager\.com|gtag\(/);
+        assert.match(html, /name="referrer" content="strict-origin"/);
+        assert.doesNotMatch(html, /googletagmanager\.com|gtag\(|cloudflareinsights\.com|data-cf-beacon/);
     }
     assert.equal(locales.length, 10);
     for (const locale of locales) {
         const { analytics } = JSON.parse(read('i18n/' + locale));
         for (const name of ['pending','prompt','regionalEnabled','enabled','disabled','onDevice',
-            'allow','decline','settings','details','use','control','regional','google']) {
+            'allow','decline','settings','details','use','control','regional','google','cfNotice','cloudflare','cfLink']) {
             assert.ok(analytics[name].trim(), locale + '/' + name);
         }
+        assert.match(analytics.use, /UTM/);
+        assert.match(analytics.cloudflare, /Cloudflare Web Analytics/);
+        assert.match(analytics.disabled, /Cloudflare/);
+        assert.match(analytics.disabled, /Google Analytics/);
         if (locale === 'en.json') {
-            for (const name of ['pending','prompt','regionalEnabled','enabled','disabled','onDevice','allow','decline','details']) {
+            for (const name of ['pending','prompt','regionalEnabled','enabled','disabled','onDevice','allow','decline','details','cfNotice']) {
                 assert.ok(source.includes(analytics[name]), 'English fallback for ' + name);
+            }
+            for (const name of ['use','control','regional','cloudflare','cfLink']) {
+                for (const file of ['privacy/index.html','llm/privacy.md','llms-full.txt']) {
+                    assert.ok(read(file).includes(analytics[name]), file + '/' + name);
+                }
             }
         }
     }
@@ -143,14 +166,23 @@ test('open footer distinguishes regional defaults from consent, even if a lookup
     }
 });
 
-test('only three countries start with cookies and no trace or query data enters GA', async () => {
-    for (const code of ['US','AU','NZ','FR','CN','GB','XX','']) {
+test('cookie defaults are separate from Cloudflare geographic exclusions', async () => {
+    for (const code of ['US','AU','NZ','JP','HK','CN','CA','SG','KR','BR','FR','IS','NO','LI','GB','CH','XX','ZZ','T1','']) {
         const v = visit({ trace: 'ip=private\r\nloc=' + code + '\r\n' });
         await flush();
-        const grant = ['US','AU','NZ'].includes(code);
+        const grant = ['US','AU','NZ','JP','HK'].includes(code);
+        const rum = grant || ['CN','CA','SG','KR','BR'].includes(code);
         assert.equal(v.requests[0].url, '/cdn-cgi/trace');
         assert.equal(v.requests[0].options.credentials, 'omit');
-        assert.equal(v.scripts.length, 1);
+        assert.equal(v.scripts.length, rum ? 2 : 1, code);
+        assert.equal(v.notice.hidden, !rum, code);
+        if (rum) {
+            const [script] = v.beacons();
+            assert.equal(script.src, 'https://static.cloudflareinsights.com/beacon.min.js');
+            const options = JSON.parse(script['data-cf-beacon']);
+            assert.equal(options.spa, false);
+            assert.match(options.token, /^[a-f0-9]{32}$/);
+        }
         assert.equal(v.scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=' + id);
         assert.equal(v.panel.hidden, grant);
         assert.equal(v.message['data-i18n'], grant ? 'analytics.regionalEnabled' : 'analytics.prompt');
@@ -169,6 +201,76 @@ test('only three countries start with cookies and no trace or query data enters 
     }
 });
 
+test('landing URLs retain only unique, valid campaign tags in either GA consent mode', async () => {
+    const labels = { source: 'GitHub', medium: 'social', campaign: 'Demo 20261216',
+        id: 'wm-2026', term: '口罩 检测', content: 'Intro.A+B', source_platform: 'Web',
+        creative_format: 'text', marketing_tactic: 'research' };
+    const tags = new URLSearchParams(Object.entries(labels).map(([key, value]) => ['utm_' + key, value]));
+    const url = '/about/?token=private&lang=en&gclid=private&uTm_secret=private&' + tags + '#private';
+    for (const code of ['JP','SG','FR']) {
+        const v = visit({ trace: 'loc=' + code, url });
+        await flush();
+        assert.equal(v.commands('config')[0][2].page_location, site + '/about/?' + tags);
+        assert.doesNotMatch(JSON.stringify(v.window.dataLayer), /private|fragment/);
+        assert.ok(v.scripts.every(s => !/utm_|private/.test(s.src)));
+        v.allow.click();
+        await flush();
+        assert.equal(v.commands('config').length, 1);
+        assert.equal(v.beacons().length, code === 'FR' ? 0 : 1);
+    }
+});
+
+test('reject duplicate fields, contact info, nested URLs, opaque tokens and oversized UTM values', async () => {
+    const query = new URLSearchParams([
+        ['utm_source','github'],['utm_medium','email'],['utm_medium','repeat'],
+        ['utm_campaign','demo@example.org'],['utm_term','https://example.org/secret'],
+        ['utm_id','1 212 555 1234'],['utm_content','a'.repeat(32)],
+        ['utm_creative_format','x '.repeat(45)],['utm_marketing_tactic','text\nnext'],
+        ['utm_source_platform',''],['utm_other','extra'],['session','test']
+    ]);
+    const v = visit({ url: '/about/?' + query });
+    await flush();
+    assert.equal(v.commands('config')[0][2].page_location, site + '/about/?utm_source=github');
+});
+
+test('an existing edge snippet is not duplicated and an early rejection cancels a pending beacon', async () => {
+    for (const injected of [true,false]) {
+        const v = visit({ parsing: true, injected });
+        await flush();
+        assert.equal(v.scripts.length, 1);
+        if (!injected) {
+            v.settings.click();
+            v.decline.click();
+        }
+        v.events.DOMContentLoaded();
+        await flush();
+        assert.equal(v.beacons().length, 0);
+        assert.equal(v.notice.hidden, !injected);
+    }
+});
+
+test('a stored or cross-tab refusal stops both tools, including pending page-exit metrics', async () => {
+    const v = visit({ trace: 'loc=HK' });
+    await flush();
+    assert.equal(v.beacons().length, 1);
+    v.setStoredChoice(JSON.stringify({ allowed: false }));
+    v.events.storage({ key });
+    assert.equal(v.window['ga-disable-' + id], true);
+    assert.equal(v.notice.hidden, true);
+    assert.equal(v.policies.length, 1);
+    assert.equal(v.policies[0].httpEquiv, 'Content-Security-Policy');
+    assert.match(v.policies[0].content, /^connect-src 'self'/);
+    assert.doesNotMatch(v.policies[0].content, /cloudflareinsights/);
+    const next = visit({ saved: v.saved(), trace: 'loc=HK' });
+    await flush();
+    assert.equal(next.scripts.length + next.requests.length, 0);
+    next.settings.click();
+    next.allow.click();
+    await flush();
+    assert.equal(next.beacons().length, 1);
+    assert.equal(next.commands('config').length, 1);
+});
+
 test('unknown, ambiguous or unavailable location starts cookieless', async () => {
     for (const options of [{ offline: true }, { trace: 'loc=US\nloc=GB' }, { trace: 'notloc=US' }, { trace: '' }]) {
         const v = visit(options);
@@ -184,9 +286,10 @@ test('permission changes do not duplicate page views and opt-out survives a new 
     await flush();
     v.allow.click();
     assert.equal(v.commands('consent').at(-1)[2].analytics_storage, 'granted');
-    const returning = visit({ saved: v.saved() });
-    assert.equal(returning.requests.length, 0);
+    const returning = visit({ saved: v.saved(), trace: 'loc=DE' });
     assert.equal(returning.commands('consent')[0][2].analytics_storage, 'granted');
+    await flush();
+    assert.equal(returning.beacons().length, 0);
     v.settings.click();
     v.decline.click();
     assert.equal(v.window['ga-disable-' + id], true);

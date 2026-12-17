@@ -31,7 +31,7 @@
   "privacy": {
     "label": "Privacy",
     "title": "Privacy & Limitations",
-    "body": "Detection runs in your browser, even offline once the model loads. Camera images and detection results stay on this device. You can change site analytics in the footer.",
+    "body": "Detection runs in your browser, even offline once the model loads. Camera images and results stay on this device. Manage Google Analytics and Cloudflare Web Analytics in the footer.",
     "disclaimer": "For research and demonstration only — not a medical device or diagnostic tool.",
     "linkText": "Read privacy & service statement →",
     "linkHref": "privacy/"
@@ -258,7 +258,7 @@
     "sec2_3_title": "2.3 Permission Revocation",
     "sec2_3_body": "You may revoke or reset camera access permissions at any time through your browser's site settings. Once permissions are revoked, mask detection operations cease immediately.",
     "sec2_4_title": "2.4 Technical Access Logs",
-    "sec2_4_body": "Hosting providers may log IP addresses, browser details and request times to deliver and secure the site. The Analytics settings section above explains how Google Analytics uses cookies.",
+    "sec2_4_body": "Hosting providers may log IP addresses, browser details and request times to deliver and secure the site. These server logs are separate from optional browser analytics.",
     "sec3_title": "3. Technical Limitations & Disclaimer",
     "sec3_1_title": "3.1 Advisory Only (Non-Medical)",
     "sec3_1_body": "Computer vision accuracy is subject to lighting conditions, occlusions, camera angle, and hardware performance, which may result in false positives or missed detections. Detection outputs serve strictly as informational guidance and do not constitute medical diagnosis or official public health regulatory compliance verification.",
@@ -273,22 +273,25 @@
     "sec5_body": "We may update this statement to reflect changes in regulatory policy or technology. Revised statements become effective upon publication on this site. Please review this page periodically.",
     "sec6_title": "6. Contact Information",
     "sec6_body": "If you have questions, feedback, or inquiries regarding this statement, please reach out via <a href=\"https://github.com/waittim/facemask-detection/issues\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-cyan-300 hover:underline\">GitHub Issues</a> or email <a href=\"mailto:feedback@facemask-detection.com\" class=\"text-cyan-300 hover:underline\">feedback@facemask-detection.com</a>.",
-    "metaUpdated": "Updated December 13, 2026"
+    "metaUpdated": "Updated December 16, 2026"
   },
   "analytics": {
     "settings": "Analytics settings",
     "pending": "Checking analytics settings…",
-    "prompt": "We use Google Analytics to measure site usage without cookies by default. Allow cookies to help us measure returning visits.",
-    "regionalEnabled": "Analytics cookies are on by default in your region. Google Analytics uses them to measure returning visits.",
-    "enabled": "You’ve allowed analytics cookies. Google Analytics uses them to measure returning visits.",
-    "disabled": "Google Analytics is off. We’re no longer measuring your visits.",
+    "prompt": "We use Google Analytics without cookies to measure visits. Allow cookies to count returning visits.",
+    "regionalEnabled": "Analytics cookies are on by default in your region. Google Analytics uses them to count returning visits.",
+    "enabled": "You’ve allowed Google Analytics to use cookies to count returning visits.",
+    "disabled": "Google Analytics and Cloudflare Web Analytics are off.",
     "onDevice": "Camera images and detection results always stay on your device.",
     "details": "Learn more",
     "decline": "Decline analytics",
     "allow": "Allow cookies",
-    "use": "WearMask uses Google Analytics 4 to measure visits and engagement. Google receives information about the page, referring site, browser and device. Camera images, snapshots and detection results stay on your device. Advertising features are disabled.",
-    "regional": "For a first visit, WearMask checks the network country reported by Cloudflare. Analytics cookies are on by default in the US, Australia and New Zealand. Elsewhere, or if the country is unknown, Google receives cookieless signals until you allow cookies.",
-    "control": "Use Analytics settings in the footer to change your choice. This browser remembers permission for 180 days. Declining stops analytics, removes the site’s GA cookies and stays in effect until you change the setting or clear site data.",
-    "google": "How Google uses data from this site"
+    "use": "Google Analytics 4 measures visits and engagement. Google receives the page path, referring site, browser and device details, and validated UTM campaign tags from the link. Advertising features are off. Camera images, snapshots and detection results stay on your device.",
+    "regional": "Cloudflare estimates your region from your network. Google Analytics cookies are on by default in the US, Australia, New Zealand, Japan and Hong Kong. Elsewhere, or if the region is unknown, Google receives cookieless signals until you allow cookies.",
+    "control": "Use Analytics settings in the footer to change your choice. This browser remembers permission for 180 days. Declining stops both analytics tools and clears this site’s Google Analytics cookies. Your refusal lasts until you change your choice or clear site data.",
+    "google": "How Google uses data from this site",
+    "cfNotice": "Cloudflare measures traffic without cookies.",
+    "cloudflare": "Cloudflare Web Analytics measures page views, visits and load times without cookies. We skip this measurement in the European Economic Area, the UK and Switzerland, and when the region is unknown.",
+    "cfLink": "How Cloudflare measures traffic"
   }
 }
